@@ -1,0 +1,149 @@
+.shell {
+  min-height: 100vh;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #0560b9;
+  color: #111827;
+  font-family: Arial, sans-serif;
+}
+
+.header {
+  min-height: 42px;
+  padding: 6px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #c5d9ff;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 30px;
+  color: white;
+  background: #075a9c;
+  font-weight: 800;
+  border-radius: 5px;
+}
+
+.headerActions {
+  display: flex;
+  gap: 12px;
+}
+
+.headerActions button {
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.body {
+  flex: 1;
+  min-height: 460px;
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 16px;
+  padding: 0 10px;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  background: white;
+  border-radius: 12px;
+}
+
+.user {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 6px;
+  border-radius: 10px;
+  background: #f2f6fc;
+  font-size: 12px;
+}
+
+.user small {
+  color: #64748b;
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navigation a,
+.logout {
+  padding: 9px 5px;
+  border-radius: 6px;
+  color: #475569;
+  text-decoration: none;
+  font-size: 11px;
+}
+
+.navigation a:hover,
+.logout:hover {
+  color: #075a9c;
+  background: #eaf2ff;
+}
+
+.logout {
+  margin-top: auto;
+  border-top: 1px solid #ddd;
+  padding-top: 16px;
+}
+
+.main {
+  min-width: 0;
+  padding: 20px;
+  background: white;
+  border-radius: 14px;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 8px;
+  color: white;
+  font-size: 10px;
+}
+
+@media (max-width: 700px) {
+  .body {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 0;
+  }
+
+  .navigation {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .navigation a {
+    flex: 1;
+  }
+
+  .logout {
+    margin-top: 0;
+  }
+
+  .main {
+    padding: 12px;
+  }
+
+  .footer {
+    justify-content: center;
+    text-align: center;
+  }
+}
