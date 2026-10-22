@@ -1,6 +1,7 @@
 .shell {
   min-height: 100vh;
   padding: 8px;
+  padding-top: 0px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -10,23 +11,22 @@
 }
 
 .header {
-  min-height: 42px;
+  min-height: 70px;
   padding: 6px 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   background: #c5d9ff;
+  justify-self: center;
 }
 
 .logo {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 30px;
-  color: white;
-  background: #075a9c;
+  width: 84px;
+  height: 78px;
+  background-image: url("/images/logo-passaporte-digital-azul-header.png");
   font-weight: 800;
-  border-radius: 5px;
 }
 
 .headerActions {

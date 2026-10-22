@@ -13,7 +13,7 @@ export default function AlunoLayout({
   return (
     <div className={styles.shell}>
       <header className={styles.header}>
-        <div className={styles.logo}>PD</div>
+        <div className={styles.logo}></div>
 
         <div className={styles.headerActions}>
           <button type="button" aria-label="Configurações">
