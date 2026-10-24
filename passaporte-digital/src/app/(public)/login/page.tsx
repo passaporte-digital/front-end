@@ -75,10 +75,10 @@ export default function LoginPage(){
                             className="w-[62px] h-[43px] object-contain shrink-0"
                         />
                     </div>
-                    <div className="flex mt-auto p-2 gap-3">
+                    <div className="flex mt-auto p-2 gap-3 pr-5">
                         <Link href="#" className="text-[16px] text-white">Central de Ajuda</Link>
-                        <Link href="#" className="text-[16px] text-white"><span className="mr-3">•</span>Central de Ajuda</Link>
-                        <Link href="#" className="text-[16px] text-white"><span className="mr-3">•</span>Central de Ajuda</Link>
+                        <Link href="#" className="text-[16px] text-white"><span className="mr-3">•</span>Política de Privacidade</Link>
+                        <Link href="#" className="text-[16px] text-white"><span className="mr-3">•</span>Contato</Link>
                     </div>
                 </footer>
             </div>
