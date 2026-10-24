@@ -1,149 +1,68 @@
 .shell {
-  min-height: 100vh;
-  padding: 8px;
-  padding-top: 0px;
+  width: 100%;
+  height: 100vh;
+  min-height: 800px;
+
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  background: #0560b9;
-  color: #111827;
-  font-family: Arial, sans-serif;
-}
 
-.header {
-  min-height: 70px;
-  padding: 6px 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #c5d9ff;
-  justify-self: center;
-}
-
-.logo {
-  display: grid;
-  place-items: center;
-  width: 84px;
-  height: 78px;
-  background-image: url("/images/logo-passaporte-digital-azul-header.png");
-  font-weight: 800;
-}
-
-.headerActions {
-  display: flex;
-  gap: 12px;
-}
-
-.headerActions button {
-  border: none;
-  background: transparent;
-  font-size: 20px;
-  cursor: pointer;
+  background: #0860b8;
+  overflow: hidden;
 }
 
 .body {
   flex: 1;
-  min-height: 460px;
+  min-height: 0;
+
   display: grid;
-  grid-template-columns: 140px minmax(0, 1fr);
-  gap: 16px;
-  padding: 0 10px;
-}
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 40px;
 
-.sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 8px;
-  background: white;
-  border-radius: 12px;
-}
-
-.user {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 12px 6px;
-  border-radius: 10px;
-  background: #f2f6fc;
-  font-size: 12px;
-}
-
-.user small {
-  color: #64748b;
-}
-
-.navigation {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.navigation a,
-.logout {
-  padding: 9px 5px;
-  border-radius: 6px;
-  color: #475569;
-  text-decoration: none;
-  font-size: 11px;
-}
-
-.navigation a:hover,
-.logout:hover {
-  color: #075a9c;
-  background: #eaf2ff;
-}
-
-.logout {
-  margin-top: auto;
-  border-top: 1px solid #ddd;
-  padding-top: 16px;
+  padding: 36px 46px 0 50px;
+  box-sizing: border-box;
 }
 
 .main {
   min-width: 0;
-  padding: 20px;
-  background: white;
-  border-radius: 14px;
+  min-height: 0;
+
+  background: #ffffff;
+  border-radius: 26px;
+
+  padding: 50px 60px 35px;
+  box-sizing: border-box;
+
+  overflow: auto;
 }
 
-.footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 4px 8px;
-  color: white;
-  font-size: 10px;
-}
-
-@media (max-width: 700px) {
+@media (max-width: 1200px) {
   .body {
-    grid-template-columns: 1fr;
-    min-height: auto;
-    padding: 0;
-  }
-
-  .navigation {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-
-  .navigation a {
-    flex: 1;
-  }
-
-  .logout {
-    margin-top: 0;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 24px;
+    padding: 24px 24px 0;
   }
 
   .main {
-    padding: 12px;
+    padding: 32px 28px;
+  }
+}
+
+@media (max-width: 760px) {
+  .shell {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
   }
 
-  .footer {
-    justify-content: center;
-    text-align: center;
+  .body {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .main {
+    padding: 24px;
+    overflow: visible;
   }
 }

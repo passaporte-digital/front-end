@@ -19,7 +19,7 @@
 }
 
 .indicator strong {
-  font-size: 11px;
+  font-size: 15px;
 }
 
 .indicatorValue {
@@ -44,7 +44,7 @@
 }
 
 .indicator small {
-  font-size: 9px;
+  font-size: 12px;
   color: #64748b;
 }
 

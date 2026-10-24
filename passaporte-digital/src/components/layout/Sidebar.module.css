@@ -1,0 +1,49 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  background: white;
+  border-radius: 12px;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.user {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 6px;
+  border-radius: 10px;
+  background: #f2f6fc;
+  font-size: 22px;
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navigation a,
+.logout {
+  padding: 9px 5px;
+  border-radius: 6px;
+  color: #475569;
+  text-decoration: none;
+  font-size: 20px;
+}
+
+.navigation a:hover,
+.logout:hover {
+  color: #075a9c;
+  background: #eaf2ff;
+}
+
+.logout {
+  margin-top: auto;
+  border-top: 1px solid #ddd;
+  padding-top: 16px;
+}

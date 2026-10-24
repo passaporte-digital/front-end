@@ -1,0 +1,57 @@
+.header {
+  flex: 0 0 92px;
+  height: 92px;
+
+  margin: 4px 4px 0;
+  padding: 0 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  box-sizing: border-box;
+  background: #c6dcff;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.logo {
+  display: block;
+  flex-shrink: 0;
+  width: 84px;
+  height: 78px;
+  background-image: url(
+    "/images/logo-passaporte-digital-azul-header.png"
+  );
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.settings {
+  display: block;
+  width: 29px;
+  height: 29px;
+  background-image: url("/images/settings.png");
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: contain;
+  flex-shrink: 0;
+  cursor:pointer;
+}
+
+.profile {
+  display: block;
+  width: 29px;
+  height: 29px;
+  background-image: url("/images/profile.png");
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: contain;
+  flex-shrink: 0;
+  cursor:pointer;
+}
