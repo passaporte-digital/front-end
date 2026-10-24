@@ -1,6 +1,5 @@
 "use client";
 
-import { Roboto, Poppins } from "next/font/google";
 import Link from "next/link";
 import { useState, type FormEvent} from "react";
 
@@ -51,6 +50,18 @@ export default function LoginPage(){
                         className="ml-auto p-5"
                     />
                 </header>
+                <section className="flex flex-col items-left mt-30">
+                    <img 
+                        src="/images/gradient_eclipse_1130x424.png"
+                        alt="Eclipse Gradiente de Fundo"
+                        className="absolute left-0 top-[45%] -translate-y-1/2"
+                    />
+                    <div className="relative pl-15">
+                        <p className="text-[96px] font-bold text-[#00579D]">Passaporte Digital</p>
+                        <p className="text-[96px] font-bold text-[#00579D]">de Máquinas</p>
+                    </div>
+                    
+                </section>
                 <footer className="mt-auto flex justify-between">
                     <div className="flex items-center p-5 gap-8">
                         <img
@@ -65,7 +76,9 @@ export default function LoginPage(){
                         />
                     </div>
                     <div className="flex mt-auto p-2 gap-3">
-                        <Link href="#" className="text-[16px] text-white font-roboto">Central de Ajuda</Link>
+                        <Link href="#" className="text-[16px] text-white">Central de Ajuda</Link>
+                        <Link href="#" className="text-[16px] text-white"><span className="mr-3">•</span>Central de Ajuda</Link>
+                        <Link href="#" className="text-[16px] text-white"><span className="mr-3">•</span>Central de Ajuda</Link>
                     </div>
                 </footer>
             </div>
