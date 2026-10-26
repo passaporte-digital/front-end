@@ -1,0 +1,119 @@
+.footer {
+  display: flex;
+  flex: 0 0 140px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 8px;
+  color: white;
+  font-size: 10px;
+  height: 140px;
+  box-sizing: border-box;
+}
+
+.senaiFundoAzul {
+  display: block;
+  flex-shrink: 0;
+  width: 85px;
+  height: 75px;
+  background-image: url("/images/senai-fundo-azul.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.senai {
+  display: block;
+  flex-shrink: 0;
+  width: 100px;
+  height: 85px;
+  background-image: url("/images/senai-branca 1.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.wegBrancaPequena {
+  display: block;
+  flex-shrink: 0;
+  width: 35px;
+  height: 30px;
+  background-image: url("/images/weg-branca-pequena.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  align-self: center;
+}
+
+.wegBranca {
+  display: block;
+  flex-shrink: 0;
+  width: 60px;
+  height: 75px;
+  background-image: url("/images/weg-branca.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  align-self: center;
+}
+
+.facebook {
+  display: block;
+  flex-shrink: 0;
+  width: 25px;
+  height: 20px;
+  background-image: url("/images/facebook.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  align-self: center;
+  cursor: pointer;
+}
+
+.youtube {
+  display: block;
+  flex-shrink: 0;
+  width: 25px;
+  height: 20px;
+  background-image: url("/images/youtube.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  align-self: center;
+  cursor: pointer;
+}
+
+.linkedin {
+  display: block;
+  flex-shrink: 0;
+  width: 25px;
+  height: 20px;
+  background-image: url("/images/linkedin.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  align-self: center;
+  cursor: pointer;
+}
+
+.instagram {
+  display: block;
+  flex-shrink: 0;
+  width: 25px;
+  height: 20px;
+  background-image: url("/images/instagram.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  align-self: center;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    
+    .footer {
+    justify-content: center;
+    text-align: center;
+  }
+}
