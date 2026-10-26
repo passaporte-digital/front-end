@@ -1,0 +1,206 @@
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.indicators {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.indicator {
+  position: relative;
+  padding: 12px;
+  min-height: 86px;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px #0002;
+}
+
+.indicator strong {
+  font-size: 15px;
+}
+
+.indicatorValue {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 9px 0 3px;
+}
+
+.indicatorValue span {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 6px;
+  background: #ffffffaa;
+  font-weight: bold;
+}
+
+.indicatorValue b {
+  font-size: 18px;
+}
+
+.indicator small {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.green {
+  background-color: #d6f2d2;
+}
+
+.blue {
+  background-color: #edf5ff;
+}
+
+.red {
+  background-color: #ffebeb;
+}
+
+.yellow {
+  background-color: #fff9e6;
+}
+
+.machineSection {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 12px;
+}
+
+.mapCard,
+.detailsCard {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #d7dfeb;
+  border-radius: 12px;
+  background: #f3f7ff;
+}
+
+.sectionHeader h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.sectionHeader p {
+  margin: 4px 0 10px;
+  font-size: 10px;
+  color: #64748b;
+}
+
+.map {
+  position: relative;
+  min-height: 300px;
+  overflow: hidden;
+  border-radius: 9px;
+  background-color: #d9e4ef;
+  background-image: url("/images/mapa-maquinas.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.machinePin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 5px 7px;
+  border: 2px solid white;
+  border-radius: 7px;
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 5px #0004;
+}
+
+.ATIVA {
+  background-color: #19a653;
+}
+
+.MANUTENCAO {
+  background-color: #edaa16;
+}
+
+.PARADA {
+  background-color: #ef4444;
+}
+
+.selectedPin {
+  outline: 3px solid #075a9c;
+  outline-offset: 2px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 12px;
+  font-size: 10px;
+}
+
+.detailsCard {
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.machineIcon {
+  margin-bottom: 12px;
+  font-size: 36px;
+}
+
+.detailsCard h2 {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+.detailsCard p {
+  color: #64748b;
+  font-size: 11px;
+}
+
+.status {
+  margin: 6px 0 14px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  color: white;
+}
+
+.secondaryButton {
+  border: 1px solid #075a9c;
+  border-radius: 6px;
+  padding: 8px 12px;
+  background: white;
+  color: #075a9c;
+  cursor: pointer;
+}
+
+.secondaryButton:hover {
+  background: #e8f2ff;
+}
+
+@media (max-width: 1000px) {
+  .indicators {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .machineSection {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .indicators {
+    grid-template-columns: 1fr;
+  }
+
+  .map {
+    min-height: 240px;
+  }
+}
