@@ -1,7 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import styles from "./Sidebar.module.css";
+import { usePathname } from "next/navigation";
+import IconePrincipal from "./IconePrincipal";
 
 export default function Sidebar() {
+  const pathname = usePathname();
   return (
     <aside className={styles.sidebar}>
       <div className={styles.user}>
@@ -9,19 +14,44 @@ export default function Sidebar() {
         <small>Aluno</small>
       </div>
 
-      <nav className={styles.navigation}>
-        <Link href="/aluno/principal">
-          ▦ Principal
-        </Link>
+       <Link
+        href="/aluno/principal"
+        className={`${styles.navLink} ${
+          pathname === "/aluno/principal" ? styles.active : ""
+        }`}
+        aria-current={
+          pathname === "/aluno/principal" ? "page" : undefined
+        }
+      >
+        <IconePrincipal />
+        <span className="text-x1">Principal</span>
+      </Link>
 
-        <Link href="/aluno/solicitacoes/nova">
-          ＋ Registrar solicitação
-        </Link>
+      <Link
+        href="/aluno/principal"
+        className={`${styles.navLink} ${
+          pathname === "/aluno/principal" ? styles.active : ""
+        }`}
+        aria-current={
+          pathname === "/aluno/principal" ? "page" : undefined
+        }
+      >
+        <IconePrincipal />
+        <span className="text-x1">Registrar Solicitação</span>
+      </Link>
 
-        <Link href="/aluno/solicitacoes">
-          ▤ Minhas solicitações
-        </Link>
-      </nav>
+      <Link
+        href="/aluno/principal"
+        className={`${styles.navLink} ${
+          pathname === "/aluno/principal" ? styles.active : ""
+        }`}
+        aria-current={
+          pathname === "/aluno/principal" ? "page" : undefined
+        }
+      >
+        <IconePrincipal />
+        <span className="text-x1">Minhas Solicitações</span>
+      </Link>
 
       <Link href="/login" className={styles.logout}>
         ↪ Sair

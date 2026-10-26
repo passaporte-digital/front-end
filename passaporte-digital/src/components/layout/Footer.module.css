@@ -46,6 +46,18 @@
   align-self: center;
 }
 
+.wegBranca {
+  display: block;
+  flex-shrink: 0;
+  width: 60px;
+  height: 75px;
+  background-image: url("/images/weg-branca.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  align-self: center;
+}
+
 .facebook {
   display: block;
   flex-shrink: 0;
@@ -56,6 +68,7 @@
   background-position: center;
   background-size: contain;
   align-self: center;
+  cursor: pointer;
 }
 
 .youtube {
@@ -68,6 +81,7 @@
   background-position: center;
   background-size: contain;
   align-self: center;
+  cursor: pointer;
 }
 
 .linkedin {
@@ -80,6 +94,7 @@
   background-position: center;
   background-size: contain;
   align-self: center;
+  cursor: pointer;
 }
 
 .instagram {
@@ -92,6 +107,7 @@
   background-position: center;
   background-size: contain;
   align-self: center;
+  cursor: pointer;
 }
 
 @media (max-width: 700px) {

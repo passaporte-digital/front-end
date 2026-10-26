@@ -47,3 +47,19 @@
   border-top: 1px solid #ddd;
   padding-top: 16px;
 }
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #929292;
+}
+
+.navLink svg {
+  flex-shrink: 0;
+}
+
+.active {
+  background: #e2edff;
+  color: #000000;
+  font-weight: 700;
+}
