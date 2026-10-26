@@ -22,3 +22,10 @@ body {
 body {
   font-family: var(--font-poppins), sans-serif !important;
 }
+
+.checkbox-personalizado:checked {
+  background-image: url("/images/checkbox_ok_24x24.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
