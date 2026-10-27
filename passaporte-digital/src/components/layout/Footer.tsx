@@ -3,34 +3,36 @@ import styles from "./Footer.module.css";
 export default function Footer() {
   return (
     <footer className={styles.footer}>
-      <div className="flex justify-items-end align-bottom gap-2">
-        <div className={styles.senaiFundoAzul}></div>
-        <div className={styles.wegBrancaPequena}></div>
+      <div className={styles.partnerMarks} aria-label="SENAI e WEG">
+        <span className={styles.senaiFundoAzul} />
+        <span className={styles.wegBrancaPequena} />
       </div>
-      <span className="text-">
-        © Centro de Comunicação SENAI/WEG. Todos os direitos reservados.
-      </span>
-    <section className="flex gap-20">
-      <section className="grid justify-items-center">
-        <div className={styles.senai}></div>
-        <div className="flex justify-items-center">
-            <div className={styles.facebook}></div>
-            <div className={styles.youtube}></div>
-            <div className={styles.linkedin}></div>
-            <div className={styles.instagram}></div>
-        </div>
-      </section>
-      <section className="grid justify-items-center">
-        <div className={styles.wegBranca}></div>
-        <div className="flex justify-items-center">
-            <div className={styles.facebook}></div>
-            <div className={styles.youtube}></div>
-            <div className={styles.instagram}></div>
-        </div>
-      </section>
-    </section>
 
-      <span className="text-sm">Central de Ajuda · Política de Privacidade</span>
+      <span className={styles.copyright}>
+        © 2026 Centro de Comunicação SENAI/WEG. Todos os direitos reservados.
+      </span>
+
+      <div className={styles.brands}>
+        <section className={styles.brand} aria-label="SENAI">
+          <span className={styles.senai} />
+          <div className={styles.socials}>
+            <span className={styles.facebook} />
+            <span className={styles.youtube} />
+            <span className={styles.linkedin} />
+            <span className={styles.instagram} />
+          </div>
+        </section>
+        <section className={styles.brand} aria-label="WEG">
+          <span className={styles.wegBranca} />
+          <div className={styles.socials}>
+            <span className={styles.facebook} />
+            <span className={styles.youtube} />
+            <span className={styles.instagram} />
+          </div>
+        </section>
+      </div>
+
+      <span className={styles.help}>Central de Ajuda · Política de Privacidade · Contato</span>
     </footer>
   );
 }
