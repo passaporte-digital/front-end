@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { maquinaService } from "./maquinaService";
+import type { MaquinaRequest } from "./maquina";
 
 type MaquinaForm = {
   nome: string;
-  status: string;
   descricao: string;
   urlFoto: string;
 };
@@ -12,39 +13,56 @@ type MaquinaForm = {
 export default function TelaCadastroMaquina() {
   const [form, setForm] = useState<MaquinaForm>({
     nome: "",
-    status: "",
     descricao: "",
     urlFoto: "",
   });
 
   const [salvando, setSalvando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
+  const [sucesso, setSucesso] = useState<string | null>(null);
+  const [fazendoUpload, setFazendoUpload] = useState(false);
 
   function atualizarCampo<T extends keyof MaquinaForm>(campo: T, valor: MaquinaForm[T]) {
     setForm((prev) => ({ ...prev, [campo]: valor }));
   }
 
+  async function handleArquivoSelecionado(arquivo: File | null) {
+    if (!arquivo) {
+      return;
+    }
+
+    setFazendoUpload(true);
+    setErro(null);
+
+    try {
+      const url = await maquinaService.uploadImagem(arquivo);
+      atualizarCampo("urlFoto", url);
+    } catch (e) {
+      setErro(e instanceof Error ? e.message : "Erro ao fazer upload da imagem");
+    } finally {
+      setFazendoUpload(false);
+    }
+  }
+
   async function handleSubmit(evento: React.FormEvent) {
     evento.preventDefault();
     setErro(null);
+    setSucesso(null);
     setSalvando(true);
 
     try {
-      // TODO: chamar a API de cadastro de máquinas.
-      // const resposta = await fetch("URL_DA_API/maquinas", {
-      //   method: "POST",
-      //   headers: { "Content-Type": "application/json" },
-      //   body: JSON.stringify({
-      //     nome: form.nome,
-      //     status: form.status,
-      //     descricao: form.descricao,
-      //     urlFoto: form.urlFoto,
-      //   }),
-      // });
-      // if (!resposta.ok) throw new Error("Erro ao registrar máquina");
-      // await resposta.json();
+      const request: MaquinaRequest = {
+        nome: form.nome,
+        descricao: form.descricao || undefined,
+        urlFoto: form.urlFoto || undefined,
+      };
+
+      const resposta = await maquinaService.cadastrarMaquina(request);
+
+      setSucesso(`Máquina "${resposta.nome}" (${resposta.codigo}) cadastrada com sucesso.`);
+      setForm({ nome: "", descricao: "", urlFoto: "" });
     } catch (e) {
-      setErro(e instanceof Error ? e.message : "Erro inesperado");
+      setErro(e instanceof Error ? e.message : "Erro inesperado ao cadastrar máquina");
     } finally {
       setSalvando(false);
     }
@@ -64,43 +82,23 @@ export default function TelaCadastroMaquina() {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Linha: Máquina + Status */}
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            <div>
-              <label
-                htmlFor="nome"
-                className="mb-2 flex items-center gap-2 text-sm font-semibold text-gray-700"
-              >
-                <span className="text-blue-600">+#</span>
-                Máquina
-              </label>
-              <input
-                id="nome"
-                type="text"
-                placeholder="Digite o nome da máquina..."
-                value={form.nome}
-                onChange={(e) => atualizarCampo("nome", e.target.value)}
-                className="w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-blue-400 focus:bg-white focus:ring-2 focus:ring-blue-100"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="status"
-                className="mb-2 flex items-center gap-2 text-sm font-semibold text-gray-700"
-              >
-                <span className="text-blue-600">#</span>
-                Status
-              </label>
-              <input
-                id="status"
-                type="text"
-                placeholder="Selecione o status..."
-                value={form.status}
-                onChange={(e) => atualizarCampo("status", e.target.value)}
-                className="w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-blue-400 focus:bg-white focus:ring-2 focus:ring-blue-100"
-              />
-            </div>
+          {/* Máquina */}
+          <div>
+            <label
+              htmlFor="nome"
+              className="mb-2 flex items-center gap-2 text-sm font-semibold text-gray-700"
+            >
+              <span className="text-blue-600">+#</span>
+              Máquina
+            </label>
+            <input
+              id="nome"
+              type="text"
+              placeholder="Digite o nome da máquina..."
+              value={form.nome}
+              onChange={(e) => atualizarCampo("nome", e.target.value)}
+              className="w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-blue-400 focus:bg-white focus:ring-2 focus:ring-blue-100"
+            />
           </div>
 
           {/* Descrição */}
@@ -153,14 +151,18 @@ export default function TelaCadastroMaquina() {
                 onChange={(e) => {
                   const arquivo = e.target.files?.[0];
                   if (arquivo) {
-                    // TODO: fazer upload e preencher urlFoto
-                    // const url = await uploadImagem(arquivo);
-                    // atualizarCampo("urlFoto", url);
+                    void handleArquivoSelecionado(arquivo);
                   }
                 }}
               />
             </div>
           </div>
+
+          {sucesso && (
+            <p className="text-sm text-green-600" role="status">
+              {sucesso}
+            </p>
+          )}
 
           {erro && (
             <p className="text-sm text-red-600" role="alert">
