@@ -22,8 +22,16 @@ export function useLogin() {
             const token = await authService.login({ email, senha });
             authService.saveToken(token, lembrarAcesso);
             router.push("/aluno/principal");
-        } catch {
-            setErro("Não foi possível realizar o login. Tente novamente");
+        } catch (err: unknown) {
+            console.error("[Auth] Falha no login:", err);
+
+            if (err instanceof TypeError && err.message.toLowerCase().includes("fetch")) {
+                setErro("Erro de conexão (Failed to fetch). Verifique se o backend está rodando na porta 8080 e se o CORS está liberado.");
+            } else if (err instanceof Error) {
+                setErro(err.message);
+            } else {
+                setErro("Não foi possível realizar o login. Tente novamente.");
+            }
         } finally {
             setCarregando(false);
         }
