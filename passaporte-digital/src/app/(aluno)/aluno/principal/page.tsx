@@ -1,18 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import type { Maquina } from "@/features/maquinas";
 import styles from "./page.module.css";
-
-type StatusMaquina = "ATIVA" | "MANUTENCAO" | "PARADA";
-
-type Maquina = {
-  id: number;
-  codigo: string;
-  nome: string;
-  status: StatusMaquina;
-  x: string;
-  y: string;
-};
 
 const maquinas: Maquina[] = [
   {
