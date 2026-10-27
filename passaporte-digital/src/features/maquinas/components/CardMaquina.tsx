@@ -63,7 +63,7 @@ export function CardMaquina({ maquina }: CardMaquinaProps) {
 
                 {/* Link para os detalhes */}
                 <Link
-                    href={`/professor/telaCardDetalhesMaquina/${maquina.id}`}
+                    href={`/professor/maquinas/${maquina.id}`}
                     className="flex w-full items-center justify-center rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700"
                 >
                     Ver Detalhes

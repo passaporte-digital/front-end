@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 type MaquinaForm = {
   nome: string;
@@ -9,7 +10,7 @@ type MaquinaForm = {
   urlFoto: string;
 };
 
-export default function TelaCadastroMaquina() {
+export default function CadastroMaquinaPage() {
   const [form, setForm] = useState<MaquinaForm>({
     nome: "",
     status: "",
@@ -30,19 +31,7 @@ export default function TelaCadastroMaquina() {
     setSalvando(true);
 
     try {
-      // TODO: chamar a API de cadastro de máquinas.
-      // const resposta = await fetch("URL_DA_API/maquinas", {
-      //   method: "POST",
-      //   headers: { "Content-Type": "application/json" },
-      //   body: JSON.stringify({
-      //     nome: form.nome,
-      //     status: form.status,
-      //     descricao: form.descricao,
-      //     urlFoto: form.urlFoto,
-      //   }),
-      // });
-      // if (!resposta.ok) throw new Error("Erro ao registrar máquina");
-      // await resposta.json();
+      // TODO: chamar a API de cadastro de máquinas quando pronta.
     } catch (e) {
       setErro(e instanceof Error ? e.message : "Erro inesperado");
     } finally {
@@ -54,17 +43,25 @@ export default function TelaCadastroMaquina() {
     <section className="p-4 md:p-8">
       <div className="mx-auto w-full max-w-5xl rounded-2xl bg-white p-6 shadow-2xl md:p-8">
         {/* Cabeçalho */}
-        <div className="mb-6">
-          <h1 className="text-xl font-bold text-blue-600 md:text-2xl">
-            + Nova Máquina
-          </h1>
-          <p className="mt-1 text-sm text-gray-500">
-            Registra aqui a sua nova máquina
-          </p>
+        <div className="mb-6 flex items-center justify-between">
+          <div>
+            <h1 className="text-xl font-bold text-blue-600 md:text-2xl">
+              + Nova Máquina
+            </h1>
+            <p className="mt-1 text-sm text-gray-500">
+              Registre aqui o novo equipamento no sistema.
+            </p>
+          </div>
+
+          <Link
+            href="/professor/maquinas"
+            className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-600 transition hover:bg-gray-50"
+          >
+            ← Voltar
+          </Link>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Linha: Máquina + Status */}
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             <div>
               <label
@@ -103,7 +100,6 @@ export default function TelaCadastroMaquina() {
             </div>
           </div>
 
-          {/* Descrição */}
           <div>
             <label
               htmlFor="descricao"
@@ -122,7 +118,6 @@ export default function TelaCadastroMaquina() {
             />
           </div>
 
-          {/* Anexar imagem */}
           <div>
             <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-gray-700">
               <span className="text-blue-600">#</span>
@@ -150,13 +145,8 @@ export default function TelaCadastroMaquina() {
                 type="file"
                 accept="image/jpeg,image/png"
                 className="hidden"
-                onChange={(e) => {
-                  const arquivo = e.target.files?.[0];
-                  if (arquivo) {
-                    // TODO: fazer upload e preencher urlFoto
-                    // const url = await uploadImagem(arquivo);
-                    // atualizarCampo("urlFoto", url);
-                  }
+                onChange={() => {
+                  // TODO: upload de imagem
                 }}
               />
             </div>
@@ -168,7 +158,13 @@ export default function TelaCadastroMaquina() {
             </p>
           )}
 
-          <div className="flex justify-end">
+          <div className="flex justify-end gap-3">
+            <Link
+              href="/professor/maquinas"
+              className="rounded-lg border border-gray-300 px-6 py-3 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
+            >
+              Cancelar
+            </Link>
             <button
               type="submit"
               disabled={salvando}

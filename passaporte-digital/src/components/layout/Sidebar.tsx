@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { authService } from "@/features/auth";
 import styles from "./Sidebar.module.css";
 import IconePrincipal from "./IconePrincipal";
 import IconeRegistrarSolicitacao from "./IconeRegistrarSolicitacao";
@@ -53,7 +54,11 @@ export default function Sidebar() {
         <span>Minhas solicitações</span>
       </Link>
 
-      <Link href="/login" className={styles.logout}>
+      <Link
+        href="/login"
+        onClick={() => authService.logout()}
+        className={styles.logout}
+      >
         ↪ Sair
       </Link>
     </aside>
