@@ -1,27 +1,12 @@
-"use client";
+import Image from "next/image";
+import type { Maquina } from "../types/maquina.types";
 
-import { useState } from "react";
-import { useParams } from "next/navigation";
-
-type Maquina = {
-    id: number;
-    codigo: string;
-    nome: string;
-    descricao: string | null;
-    status: string;
-    url_foto: string | null;
+type DetalhesMaquinaProps = {
+    id: string;
+    maquina: Maquina | null;
 };
 
-export default function CardDetalhesMaquina() {
-    const { id } = useParams<{ id: string }>();
-
-    const [maquina] = useState<Maquina | null>(null);
-
-    // TODO: Buscar os detalhes da máquina na API utilizando o id da rota.
-    // const resposta = await fetch(`URL_DA_API/maquinas/${id}`);
-    // const dados: Maquina = await resposta.json();
-    // setMaquina(dados);
-
+export function DetalhesMaquina({ id, maquina }: DetalhesMaquinaProps) {
     return (
         <section className="p-4 md:p-8">
             <div className="mx-auto w-full max-w-5xl rounded-2xl bg-black p-6 text-white shadow-2xl md:p-8">
@@ -93,9 +78,11 @@ export default function CardDetalhesMaquina() {
 
                         <div className="relative mt-5 flex min-h-56 flex-1 items-center justify-center overflow-hidden rounded-xl border border-gray-700 bg-gray-900">
                             {maquina?.url_foto ? (
-                                <img
+                                <Image
                                     src={maquina.url_foto}
                                     alt={`Foto de ${maquina.nome}`}
+                                    fill
+                                    unoptimized
                                     className="absolute inset-0 h-full w-full object-cover"
                                 />
                             ) : (

@@ -1,12 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import styles from "./Sidebar.module.css";
 import { usePathname } from "next/navigation";
+import { authService } from "@/features/auth";
+import styles from "./Sidebar.module.css";
 import IconePrincipal from "./IconePrincipal";
+import IconeRegistrarSolicitacao from "./IconeRegistrarSolicitacao";
+import IconeMinhasSolicitacoes from "./IconeMinhasSolicitacoes";
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const principalAtivo = pathname === "/aluno/principal";
+  const registrarAtivo = pathname === "/aluno/registrar-solicitacao";
+  const solicitacoesAtivo = pathname === "/aluno/minhas-solicitacoes";
+
   return (
     <aside className={styles.sidebar}>
       <div className={styles.user}>
@@ -14,46 +21,44 @@ export default function Sidebar() {
         <small>Aluno</small>
       </div>
 
-       <Link
+      <Link
         href="/aluno/principal"
-        className={`${styles.navLink} ${
-          pathname === "/aluno/principal" ? styles.active : ""
-        }`}
-        aria-current={
-          pathname === "/aluno/principal" ? "page" : undefined
-        }
+        className={`${styles.navLink} ${principalAtivo ? styles.active : ""}`}
+        aria-current={principalAtivo ? "page" : undefined}
       >
         <IconePrincipal />
-        <span className="text-x1">Principal</span>
+        <span>Principal</span>
       </Link>
 
       <Link
         href="/aluno/principal"
-        className={`${styles.navLink} ${
-          pathname === "/aluno/principal" ? styles.active : ""
-        }`}
-        aria-current={
-          pathname === "/aluno/principal" ? "page" : undefined
-        }
+        className={`${styles.navLink} ${registrarAtivo ? styles.active : ""}`}
+        aria-current={registrarAtivo ? "page" : undefined}
       >
-        <IconePrincipal />
-        <span className="text-x1">Registrar Solicitação</span>
+        <IconeRegistrarSolicitacao
+          size={18}
+          color={registrarAtivo ? "#000000" : "#929292"}
+        />
+        <span>Registrar solicitação</span>
       </Link>
 
       <Link
         href="/aluno/principal"
-        className={`${styles.navLink} ${
-          pathname === "/aluno/principal" ? styles.active : ""
-        }`}
-        aria-current={
-          pathname === "/aluno/principal" ? "page" : undefined
-        }
+        className={`${styles.navLink} ${solicitacoesAtivo ? styles.active : ""}`}
+        aria-current={solicitacoesAtivo ? "page" : undefined}
       >
-        <IconePrincipal />
-        <span className="text-x1">Minhas Solicitações</span>
+        <IconeMinhasSolicitacoes
+          size={18}
+          color={solicitacoesAtivo ? "#000000" : "#929292"}
+        />
+        <span>Minhas solicitações</span>
       </Link>
 
-      <Link href="/login" className={styles.logout}>
+      <Link
+        href="/login"
+        onClick={() => authService.logout()}
+        className={styles.logout}
+      >
         ↪ Sair
       </Link>
     </aside>

@@ -1,119 +1,49 @@
 .footer {
-  display: flex;
-  flex: 0 0 140px;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  flex: 0 0 clamp(80px, 13vh, 140px);
+  height: clamp(80px, 13vh, 140px);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
-  padding: 4px 8px;
-  color: white;
-  font-size: 10px;
-  height: 140px;
+  column-gap: clamp(8px, 1.2vw, 18px);
+  padding: 4px clamp(7px, 0.7vw, 12px);
   box-sizing: border-box;
+  color: #fff;
+  font-size: clamp(7px, 0.65vw, 10px);
 }
 
-.senaiFundoAzul {
+.partnerMarks { display: flex; align-items: center; gap: 4px; }
+.senaiFundoAzul, .senai, .wegBrancaPequena, .wegBranca,
+.facebook, .youtube, .linkedin, .instagram {
   display: block;
   flex-shrink: 0;
-  width: 85px;
-  height: 75px;
-  background-image: url("/images/senai-fundo-azul.png");
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
 }
+.senaiFundoAzul { width: 42px; height: 20px; background-image: url("/images/senai-fundo-azul.png"); }
+.wegBrancaPequena { width: 18px; height: 18px; background-image: url("/images/weg-branca-pequena.png"); }
+.copyright { white-space: nowrap; }
+.brands { display: flex; align-items: center; gap: clamp(22px, 4.5vw, 52px); }
+.brand { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.senai { width: clamp(54px, 5.2vw, 72px); height: clamp(26px, 3vw, 38px); background-image: url("/images/senai-branca 1.png"); }
+.wegBranca { width: clamp(28px, 3vw, 38px); height: clamp(28px, 3.5vw, 42px); background-image: url("/images/weg-branca.png"); }
+.socials { display: flex; justify-content: center; align-items: center; gap: 6px; }
+.facebook, .youtube, .linkedin, .instagram { width: 12px; height: 12px; }
+.facebook { background-image: url("/images/facebook.png"); }
+.youtube { background-image: url("/images/youtube.png"); }
+.linkedin { background-image: url("/images/linkedin.png"); }
+.instagram { background-image: url("/images/instagram.png"); }
+.help { white-space: nowrap; text-align: right; }
 
-.senai {
-  display: block;
-  flex-shrink: 0;
-  width: 100px;
-  height: 85px;
-  background-image: url("/images/senai-branca 1.png");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-}
-
-.wegBrancaPequena {
-  display: block;
-  flex-shrink: 0;
-  width: 35px;
-  height: 30px;
-  background-image: url("/images/weg-branca-pequena.png");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-  align-self: center;
-}
-
-.wegBranca {
-  display: block;
-  flex-shrink: 0;
-  width: 60px;
-  height: 75px;
-  background-image: url("/images/weg-branca.png");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-  align-self: center;
-}
-
-.facebook {
-  display: block;
-  flex-shrink: 0;
-  width: 25px;
-  height: 20px;
-  background-image: url("/images/facebook.png");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-  align-self: center;
-  cursor: pointer;
-}
-
-.youtube {
-  display: block;
-  flex-shrink: 0;
-  width: 25px;
-  height: 20px;
-  background-image: url("/images/youtube.png");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-  align-self: center;
-  cursor: pointer;
-}
-
-.linkedin {
-  display: block;
-  flex-shrink: 0;
-  width: 25px;
-  height: 20px;
-  background-image: url("/images/linkedin.png");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-  align-self: center;
-  cursor: pointer;
-}
-
-.instagram {
-  display: block;
-  flex-shrink: 0;
-  width: 25px;
-  height: 20px;
-  background-image: url("/images/instagram.png");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-  align-self: center;
-  cursor: pointer;
-}
-
-@media (max-width: 700px) {
-    
-    .footer {
-    justify-content: center;
+@media (max-width: 760px) {
+  .footer {
+    height: auto;
+    flex-basis: auto;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 12px;
+    padding: 18px;
     text-align: center;
   }
+  .copyright, .help { white-space: normal; text-align: center; }
 }

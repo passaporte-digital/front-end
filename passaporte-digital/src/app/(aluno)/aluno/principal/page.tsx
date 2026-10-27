@@ -1,18 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import type { Maquina } from "@/features/maquinas";
 import styles from "./page.module.css";
-
-type StatusMaquina = "ATIVA" | "MANUTENCAO" | "PARADA";
-
-type Maquina = {
-  id: number;
-  codigo: string;
-  nome: string;
-  status: StatusMaquina;
-  x: string;
-  y: string;
-};
 
 const maquinas: Maquina[] = [
   {
@@ -107,7 +97,7 @@ export default function AlunoPrincipalPage() {
       <section className={styles.machineSection}>
         <div className={styles.mapCard}>
           <div className={styles.sectionHeader}>
-            <h2>⌖ Mapa de Máquinas</h2>
+            <h2>Mapa de Máquinas</h2>
             <p>Visualize o status das máquinas por aqui.</p>
           </div>
 
