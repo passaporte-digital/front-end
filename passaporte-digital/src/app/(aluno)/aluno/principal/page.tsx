@@ -107,7 +107,7 @@ export default function AlunoPrincipalPage() {
       <section className={styles.machineSection}>
         <div className={styles.mapCard}>
           <div className={styles.sectionHeader}>
-            <h2>⌖ Mapa de Máquinas</h2>
+            <h2>Mapa de Máquinas</h2>
             <p>Visualize o status das máquinas por aqui.</p>
           </div>
 
