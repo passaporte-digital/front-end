@@ -10,6 +10,9 @@ type MaquinaForm = {
   urlFoto: string;
 };
 
+const TIPOS_IMAGEM_ACEITOS = ["image/jpeg", "image/png"];
+const TAMANHO_MAXIMO_BYTES = 10 * 1024 * 1024;
+
 export default function TelaCadastroMaquina() {
   const [form, setForm] = useState<MaquinaForm>({
     nome: "",
@@ -28,6 +31,16 @@ export default function TelaCadastroMaquina() {
 
   async function handleArquivoSelecionado(arquivo: File | null) {
     if (!arquivo) {
+      return;
+    }
+
+    if (!TIPOS_IMAGEM_ACEITOS.includes(arquivo.type)) {
+      setErro("Formato inválido. Envie uma imagem JPG ou PNG.");
+      return;
+    }
+
+    if (arquivo.size > TAMANHO_MAXIMO_BYTES) {
+      setErro("Imagem muito grande. O tamanho máximo é 10MB.");
       return;
     }
 
@@ -96,6 +109,7 @@ export default function TelaCadastroMaquina() {
               type="text"
               placeholder="Digite o nome da máquina..."
               value={form.nome}
+              maxLength={100}
               onChange={(e) => atualizarCampo("nome", e.target.value)}
               className="w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-blue-400 focus:bg-white focus:ring-2 focus:ring-blue-100"
             />
@@ -114,6 +128,7 @@ export default function TelaCadastroMaquina() {
               id="descricao"
               placeholder="Descreva a máquina detalhadamente, com todas as informações necessárias..."
               value={form.descricao}
+              maxLength={500}
               onChange={(e) => atualizarCampo("descricao", e.target.value)}
               rows={5}
               className="w-full resize-y rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-blue-400 focus:bg-white focus:ring-2 focus:ring-blue-100"
@@ -143,6 +158,16 @@ export default function TelaCadastroMaquina() {
               <p className="mt-1 text-xs text-gray-400">
                 Aceitamos JPG e PNG (Máx. 10MB por arquivo, opcional)
               </p>
+              {fazendoUpload && (
+                <p className="mt-2 text-xs font-semibold text-blue-600" role="status">
+                  Enviando imagem...
+                </p>
+              )}
+              {!fazendoUpload && form.urlFoto && (
+                <p className="mt-2 text-xs font-semibold text-green-600" role="status">
+                  Imagem anexada com sucesso.
+                </p>
+              )}
               <input
                 id="arquivo"
                 type="file"
@@ -173,7 +198,7 @@ export default function TelaCadastroMaquina() {
           <div className="flex justify-end">
             <button
               type="submit"
-              disabled={salvando}
+              disabled={salvando || fazendoUpload}
               className="flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-400"
             >
               {salvando ? "Salvando..." : "Registrar máquina"}

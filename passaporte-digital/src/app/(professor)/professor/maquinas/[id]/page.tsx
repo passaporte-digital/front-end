@@ -7,8 +7,7 @@ import { useParams } from "next/navigation";
 import { maquinaService } from "./maquinaService";
 import type { MaquinaDetalhes } from "./maquina";
 
-const IMAGEM_FALLBACK =
-  "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80";
+const IMAGEM_FALLBACK = "/images/maquinas/sem-imagem.svg";
 
 export default function DetalhesMaquinaPage() {
   const params = useParams<{ id: string }>();
@@ -17,11 +16,13 @@ export default function DetalhesMaquinaPage() {
   const [maquina, setMaquina] = useState<MaquinaDetalhes | null>(null);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
+  const [fotoComErro, setFotoComErro] = useState(false);
 
   async function carregar() {
     if (!id) return;
     setCarregando(true);
     setErro(null);
+    setFotoComErro(false);
     try {
       const dados = await maquinaService.obterMaquinaPorId(id);
       setMaquina(dados);
@@ -83,7 +84,7 @@ export default function DetalhesMaquinaPage() {
 
   // Dados reais retornados pela API (localhost:8080)
   const codigoOuId = maquina.codigo || (maquina.id ? String(maquina.id).padStart(2, "0") : String(id).padStart(2, "0"));
-  const nome = maquina.nome || "Máquina sem nome";
+  const nome = maquina.nome ?? "";
   const statusTexto = maquina.status || "Operacional";
   const descricao = maquina.descricao || "Nenhuma descrição cadastrada no sistema.";
   
@@ -92,6 +93,7 @@ export default function DetalhesMaquinaPage() {
   const horaManutencao = maquina.ultimaManutencaoHora || "";
 
   const foto = maquina.urlFoto || maquina.url_foto || IMAGEM_FALLBACK;
+  const fotoExibida = fotoComErro ? IMAGEM_FALLBACK : foto;
 
   const stLower = statusTexto.toLowerCase();
   const isOperacional =
@@ -233,10 +235,11 @@ export default function DetalhesMaquinaPage() {
             </h2>
             <div className="w-full relative rounded-[18px] overflow-hidden border-2 border-[#3c7fbe] shadow-sm bg-slate-100 aspect-[16/10]">
               <Image
-                src={foto}
+                src={fotoExibida}
                 alt={`Evidências ${nome}`}
                 fill
                 unoptimized
+                onError={() => setFotoComErro(true)}
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 360px"
                 priority

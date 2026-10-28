@@ -6,8 +6,7 @@ import Image from "next/image";
 import { maquinaService } from "./maquinaService";
 import type { Maquina } from "./maquina";
 
-const IMAGEM_FALLBACK =
-  "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80";
+const IMAGEM_FALLBACK = "/images/maquinas/sem-imagem.svg";
 
 function CardMaquina({ maquina }: { maquina: Maquina }) {
   const [imgSrc, setImgSrc] = useState(
