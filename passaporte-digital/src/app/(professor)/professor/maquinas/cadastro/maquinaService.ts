@@ -17,7 +17,7 @@ async function cadastrarMaquina(request: MaquinaRequest): Promise<MaquinaRespons
     headers: authHeaders(),
     body: JSON.stringify({
       nome: request.nome,
-     Ultima: request.descricao ?? null,
+      descricao: request.descricao ?? null,
       urlFoto: request.urlFoto ?? null,
     }),
   });
@@ -52,7 +52,10 @@ async function uploadImagem(arquivo: File): Promise<string> {
   }
 
   const dados = await resposta.json();
-  return dados.url as string;
+  const url = dados.url as string;
+
+  // A API pode devolver caminho relativo (ex.: /uploads/foto.jpg)
+  return /^https?:\/\//i.test(url) ? url : `${API_BASE}${url.startsWith("/") ? "" : "/"}${url}`;
 }
 
 export const maquinaService = {
