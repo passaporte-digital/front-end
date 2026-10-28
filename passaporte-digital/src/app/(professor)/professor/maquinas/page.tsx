@@ -4,9 +4,16 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { maquinaService } from "./maquinaService";
+import { USAR_DADOS_DEMO, listarMaquinasDemo } from "./dadosDemo";
 import type { Maquina } from "./maquina";
 
 const IMAGEM_FALLBACK = "/images/maquinas/sem-imagem.svg";
+
+/** Fonte única da listagem: demo ou API, conforme a flag em `dadosDemo.ts`. */
+async function carregarMaquinas(): Promise<Maquina[]> {
+  if (USAR_DADOS_DEMO) return listarMaquinasDemo();
+  return maquinaService.listarMaquinas();
+}
 
 function CardMaquina({ maquina }: { maquina: Maquina }) {
   const [imgSrc, setImgSrc] = useState(
@@ -85,7 +92,7 @@ export default function MaquinasPage() {
     setCarregando(true);
     setErro(null);
     try {
-      const dados = await maquinaService.listarMaquinas();
+      const dados = await carregarMaquinas();
       setMaquinas(dados);
     } catch (e) {
       setErro(
@@ -102,8 +109,7 @@ export default function MaquinasPage() {
   useEffect(() => {
     let cancelado = false;
 
-    maquinaService
-      .listarMaquinas()
+    carregarMaquinas()
       .then((dados) => {
         if (!cancelado) setMaquinas(dados);
       })
