@@ -6,9 +6,9 @@ import type { Maquina } from "./maquina";
  * `true`  → a tela usa as máquinas abaixo (mesmo padrão do dashboard, que
  *           também está com dados de demonstração enquanto o back-end não
  *           expõe `GET /maquinas` de forma estável).
- * `false` → a tela volta a consumir a API real, sem mudar mais nada.
+ * `false` → a tela consome a API real (`GET /maquinas` em `NEXT_PUBLIC_API_URL`).
  */
-export const USAR_DADOS_DEMO = true;
+export const USAR_DADOS_DEMO = false;
 
 const MAQUINAS_DEMO: Maquina[] = [
   {
