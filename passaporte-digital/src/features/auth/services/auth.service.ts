@@ -1,4 +1,4 @@
-import type { LoginCredentials, AuthResponse } from "../types/auth.types";
+import type { LoginCredentials, AuthResponse, UsuarioAtual } from "../types/auth.types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
 
@@ -61,6 +61,21 @@ export const authService = {
     getToken(): string | null {
         if (typeof window === "undefined") return null;
         return localStorage.getItem("token") ?? sessionStorage.getItem("token");
+    },
+
+    async obterUsuarioAtual(): Promise<UsuarioAtual> {
+        const token = this.getToken();
+
+        const response = await fetch(`${API_BASE}/users/me`, {
+            headers: token ? { Authorization: `Bearer ${token}` } : {},
+            cache: "no-store",
+        });
+
+        if (!response.ok) {
+            throw new Error(`Erro ${response.status}: não foi possível carregar o usuário logado.`);
+        }
+
+        return (await response.json()) as UsuarioAtual;
     },
 
     logout(): void {

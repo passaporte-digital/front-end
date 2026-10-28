@@ -4,6 +4,16 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { authService } from "../services/auth.service";
 
+// Define a tela inicial de acordo com o perfil do usuário autenticado
+async function obterRotaInicial(): Promise<string> {
+    try {
+        const usuario = await authService.obterUsuarioAtual();
+        return usuario.role === "PROFESSOR" ? "/professor" : "/aluno/principal";
+    } catch {
+        return "/aluno/principal";
+    }
+}
+
 export function useLogin() {
     const router = useRouter();
     const [email, setEmail] = useState("");
@@ -21,7 +31,7 @@ export function useLogin() {
         try {
             const token = await authService.login({ email, senha });
             authService.saveToken(token, lembrarAcesso);
-            router.push("/aluno/principal");
+            router.push(await obterRotaInicial());
         } catch (err: unknown) {
             if (err instanceof TypeError && err.message.toLowerCase().includes("fetch")) {
                 setErro("Erro de conexão (Failed to fetch). Verificar se o backend está rodando na porta 8080 e se o CORS está liberado.");
