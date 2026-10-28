@@ -100,12 +100,34 @@ export default function MaquinasPage() {
   }
 
   useEffect(() => {
-    buscarMaquinas();
+    let cancelado = false;
+
+    maquinaService
+      .listarMaquinas()
+      .then((dados) => {
+        if (!cancelado) setMaquinas(dados);
+      })
+      .catch((e: unknown) => {
+        if (cancelado) return;
+        setErro(
+          e instanceof Error
+            ? e.message
+            : "Erro ao conectar à API (http://localhost:8080/maquinas)"
+        );
+        setMaquinas([]);
+      })
+      .finally(() => {
+        if (!cancelado) setCarregando(false);
+      });
+
+    return () => {
+      cancelado = true;
+    };
   }, []);
 
   return (
-    <section className="p-6">
-      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <section className="flex flex-col gap-6">
+      <div className="flex flex-col gap-4 @md:flex-row @md:items-center @md:justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-800">
             Máquinas e Equipamentos
@@ -150,7 +172,7 @@ export default function MaquinasPage() {
       )}
 
       {carregando ? (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 @md:grid-cols-2 @3xl:grid-cols-3">
           {[1, 2, 3].map((i) => (
             <div
               key={i}
@@ -174,7 +196,7 @@ export default function MaquinasPage() {
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 @md:grid-cols-2 @3xl:grid-cols-3">
           {maquinas.map((maquina) => (
             <CardMaquina key={maquina.id} maquina={maquina} />
           ))}

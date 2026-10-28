@@ -39,21 +39,44 @@ export default function DetalhesMaquinaPage() {
   }
 
   useEffect(() => {
-    carregar();
+    if (!id) return;
+    let cancelado = false;
+
+    maquinaService
+      .obterMaquinaPorId(id)
+      .then((dados) => {
+        if (!cancelado) setMaquina(dados);
+      })
+      .catch((e: unknown) => {
+        if (cancelado) return;
+        setErro(
+          e instanceof Error
+            ? e.message
+            : "Erro ao conectar à API (http://localhost:8080/maquinas)"
+        );
+        setMaquina(null);
+      })
+      .finally(() => {
+        if (!cancelado) setCarregando(false);
+      });
+
+    return () => {
+      cancelado = true;
+    };
   }, [id]);
 
   if (carregando) {
     return (
-      <main className="min-h-screen bg-[#f3f5f9] flex items-center justify-center p-4 sm:p-8 md:p-12">
-        <div className="w-full max-w-[860px] h-[360px] bg-white rounded-[28px] animate-pulse shadow-sm" />
-      </main>
+      <div className="flex justify-center">
+        <div className="h-[360px] w-full max-w-[860px] animate-pulse rounded-[20px] bg-gray-100" />
+      </div>
     );
   }
 
   if (erro || !maquina) {
     return (
-      <main className="min-h-screen bg-[#f3f5f9] flex items-center justify-center p-4 sm:p-8 md:p-12 font-sans">
-        <div className="w-full max-w-[620px] bg-white rounded-[28px] border border-red-200 p-8 shadow-sm text-center">
+      <div className="flex justify-center font-sans">
+        <div className="w-full max-w-[620px] rounded-[20px] border border-red-200 p-8 text-center">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-100 text-red-600 mb-4">
             <span className="text-xl font-bold">!</span>
           </div>
@@ -78,7 +101,7 @@ export default function DetalhesMaquinaPage() {
             </Link>
           </div>
         </div>
-      </main>
+      </div>
     );
   }
 
@@ -104,18 +127,18 @@ export default function DetalhesMaquinaPage() {
     stLower.includes("manuten") || stLower.includes("reparo");
 
   return (
-    <main className="min-h-screen bg-[#f3f5f9] flex items-center justify-center p-4 sm:p-8 md:p-12 font-sans">
+    <div className="flex justify-center font-sans">
       {/* Card Principal - Idêntico ao da foto, com dados reais da API */}
-      <div className="w-full max-w-[860px] mx-auto bg-white rounded-[28px] border border-[#d6e4f0] shadow-[0_8px_30px_rgba(0,0,0,0.06)] p-6 sm:p-8 md:p-9 text-neutral-900">
+      <div className="mx-auto w-full max-w-[860px] rounded-[20px] border border-[#d6e4f0] p-5 text-neutral-900 @xl:p-8">
         
         {/* Cabeçalho */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-[#9fc2e4]">
+        <div className="flex flex-col gap-4 border-b border-[#9fc2e4] pb-5 @lg:flex-row @lg:items-center @lg:justify-between">
           {/* Esquerda: Ícone do documento + Título e Subtítulo */}
           <div className="flex items-center gap-3">
             <div className="flex-shrink-0 text-[#005eb8]">
               {/* Ícone de documento com enrolamento na base igual ao da foto */}
               <svg
-                className="w-11 h-11 sm:w-12 sm:h-12"
+                className="w-11 h-11 @md:w-12 @md:h-12"
                 viewBox="0 0 44 48"
                 fill="none"
                 stroke="#005eb8"
@@ -131,19 +154,19 @@ export default function DetalhesMaquinaPage() {
             </div>
 
             <div>
-              <h1 className="text-2xl sm:text-[28px] font-extrabold text-[#005eb8] tracking-tight leading-none">
+              <h1 className="text-2xl @md:text-[28px] font-extrabold text-[#005eb8] tracking-tight leading-none">
                 Equipamentos #{codigoOuId}
               </h1>
-              <p className="text-xs sm:text-[13px] text-[#8e9ca7] font-normal mt-1.5">
+              <p className="text-xs @md:text-[13px] text-[#8e9ca7] font-normal mt-1.5">
                 Vizualize Informações das máquinas cadastradas no sistema
               </p>
             </div>
           </div>
 
           {/* Direita: Pílula de Status vinda da API */}
-          <div className="self-start sm:self-center">
+          <div className="self-start @md:self-center">
             <span
-              className={`inline-flex items-center justify-center px-8 sm:px-11 py-2 sm:py-2.5 rounded-full font-extrabold text-sm sm:text-[15px] tracking-wide shadow-sm ${
+              className={`inline-flex items-center justify-center px-8 @md:px-11 py-2 @md:py-2.5 rounded-full font-extrabold text-sm @md:text-[15px] tracking-wide shadow-sm ${
                 isOperacional
                   ? "bg-[#3ca92c] text-black"
                   : isManutencao
@@ -157,14 +180,14 @@ export default function DetalhesMaquinaPage() {
         </div>
 
         {/* Seção Central Dividida */}
-        <div className="grid grid-cols-1 md:grid-cols-12 mt-5">
+        <div className="grid grid-cols-1 @xl:grid-cols-12 mt-5">
           {/* Lado Esquerdo: Informações Técnicas e Descrição (~58%) */}
-          <div className="md:col-span-7 flex flex-col justify-between md:pr-7 md:border-r border-[#9fc2e4]">
+          <div className="@xl:col-span-7 flex flex-col justify-between @xl:pr-7 @xl:border-r border-[#9fc2e4]">
             {/* Topo do Lado Esquerdo: Máquina e Última Manutenção */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-4 border-b border-[#9fc2e4]">
+            <div className="grid grid-cols-1 @md:grid-cols-2 gap-4 pb-4 border-b border-[#9fc2e4]">
               {/* Bloco Máquina */}
-              <div className="sm:pr-4 sm:border-r border-[#9fc2e4]">
-                <div className="flex items-center gap-2 text-[#005eb8] font-bold text-sm sm:text-[14px]">
+              <div className="@md:pr-4 @md:border-r border-[#9fc2e4]">
+                <div className="flex items-center gap-2 text-[#005eb8] font-bold text-sm @md:text-[14px]">
                   {/* Ícone de Máquina */}
                   <svg
                     className="w-4 h-4 flex-shrink-0"
@@ -183,14 +206,14 @@ export default function DetalhesMaquinaPage() {
                   </svg>
                   <span>Máquina</span>
                 </div>
-                <p className="mt-2 text-base sm:text-[17px] font-extrabold text-black tracking-tight">
+                <p className="mt-2 text-base @md:text-[17px] font-extrabold text-black tracking-tight">
                   {nome}
                 </p>
               </div>
 
               {/* Bloco Última Manutenção */}
-              <div className="sm:pl-3">
-                <div className="flex items-center gap-2 text-[#005eb8] font-bold text-sm sm:text-[14px]">
+              <div className="@md:pl-3">
+                <div className="flex items-center gap-2 text-[#005eb8] font-bold text-sm @md:text-[14px]">
                   {/* Ícone de Calendário */}
                   <svg
                     className="w-4 h-4 flex-shrink-0"
@@ -211,7 +234,7 @@ export default function DetalhesMaquinaPage() {
                   </svg>
                   <span>Última Manutenção</span>
                 </div>
-                <p className="mt-2 text-base sm:text-[17px] font-extrabold text-black tracking-tight whitespace-pre">
+                <p className="mt-2 text-base @md:text-[17px] font-extrabold text-black tracking-tight whitespace-pre">
                   {dataManutencao} {horaManutencao}
                 </p>
               </div>
@@ -219,18 +242,18 @@ export default function DetalhesMaquinaPage() {
 
             {/* Base do Lado Esquerdo: Descrição */}
             <div className="pt-4">
-              <h2 className="text-[#005eb8] font-bold text-sm sm:text-[15px] mb-2">
+              <h2 className="text-[#005eb8] font-bold text-sm @md:text-[15px] mb-2">
                 Descrição
               </h2>
-              <p className="text-xs sm:text-[13px] text-[#2b2b2b] leading-[1.65] text-justify sm:text-left">
+              <p className="text-xs @md:text-[13px] text-[#2b2b2b] leading-[1.65] text-justify @md:text-left">
                 {descricao}
               </p>
             </div>
           </div>
 
           {/* Lado Direito: Evidências (~42%) */}
-          <div className="md:col-span-5 flex flex-col items-center justify-start md:pl-7 pt-5 md:pt-0">
-            <h2 className="text-[#005eb8] font-bold text-sm sm:text-[15px] mb-2.5 text-center">
+          <div className="@xl:col-span-5 flex flex-col items-center justify-start @xl:pl-7 pt-5 @xl:pt-0">
+            <h2 className="text-[#005eb8] font-bold text-sm @md:text-[15px] mb-2.5 text-center">
               Evidências
             </h2>
             <div className="w-full relative rounded-[18px] overflow-hidden border-2 border-[#3c7fbe] shadow-sm bg-slate-100 aspect-[16/10]">
@@ -249,6 +272,6 @@ export default function DetalhesMaquinaPage() {
         </div>
 
       </div>
-    </main>
+    </div>
   );
 }

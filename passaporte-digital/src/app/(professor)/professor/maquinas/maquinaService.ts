@@ -20,8 +20,10 @@ export const maquinaService = {
     });
 
     if (!resposta.ok) {
-      const corpo = await resposta.text().catch(() => "");
-      throw new Error(`Erro ao buscar máquinas da API (${resposta.status}): ${corpo || resposta.statusText}`);
+      const detalhe = (await resposta.text().catch(() => "")).trim();
+      throw new Error(
+        `Erro ${resposta.status} ao buscar máquinas${detalhe ? `: ${detalhe}` : ""}.`
+      );
     }
 
     const dados = await resposta.json();
