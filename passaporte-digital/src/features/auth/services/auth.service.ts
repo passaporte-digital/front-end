@@ -5,10 +5,6 @@ const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
 export const authService = {
     async login(credentials: LoginCredentials): Promise<string> {
         const endpoint = `${API_BASE}/auth/login`;
-        console.log(`[Auth] Enviando requisição para: ${endpoint}`, {
-            email: credentials.email,
-            senha: "***",
-        });
 
         const response = await fetch(endpoint, {
             method: "POST",
@@ -20,28 +16,10 @@ export const authService = {
         });
 
         if (!response.ok) {
-            let errorDetails = "";
-            try {
-                const errorJson = await response.json();
-                errorDetails = errorJson.message || errorJson.error || JSON.stringify(errorJson);
-            } catch {
-                errorDetails = await response.text().catch(() => "");
+            const errorDetails = await response.text().catch(() => "");
+            if (response.status === 401 || response.status === 403) {
+                throw new Error("Email ou senha incorretos.");
             }
-
-            console.error(`[Auth] Erro retornado pela API (${response.status}):`, errorDetails);
-
-            if (response.status === 404) {
-                throw new Error(
-                    `Endpoint não encontrado (404 em ${endpoint}). Verifique a rota no Controller Java.`
-                );
-            } else if (response.status === 401 || response.status === 403) {
-                throw new Error("Email ou senha incorretos (401/403).");
-            } else if (response.status === 400) {
-                throw new Error(
-                    `Requisição inválida (400). O backend Java pode esperar campos com nomes diferentes. Detalhes: ${errorDetails || "Bad Request"}`
-                );
-            }
-
             throw new Error(`Erro ${response.status}: ${errorDetails || "Falha na autenticação"}`);
         }
 
@@ -68,7 +46,6 @@ export const authService = {
         }
 
         if (!token) {
-            console.error("[Auth] Resposta recebida da API não contém token:", data);
             throw new Error("A API respondeu com sucesso (200), mas não retornou o token esperado no corpo.");
         }
 

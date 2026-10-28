@@ -23,10 +23,8 @@ export function useLogin() {
             authService.saveToken(token, lembrarAcesso);
             router.push("/aluno/principal");
         } catch (err: unknown) {
-            console.error("[Auth] Falha no login:", err);
-
             if (err instanceof TypeError && err.message.toLowerCase().includes("fetch")) {
-                setErro("Erro de conexão (Failed to fetch). Verifique se o backend está rodando na porta 8080 e se o CORS está liberado.");
+                setErro("Erro de conexão (Failed to fetch). Verificar se o backend está rodando na porta 8080 e se o CORS está liberado.");
             } else if (err instanceof Error) {
                 setErro(err.message);
             } else {
