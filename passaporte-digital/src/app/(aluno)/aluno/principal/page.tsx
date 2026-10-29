@@ -1,8 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import type { Maquina } from "@/features/maquinas";
+import type { Maquina } from "@/app/(professor)/professor/maquinas/maquina";
 import styles from "./page.module.css";
+import IconeMaquinasAtivas from "@/components/layout/IconeMaquinasAtivas";
+import IconeMaquinasParadas from "@/components/layout/IconeMaquinasParadas";
+import IconeSolicitacoesPendentes from "@/components/layout/IconeSolicitacoesPendentes";
+import IconeMaquinaManutencao from "@/components/layout/IconeMaquinaManutencao";
+import IconeSelecionarMaquina from "@/components/layout/IconeSelecionarMaquina";
 
 const maquinas: Maquina[] = [
   {
@@ -45,28 +50,28 @@ const indicadores = [
     valor: "10",
     descricao: "Disponíveis",
     cor: "green",
-    icone: "✓",
+    icone: <IconeMaquinasAtivas />,
   },
   {
     titulo: "Solicitações pendentes",
     valor: "6",
     descricao: "Aguardando análise",
     cor: "blue",
-    icone: "◷",
+    icone: <IconeSolicitacoesPendentes />,
   },
   {
     titulo: "Máquinas paradas",
     valor: "2",
     descricao: "Indisponíveis",
     cor: "red",
-    icone: "⚠",
+    icone: <IconeMaquinasParadas />,
   },
   {
-    titulo: "Em manutenção",
+    titulo: "Máquina em manutenção",
     valor: "34",
-    descricao: "Em atendimento",
+    descricao: "Em manutenção",
     cor: "yellow",
-    icone: "⚒",
+    icone: <IconeMaquinaManutencao />,
   },
 ];
 
@@ -87,9 +92,10 @@ export default function AlunoPrincipalPage() {
             <div className={styles.indicatorValue}>
               <span>{item.icone}</span>
               <b>{item.valor}</b>
+              <small>{item.descricao}</small>
             </div>
 
-            <small>{item.descricao}</small>
+            
           </article>
         ))}
       </section>
@@ -144,7 +150,9 @@ export default function AlunoPrincipalPage() {
         <aside className={styles.detailsCard}>
           {maquinaSelecionada ? (
             <>
-              <span className={styles.machineIcon}>⚙</span>
+              <span className={styles.machineIcon}>
+              ⚙️
+              </span>
 
               <h2>{maquinaSelecionada.nome}</h2>
 
@@ -175,7 +183,11 @@ export default function AlunoPrincipalPage() {
             </>
           ) : (
             <>
-              <span className={styles.machineIcon}>⚒</span>
+              <span className={styles.machineIcon}>
+                <IconeSelecionarMaquina 
+                  size={100}
+                />
+              </span>
               <h2>Selecione uma máquina</h2>
               <p>
                 Clique em um equipamento no mapa
