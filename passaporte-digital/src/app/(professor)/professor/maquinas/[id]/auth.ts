@@ -1,16 +1,14 @@
-const TOKEN_KEY = "passaporte-digital:token";
+import { authService } from "@/features/auth/services/auth.service";
 
+// Mantém os helpers locais alinhados à chave de token usada pelo login
 export function getToken(): string | null {
-  if (typeof window === "undefined") return null;
-  return localStorage.getItem(TOKEN_KEY);
+  return authService.getToken();
 }
 
 export function setToken(token: string): void {
-  if (typeof window === "undefined") return;
-  localStorage.setItem(TOKEN_KEY, token);
+  authService.saveToken(token, true);
 }
 
 export function clearToken(): void {
-  if (typeof window === "undefined") return;
-  localStorage.removeItem(TOKEN_KEY);
+  authService.logout();
 }
