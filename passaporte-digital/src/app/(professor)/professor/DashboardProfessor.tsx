@@ -58,24 +58,32 @@ export default function DashboardProfessor() {
           valor={kpis.total}
           fundo="#E3EDFF"
           indice={0}
+          icone="chamados"
+          unidade="chamados"
         />
         <KpiCard
           titulo="Solicitações em Análise"
           valor={kpis.emAnalise}
           fundo="#FBF7D2"
           indice={1}
+          icone="analise"
+          unidade="solicitações"
         />
         <KpiCard
           titulo="Solicitações em Atendimento"
           valor={kpis.emAtendimento}
           fundo="#FFEACC"
           indice={2}
+          icone="atendimento"
+          unidade="solicitações"
         />
         <KpiCard
           titulo="Solicitações Concluídas"
           valor={kpis.concluidas}
           fundo="#D0EFCC"
           indice={3}
+          icone="concluida"
+          unidade="solicitações"
         />
       </div>
 

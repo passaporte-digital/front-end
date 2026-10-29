@@ -99,10 +99,14 @@ export default function SidebarProfessor() {
   return (
     <aside className={styles.sidebar}>
       <div className={styles.user}>
-        <strong>Olá Docente</strong>
-        {nome && <small>{nome}</small>}
+        <span className={styles.userIcon}><Icone caminho="M6 3h12v18H6zM9 3v8l3-2 3 2V3M9 17h6" /></span>
+        <div className={styles.userText}>
+          <strong>Olá Docente <span aria-hidden="true">👋</span></strong>
+          {nome && <small>{nome}</small>}
+        </div>
       </div>
 
+      <nav className={styles.menu} aria-label="Menu do professor">
       {ITENS.map((item) => {
         const ativo = item.href === hrefAtivo;
 
@@ -116,7 +120,6 @@ export default function SidebarProfessor() {
             >
               <Icone caminho={CAMINHOS_ICONE[item.icone]} />
               <span>{item.label}</span>
-              <span className={styles.breve}>em breve</span>
             </span>
           );
         }
@@ -137,6 +140,7 @@ export default function SidebarProfessor() {
       <Link href="/login" onClick={() => authService.logout()} className={styles.logout}>
         ↪ Sair
       </Link>
+      </nav>
     </aside>
   );
 }
