@@ -1,10 +1,19 @@
+
 "use client";
 
 import { useState } from "react";
-import type { Maquina } from "@/features/maquinas";
 import styles from "./page.module.css";
 
-const maquinas: Maquina[] = [
+type MaquinaMapa = {
+  id: number;
+  codigo: string;
+  nome: string;
+  status: "ATIVA" | "MANUTENCAO" | "PARADA";
+  x: string;
+  y: string;
+};
+
+const maquinas: MaquinaMapa[] = [
   {
     id: 1,
     codigo: "M-01",
@@ -68,11 +77,56 @@ const indicadores = [
     cor: "yellow",
     icone: "⚒",
   },
-];
+] as const;
+
+type CorIndicador = (typeof indicadores)[number]["cor"];
+
+type ClasseStatus = MaquinaMapa["status"];
+
+function obterClasse(
+  classe: string | undefined,
+): string {
+  return classe ?? "";
+}
 
 export default function AlunoPrincipalPage() {
   const [maquinaSelecionada, setMaquinaSelecionada] =
-    useState<Maquina | null>(null);
+    useState<MaquinaMapa | null>(null);
+
+  const classesIndicador: Record<CorIndicador, string> = {
+    green: obterClasse(styles.green),
+    blue: obterClasse(styles.blue),
+    red: obterClasse(styles.red),
+    yellow: obterClasse(styles.yellow),
+  };
+
+  const classesStatus: Record<ClasseStatus, string> = {
+    ATIVA: obterClasse(styles.ATIVA),
+    MANUTENCAO: obterClasse(styles.MANUTENCAO),
+    PARADA: obterClasse(styles.PARADA),
+  };
+
+  function obterNomeStatus(status: ClasseStatus) {
+    switch (status) {
+      case "ATIVA":
+        return "Ativa";
+      case "MANUTENCAO":
+        return "Em manutenção";
+      case "PARADA":
+        return "Parada";
+    }
+  }
+
+  function obterIconeStatus(status: ClasseStatus) {
+    switch (status) {
+      case "ATIVA":
+        return "✓";
+      case "MANUTENCAO":
+        return "⚒";
+      case "PARADA":
+        return "!";
+    }
+  }
 
   return (
     <div className={styles.dashboard}>
@@ -80,7 +134,7 @@ export default function AlunoPrincipalPage() {
         {indicadores.map((item) => (
           <article
             key={item.titulo}
-            className={`${styles.indicator} ${styles[item.cor]}`}
+            className={`${styles.indicator} ${classesIndicador[item.cor]}`}
           >
             <strong>{item.titulo}</strong>
 
@@ -112,24 +166,23 @@ export default function AlunoPrincipalPage() {
                 type="button"
                 title={maquina.nome}
                 aria-label={`Selecionar ${maquina.codigo}: ${maquina.nome}`}
+                aria-pressed={maquinaSelecionada?.id === maquina.id}
                 onClick={() => setMaquinaSelecionada(maquina)}
                 className={[
                   styles.machinePin,
-                  styles[maquina.status],
+                  classesStatus[maquina.status],
                   maquinaSelecionada?.id === maquina.id
-                    ? styles.selectedPin
+                    ? obterClasse(styles.selectedPin)
                     : "",
-                ].join(" ")}
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
                 style={{
                   left: maquina.x,
                   top: maquina.y,
                 }}
               >
-                {maquina.status === "ATIVA" && "✓"}
-                {maquina.status === "MANUTENCAO" && "⚒"}
-                {maquina.status === "PARADA" && "!"}
-                {" "}
-                {maquina.codigo}
+                {obterIconeStatus(maquina.status)} {maquina.codigo}
               </button>
             ))}
           </div>
@@ -148,21 +201,12 @@ export default function AlunoPrincipalPage() {
 
               <h2>{maquinaSelecionada.nome}</h2>
 
-              <p>
-                Código: {maquinaSelecionada.codigo}
-              </p>
+              <p>Código: {maquinaSelecionada.codigo}</p>
 
               <span
-                className={`${styles.status} ${
-                  styles[maquinaSelecionada.status]
-                }`}
+                className={`${styles.status} ${classesStatus[maquinaSelecionada.status]}`}
               >
-                {maquinaSelecionada.status === "ATIVA" &&
-                  "Ativa"}
-                {maquinaSelecionada.status === "MANUTENCAO" &&
-                  "Em manutenção"}
-                {maquinaSelecionada.status === "PARADA" &&
-                  "Parada"}
+                {obterNomeStatus(maquinaSelecionada.status)}
               </span>
 
               <button
@@ -178,8 +222,8 @@ export default function AlunoPrincipalPage() {
               <span className={styles.machineIcon}>⚒</span>
               <h2>Selecione uma máquina</h2>
               <p>
-                Clique em um equipamento no mapa
-                para ver mais detalhes.
+                Clique em um equipamento no mapa para ver
+                mais detalhes.
               </p>
             </>
           )}
