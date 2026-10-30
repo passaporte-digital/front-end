@@ -1,0 +1,323 @@
+/* [project]/src/components/layout/Header.module.css [app-client] (css) */
+.Header-module__lnUIdW__header {
+  box-sizing: border-box;
+  background: #c6dcff;
+  flex: 0 0 clamp(52px, 8.5vh, 92px);
+  justify-content: space-between;
+  align-items: center;
+  height: clamp(52px, 8.5vh, 92px);
+  margin: 0;
+  padding: 0 clamp(24px, 2.9vw, 50px);
+  display: flex;
+}
+
+.Header-module__lnUIdW__headerActions {
+  align-items: center;
+  gap: clamp(14px, 1.5vw, 24px);
+  display: flex;
+}
+
+.Header-module__lnUIdW__logo {
+  background-image: url("/images/logo-passaporte-digital-azul-header.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  flex-shrink: 0;
+  width: clamp(54px, 5.2vw, 84px);
+  height: clamp(48px, 5vw, 78px);
+  display: block;
+}
+
+.Header-module__lnUIdW__settings, .Header-module__lnUIdW__profile {
+  cursor: pointer;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  border: 0;
+  flex-shrink: 0;
+  width: clamp(22px, 1.8vw, 29px);
+  height: clamp(22px, 1.8vw, 29px);
+  padding: 0;
+  display: block;
+}
+
+.Header-module__lnUIdW__settings {
+  background-image: url("/images/settings.png");
+}
+
+.Header-module__lnUIdW__profile {
+  background-image: url("/images/profile.png");
+}
+
+/* [project]/src/components/layout/Footer.module.css [app-client] (css) */
+.Footer-module__3hUVsW__footer {
+  box-sizing: border-box;
+  color: #fff;
+  flex: 0 0 clamp(80px, 13vh, 140px);
+  grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(8px, 1.2vw, 18px);
+  height: clamp(80px, 13vh, 140px);
+  padding: 4px clamp(7px, .7vw, 12px);
+  font-size: clamp(7px, .65vw, 10px);
+  display: grid;
+}
+
+.Footer-module__3hUVsW__partnerMarks {
+  align-items: center;
+  gap: 4px;
+  display: flex;
+}
+
+.Footer-module__3hUVsW__senaiFundoAzul, .Footer-module__3hUVsW__senai, .Footer-module__3hUVsW__wegBrancaPequena, .Footer-module__3hUVsW__wegBranca, .Footer-module__3hUVsW__facebook, .Footer-module__3hUVsW__youtube, .Footer-module__3hUVsW__linkedin, .Footer-module__3hUVsW__instagram {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  flex-shrink: 0;
+  display: block;
+}
+
+.Footer-module__3hUVsW__senaiFundoAzul {
+  background-image: url("/images/senai-fundo-azul.png");
+  width: 42px;
+  height: 20px;
+}
+
+.Footer-module__3hUVsW__wegBrancaPequena {
+  background-image: url("/images/weg-branca-pequena.png");
+  width: 18px;
+  height: 18px;
+}
+
+.Footer-module__3hUVsW__copyright {
+  white-space: nowrap;
+}
+
+.Footer-module__3hUVsW__brands {
+  align-items: center;
+  gap: clamp(22px, 4.5vw, 52px);
+  display: flex;
+}
+
+.Footer-module__3hUVsW__brand {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  display: flex;
+}
+
+.Footer-module__3hUVsW__senai {
+  background-image: url("/images/senai-branca 1.png");
+  width: clamp(54px, 5.2vw, 72px);
+  height: clamp(26px, 3vw, 38px);
+}
+
+.Footer-module__3hUVsW__wegBranca {
+  background-image: url("/images/weg-branca.png");
+  width: clamp(28px, 3vw, 38px);
+  height: clamp(28px, 3.5vw, 42px);
+}
+
+.Footer-module__3hUVsW__socials {
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  display: flex;
+}
+
+.Footer-module__3hUVsW__facebook, .Footer-module__3hUVsW__youtube, .Footer-module__3hUVsW__linkedin, .Footer-module__3hUVsW__instagram {
+  width: 12px;
+  height: 12px;
+}
+
+.Footer-module__3hUVsW__facebook {
+  background-image: url("/images/facebook.png");
+}
+
+.Footer-module__3hUVsW__youtube {
+  background-image: url("/images/youtube.png");
+}
+
+.Footer-module__3hUVsW__linkedin {
+  background-image: url("/images/linkedin.png");
+}
+
+.Footer-module__3hUVsW__instagram {
+  background-image: url("/images/instagram.png");
+}
+
+.Footer-module__3hUVsW__help {
+  white-space: nowrap;
+  text-align: right;
+}
+
+@media (max-width: 760px) {
+  .Footer-module__3hUVsW__footer {
+    text-align: center;
+    flex-basis: auto;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 12px;
+    height: auto;
+    padding: 18px;
+  }
+
+  .Footer-module__3hUVsW__copyright, .Footer-module__3hUVsW__help {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* [project]/src/components/layout/Sidebar.module.css [app-client] (css) */
+.Sidebar-module__XRNO5a__sidebar {
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 12px;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 8px;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.Sidebar-module__XRNO5a__user {
+  box-sizing: border-box;
+  background: #f2f6fc;
+  border-radius: 10px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  min-height: 65px;
+  margin-bottom: 5px;
+  padding: 8px;
+  display: flex;
+}
+
+.Sidebar-module__XRNO5a__user strong {
+  white-space: nowrap;
+  font-size: clamp(11px, .95vw, 14px);
+  font-weight: 700;
+}
+
+.Sidebar-module__XRNO5a__user small {
+  color: #64748b;
+  font-size: clamp(9px, .72vw, 10px);
+}
+
+.Sidebar-module__XRNO5a__navLink {
+  color: #929292;
+  box-sizing: border-box;
+  border-radius: 0;
+  align-items: center;
+  gap: 9px;
+  min-height: 32px;
+  padding: 5px 7px;
+  font-size: clamp(10px, .9vw, 13px);
+  line-height: 1.25;
+  text-decoration: none;
+  display: flex;
+}
+
+.Sidebar-module__XRNO5a__navLink svg {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.Sidebar-module__XRNO5a__navLink:hover {
+  color: #000;
+  background: #edf3ff;
+}
+
+.Sidebar-module__XRNO5a__active {
+  color: #000;
+  background: #e2edff;
+  font-weight: 700;
+}
+
+.Sidebar-module__XRNO5a__logout {
+  color: #075a9c;
+  border-top: 1px solid #ddd;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  margin-top: auto;
+  padding: 7px 5px 2px;
+  font-size: clamp(10px, .8vw, 12px);
+  text-decoration: none;
+  display: flex;
+}
+
+.Sidebar-module__XRNO5a__logout:hover {
+  color: #003e7e;
+}
+
+@media (max-width: 760px) {
+  .Sidebar-module__XRNO5a__sidebar {
+    min-height: 230px;
+  }
+
+  .Sidebar-module__XRNO5a__navLink {
+    min-height: 40px;
+    font-size: 14px;
+  }
+}
+
+/* [project]/src/app/(aluno)/aluno/layout.module.css [app-client] (css) */
+.layout-module__banmda__shell {
+  background: #0860b8;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  min-height: 560px;
+  display: flex;
+  overflow: hidden;
+}
+
+.layout-module__banmda__body {
+  box-sizing: border-box;
+  flex: auto;
+  grid-template-columns: clamp(170px, 15.6vw, 300px) minmax(0, 1fr);
+  gap: clamp(24px, 2.2vw, 40px);
+  min-height: 0;
+  padding: clamp(20px, 1.8vw, 36px) clamp(24px, 2.2vw, 46px) 0 clamp(30px, 2.75vw, 50px);
+  display: grid;
+}
+
+.layout-module__banmda__main {
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: clamp(18px, 2.4vw, 26px);
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(24px, 2.5vw, 50px) clamp(28px, 3vw, 60px) clamp(18px, 1.85vw, 35px);
+  overflow: hidden;
+}
+
+@media (max-width: 760px) {
+  .layout-module__banmda__shell {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .layout-module__banmda__body {
+    flex-direction: column;
+    gap: 18px;
+    padding: 18px;
+    display: flex;
+  }
+
+  .layout-module__banmda__main {
+    min-height: 650px;
+    padding: 20px;
+    overflow: visible;
+  }
+}
+
+/*# sourceMappingURL=src_05v56vnc4h1p3._.css.map*/

@@ -1,13 +1,13 @@
 
-type IconeSolicitacoesPendentesProps = {
+type IconeMapaMaquinasProps = {
   size?: number;
   color?: string;
 };
 
-export default function IconeSolicitacoesPendentes({
+export default function IconeMapaMaquinas({
   size = 35,
   color = "#000000",
-}: IconeSolicitacoesPendentesProps) {
+}: IconeMapaMaquinasProps) {
   return (
     <svg
       width={size}

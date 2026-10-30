@@ -1,0 +1,46 @@
+{
+  "status": 200,
+  "headers": {
+    "link": "</_next/static/media/47fe1b7cd6e6ed85-s.p.3bh2vc0w-r-ll.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/8e6fa89aa22d24ec-s.p.2o7m9ogm38dql.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/a218039a3287bcfd-s.p.43zbiuwnnoiok.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/e2334d715941921e-s.p.3o_v2fun1jzxk.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\"",
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(aluno)/layout,_N_T_/(aluno)/aluno/layout,_N_T_/(aluno)/aluno/principal/layout,_N_T_/(aluno)/aluno/principal/page,_N_T_/aluno/principal"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/!KGFsdW5vKQ/aluno/principal/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 49216,
+    "slots": {
+      "children": {
+        "hints": 49248,
+        "slots": {
+          "children": {
+            "hints": 49248,
+            "slots": {
+              "children": {
+                "hints": 49248,
+                "slots": {
+                  "children": {
+                    "hints": 49312,
+                    "slots": null
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/048bf490ae78924e4dfa86ba76c6d65253efa95bbee93612ba3c178cb4a16917/$/aluno/principal",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(aluno)/aluno/principal/page"
+    },
+    "isFallback": false
+  }
+}

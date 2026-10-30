@@ -1,0 +1,100 @@
+/* [project]/src/components/layout/Sidebar.module.css [app-client] (css) */
+.Sidebar-module__XRNO5a__sidebar {
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 12px;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 8px;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.Sidebar-module__XRNO5a__user {
+  box-sizing: border-box;
+  background: #f2f6fc;
+  border-radius: 10px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  min-height: 65px;
+  margin-bottom: 5px;
+  padding: 8px;
+  display: flex;
+}
+
+.Sidebar-module__XRNO5a__user strong {
+  white-space: nowrap;
+  font-size: clamp(11px, .95vw, 14px);
+  font-weight: 700;
+}
+
+.Sidebar-module__XRNO5a__user small {
+  color: #64748b;
+  font-size: clamp(9px, .72vw, 10px);
+}
+
+.Sidebar-module__XRNO5a__navLink {
+  color: #929292;
+  box-sizing: border-box;
+  border-radius: 0;
+  align-items: center;
+  gap: 9px;
+  min-height: 32px;
+  padding: 5px 7px;
+  font-size: clamp(10px, .9vw, 13px);
+  line-height: 1.25;
+  text-decoration: none;
+  display: flex;
+}
+
+.Sidebar-module__XRNO5a__navLink svg {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.Sidebar-module__XRNO5a__navLink:hover {
+  color: #000;
+  background: #edf3ff;
+}
+
+.Sidebar-module__XRNO5a__active {
+  color: #000;
+  background: #e2edff;
+  font-weight: 700;
+}
+
+.Sidebar-module__XRNO5a__logout {
+  color: #075a9c;
+  border-top: 1px solid #ddd;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  margin-top: auto;
+  padding: 7px 5px 2px;
+  font-size: clamp(10px, .8vw, 12px);
+  text-decoration: none;
+  display: flex;
+}
+
+.Sidebar-module__XRNO5a__logout:hover {
+  color: #003e7e;
+}
+
+@media (max-width: 760px) {
+  .Sidebar-module__XRNO5a__sidebar {
+    min-height: 230px;
+  }
+
+  .Sidebar-module__XRNO5a__navLink {
+    min-height: 40px;
+    font-size: 14px;
+  }
+}
+
+/*# sourceMappingURL=src_components_layout_Sidebar_module_css_1igg3k2-ikub5._.single.css.map*/
