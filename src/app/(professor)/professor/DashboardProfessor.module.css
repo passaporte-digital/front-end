@@ -93,6 +93,8 @@
     animation: none;
   }
 }
+<<<<<<< HEAD
+=======
 
 .estadoDados {
   display: flex;
@@ -214,3 +216,4 @@
   .estadoDados { padding: 24px 16px; }
   .erro, .resumoIndisponivel { padding: 14px; }
 }
+>>>>>>> 3bf653f01a4099d3e4e29df7e680ed35cb348378

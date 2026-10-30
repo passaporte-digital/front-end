@@ -9,6 +9,8 @@ import {
 import { useDadosDashboard } from "./useDadosDashboard";
 import styles from "./DashboardProfessor.module.css";
 
+<<<<<<< HEAD
+=======
 function EstadoDados({ titulo, descricao, vazio = false }: {
   titulo: string;
   descricao: string;
@@ -38,6 +40,7 @@ function EstadoDados({ titulo, descricao, vazio = false }: {
   );
 }
 
+>>>>>>> 3bf653f01a4099d3e4e29df7e680ed35cb348378
 function Esqueleto() {
   return (
     <section
@@ -67,7 +70,11 @@ function Esqueleto() {
 }
 
 export default function DashboardProfessor() {
+<<<<<<< HEAD
+  const { resumo, carregando, erro } = useDadosDashboard();
+=======
   const { resumo, carregando, erro, solicitacoesDisponiveis, maquinasDisponiveis, atendimentosDisponiveis, semSolicitacoes, semAtendimentos } = useDadosDashboard();
+>>>>>>> 3bf653f01a4099d3e4e29df7e680ed35cb348378
 
   if (carregando || !resumo) return <Esqueleto />;
 
@@ -76,6 +83,14 @@ export default function DashboardProfessor() {
   return (
     <section className={styles.dashboard}>
       {erro && (
+<<<<<<< HEAD
+        <p className={styles.erro} role="status">
+          {erro}
+        </p>
+      )}
+
+      <div className={styles.kpis}>
+=======
         <div className={styles.erro} role="status">
           <span className={styles.avisoIcone} aria-hidden="true">!</span>
           <div><strong>Algumas informações não puderam ser atualizadas</strong><p>{erro}</p></div>
@@ -83,6 +98,7 @@ export default function DashboardProfessor() {
       )}
 
       {solicitacoesDisponiveis ? <div className={styles.kpis}>
+>>>>>>> 3bf653f01a4099d3e4e29df7e680ed35cb348378
         <KpiCard
           titulo="Total de chamados"
           valor={kpis.total}
@@ -115,6 +131,17 @@ export default function DashboardProfessor() {
           icone="concluida"
           unidade="solicitações"
         />
+<<<<<<< HEAD
+      </div>
+
+      <div className={styles.tendencia}>
+        <GraficoLinha pontos={serie} />
+      </div>
+
+      <div className={styles.linhaInferior}>
+        <GraficoBarras itens={categorias} />
+        <GraficoPizza fatias={statusEquipamentos} />
+=======
       </div> : <div className={styles.resumoIndisponivel}><span aria-hidden="true">—</span><div><strong>Indicadores de solicitações</strong><p>Os totais serão exibidos quando os dados estiverem disponíveis.</p></div></div>}
 
       <div className={styles.tendencia}>
@@ -124,6 +151,7 @@ export default function DashboardProfessor() {
       <div className={styles.linhaInferior}>
         {atendimentosDisponiveis ? (semAtendimentos ? <EstadoDados vazio titulo="Ainda não há categorias para mostrar" descricao="Os atendimentos registrados vão compor a distribuição por categoria técnica." /> : <GraficoBarras itens={categorias} />) : <EstadoDados titulo="Categorias técnicas indisponíveis" descricao="Não conseguimos carregar os atendimentos para montar este gráfico." />}
         {maquinasDisponiveis ? (statusEquipamentos.length ? <GraficoPizza fatias={statusEquipamentos} /> : <EstadoDados vazio titulo="Nenhum equipamento por aqui ainda" descricao="Quando houver máquinas cadastradas, a situação de cada equipamento aparecerá neste gráfico." />) : <EstadoDados titulo="Equipamentos indisponíveis" descricao="Não conseguimos consultar a situação dos equipamentos neste momento." />}
+>>>>>>> 3bf653f01a4099d3e4e29df7e680ed35cb348378
       </div>
     </section>
   );

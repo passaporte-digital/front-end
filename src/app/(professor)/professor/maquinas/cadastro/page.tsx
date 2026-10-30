@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import styles from "./cadastro.module.css";
 import { maquinaService } from "./maquinaService";
 import type { MaquinaRequest } from "./maquina";
 
@@ -82,25 +83,25 @@ export default function TelaCadastroMaquina() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-4xl">
+    <div className={styles.pagina}>
       {/* Cabeçalho */}
-      <div className="mb-6">
-        <h1 className="text-xl font-bold text-blue-600 @md:text-2xl">
+      <div className={styles.cabecalho}>
+        <h1 className={styles.titulo}>
           + Nova Máquina
         </h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <p className={styles.subtitulo}>
           Registra aqui a sua nova máquina
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className={styles.formulario}>
         {/* Máquina */}
         <div>
           <label
             htmlFor="nome"
-            className="mb-2 flex items-center gap-2 text-sm font-semibold text-gray-700"
+            className={styles.rotulo}
           >
-            <span className="text-blue-600">+#</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9h7v11M3 20h12M7 9V4h5l4 5M14 3l6 6M16 3l5 5M7 13h1" /></svg>
             Máquina
           </label>
           <input
@@ -110,7 +111,7 @@ export default function TelaCadastroMaquina() {
             value={form.nome}
             maxLength={100}
             onChange={(e) => atualizarCampo("nome", e.target.value)}
-            className="w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-blue-400 focus:bg-white focus:ring-2 focus:ring-blue-100"
+            className={styles.campo}
           />
         </div>
 
@@ -118,9 +119,9 @@ export default function TelaCadastroMaquina() {
         <div>
           <label
             htmlFor="descricao"
-            className="mb-2 flex items-center gap-2 text-sm font-semibold text-gray-700"
+            className={styles.rotulo}
           >
-            <span className="text-blue-600">#</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v15l-4 3H5zM8 7h8M8 11h8M8 15h5" /></svg>
             Descrição
           </label>
           <textarea
@@ -130,31 +131,31 @@ export default function TelaCadastroMaquina() {
             maxLength={500}
             onChange={(e) => atualizarCampo("descricao", e.target.value)}
             rows={5}
-            className="w-full resize-y rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-blue-400 focus:bg-white focus:ring-2 focus:ring-blue-100"
+            className={styles.descricao}
           />
         </div>
 
         {/* Anexar imagem */}
         <div>
-          <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-gray-700">
-            <span className="text-blue-600">#</span>
+          <label className={styles.rotulo}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H4v16h16V10M4 16l5-5 6 6 3-3 2 2M18 2v6M15 5h6" /><circle cx="9" cy="7" r="1" /></svg>
             Anexar imagem
           </label>
-          <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 bg-gray-50 px-4 py-8 text-center transition hover:border-blue-400 hover:bg-blue-50/40">
-            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full border-2 border-blue-600 text-blue-600">
-              <span className="text-xl leading-none">+</span>
+          <div className={styles.upload}>
+            <div className={styles.adicionar}>
+              <span className={styles.mais}>+</span>
             </div>
-            <p className="text-sm text-gray-600">
+            <p className={styles.instrucao}>
               Arraste e solte a imagem aqui ou{" "}
               <button
                 type="button"
                 onClick={() => document.getElementById("arquivo")?.click()}
-                className="font-semibold text-blue-600 underline underline-offset-2 hover:text-blue-700"
+                className={styles.selecionar}
               >
                 clique para selecionar
               </button>
             </p>
-            <p className="mt-1 text-xs text-gray-400">
+            <p className={styles.ajuda}>
               Aceitamos JPG e PNG (Máx. 10MB por arquivo, opcional)
             </p>
             {fazendoUpload && (
@@ -194,11 +195,11 @@ export default function TelaCadastroMaquina() {
           </p>
         )}
 
-        <div className="flex justify-end">
+        <div className={styles.acoes}>
           <button
             type="submit"
             disabled={salvando || fazendoUpload}
-            className="flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-400"
+            className={styles.registrar}
           >
             {salvando ? "Salvando..." : "Registrar máquina"}
             <span>+</span>
