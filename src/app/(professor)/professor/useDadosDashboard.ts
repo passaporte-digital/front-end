@@ -1,6 +1,6 @@
 "use client";
 
-<<<<<<< HEAD
+
 import { startTransition, useEffect, useMemo, useState } from "react";
 import { listarSolicitacoes, type Solicitacao } from "@/features/solicitacoes";
 import {
