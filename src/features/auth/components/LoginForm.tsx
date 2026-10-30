@@ -141,7 +141,7 @@ export function LoginForm() {
 
                 {/* Mensagem de Erro */}
                 {erro && (
-                    <p className="w-full text-xs md:text-sm text-red-600 font-medium text-center mt-3 bg-red-50 py-1.5 px-3 rounded-lg border border-red-200">
+                    <p role="alert" className="w-full text-xs md:text-sm text-red-600 font-medium text-center mt-3 bg-red-50 py-1.5 px-3 rounded-lg border border-red-200">
                         {erro}
                     </p>
                 )}
