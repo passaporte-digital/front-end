@@ -1,0 +1,90 @@
+.cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(12px, 1.5cqi, 18px) clamp(14px, 1.7cqi, 20px)
+    clamp(10px, 1.2cqi, 14px);
+  border: 1px solid #e3e8ef;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  box-sizing: border-box;
+  overflow: hidden;
+  animation: surgir 520ms cubic-bezier(0.22, 0.9, 0.3, 1) both;
+  animation-delay: var(--atraso, 0ms);
+}
+
+.titulo {
+  flex: 0 0 auto;
+  margin: 0;
+  font-size: clamp(10px, 1.25cqi, 13px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #111827;
+}
+
+.corpo {
+  display: flex;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.eixoY {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 22px;
+  width: 22px;
+  color: #8a94a6;
+  font-size: clamp(7px, 0.9cqi, 10px);
+  line-height: 1;
+}
+
+.eixoCampo {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.marcaY {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+}
+
+.grade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.linhaGrade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #eef1f5;
+}
+
+.linhaGradeBase {
+  background: #d6dde7;
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cartao {
+    animation: none;
+  }
+}
