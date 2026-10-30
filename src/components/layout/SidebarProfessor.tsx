@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { authService } from "@/features/auth";
@@ -20,7 +21,7 @@ type ItemMenu = {
   href: string;
   label: string;
   icone: keyof typeof CAMINHOS_ICONE;
-  /** Funcionalidade ainda não implementada (item fica visível, porém inativo). */
+  /** Funcionalidade ainda não implementada. */
   disponivel?: boolean;
 };
 
@@ -32,9 +33,21 @@ const ITENS: ItemMenu[] = [
     icone: "solicitacoes",
     disponivel: false,
   },
-  { href: "/professor/maquinas/cadastro", label: "Nova Máquina", icone: "novaMaquina" },
-  { href: "/professor/maquinas", label: "Equipamentos", icone: "equipamentos" },
-  { href: "/professor/maquinas/historico", label: "Histórico", icone: "historico" },
+  {
+    href: "/professor/maquinas/cadastro",
+    label: "Nova Máquina",
+    icone: "novaMaquina",
+  },
+  {
+    href: "/professor/maquinas",
+    label: "Equipamentos",
+    icone: "equipamentos",
+  },
+  {
+    href: "/professor/maquinas/historico",
+    label: "Histórico",
+    icone: "historico",
+  },
   {
     href: "/professor/parecer-tecnico",
     label: "Parecer Técnico",
@@ -68,13 +81,13 @@ function obterHrefAtivo(pathname: string): string | null {
 
   if (correspondentes.length === 0) return null;
 
-  // Em caso de rotas aninhadas, vence o item mais específico
+  // Em rotas aninhadas, vence o item mais específico.
   return correspondentes.reduce((atual, item) =>
     item.href.length > atual.href.length ? item : atual
   ).href;
 }
 
-export default function SidebarProfessor() {
+function SidebarProfessorConteudo() {
   const pathname = usePathname();
   const [nome, setNome] = useState("");
   const hrefAtivo = obterHrefAtivo(pathname ?? "");
@@ -85,10 +98,12 @@ export default function SidebarProfessor() {
     authService
       .obterUsuarioAtual()
       .then((usuario) => {
-        if (!cancelado && usuario.nome) setNome(usuario.nome);
+        if (!cancelado && usuario.nome) {
+          setNome(usuario.nome);
+        }
       })
       .catch(() => {
-        // Sem resposta da API o nome permanece em branco
+        // Sem resposta da API, o nome permanece em branco.
       });
 
     return () => {
@@ -99,48 +114,65 @@ export default function SidebarProfessor() {
   return (
     <aside className={styles.sidebar}>
       <div className={styles.user}>
-        <span className={styles.userIcon}><Icone caminho="M6 3h12v18H6zM9 3v8l3-2 3 2V3M9 17h6" /></span>
+        <span className={styles.userIcon}>
+          <Icone caminho="M6 3h12v18H6zM9 3v8l3-2 3 2V3M9 17h6" />
+        </span>
+
         <div className={styles.userText}>
-          <strong>Olá Docente <span aria-hidden="true">👋</span></strong>
+          <strong>
+            Olá Docente <span aria-hidden="true">👋</span>
+          </strong>
           {nome && <small>{nome}</small>}
         </div>
       </div>
 
       <nav className={styles.menu} aria-label="Menu do professor">
-      {ITENS.map((item) => {
-        const ativo = item.href === hrefAtivo;
+        {ITENS.map((item) => {
+          const ativo = item.href === hrefAtivo;
 
-        if (item.disponivel === false) {
+          if (item.disponivel === false) {
+            return (
+              <span
+                key={item.href}
+                className={`${styles.navLink} ${styles.disabled}`}
+                aria-disabled="true"
+                title="Disponível em breve"
+              >
+                <Icone caminho={CAMINHOS_ICONE[item.icone]} />
+                <span>{item.label}</span>
+              </span>
+            );
+          }
+
           return (
-            <span
+            <Link
               key={item.href}
-              className={`${styles.navLink} ${styles.disabled}`}
-              aria-disabled="true"
-              title="Disponível em breve"
+              href={item.href}
+              className={`${styles.navLink} ${ativo ? styles.active : ""}`}
+              aria-current={ativo ? "page" : undefined}
             >
               <Icone caminho={CAMINHOS_ICONE[item.icone]} />
               <span>{item.label}</span>
-            </span>
+            </Link>
           );
-        }
+        })}
 
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            className={`${styles.navLink} ${ativo ? styles.active : ""}`}
-            aria-current={ativo ? "page" : undefined}
-          >
-            <Icone caminho={CAMINHOS_ICONE[item.icone]} />
-            <span>{item.label}</span>
-          </Link>
-        );
-      })}
-
-      <Link href="/login" onClick={() => authService.logout()} className={styles.logout}>
-        ↪ Sair
-      </Link>
+        <Link
+          href="/login"
+          onClick={() => authService.logout()}
+          className={styles.logout}
+        >
+          ↪ Sair
+        </Link>
       </nav>
     </aside>
+  );
+}
+
+export default function SidebarProfessor() {
+  return (
+    <Suspense fallback={<aside className={styles.sidebar} />}>
+      <SidebarProfessorConteudo />
+    </Suspense>
   );
 }
