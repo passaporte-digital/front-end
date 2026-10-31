@@ -1,62 +1,136 @@
 .sidebar {
-  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0;
+  gap: 7px;
   width: 100%;
   min-width: 0;
   height: 100%;
-  padding: 8px;
-  box-sizing: border-box;
-  background: #fff;
-  border-radius: 12px;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .user {
+  flex: 0 0 49px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 5px;
-  min-height: 65px;
-  padding: 8px;
-  margin-bottom: 5px;
-  border-radius: 10px;
-  background: #f2f6fc;
+  gap: 2px;
+  min-width: 0;
+  padding: 6px 9px 6px 30px;
+  border-radius: 11px;
+  background: #fff;
   box-sizing: border-box;
+  position: relative;
 }
-.user strong { font-size: clamp(11px, 0.95vw, 14px); font-weight: 700; white-space: nowrap; }
-.user small { font-size: clamp(9px, 0.72vw, 10px); color: #64748b; }
+
+.userIcon {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 17px;
+  fill: none;
+  stroke: #0870c9;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.userIcon path {
+  color: #0870c9;
+}
+
+.user strong {
+  overflow: hidden;
+  color: #141414;
+  font-size: clamp(10px, 0.85vw, 13px);
+  font-weight: 700;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user small {
+  color: #777;
+  font-size: clamp(8px, 0.62vw, 10px);
+  line-height: 1.2;
+}
+
+.menuPanel {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border-radius: 11px;
+  background: #fff;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
 
 .navLink {
   display: flex;
   align-items: center;
-  gap: 9px;
-  min-height: 32px;
-  padding: 5px 7px;
+  gap: 6px;
+  min-height: 24px;
+  padding: 4px 10px;
   border-radius: 0;
   color: #929292;
   text-decoration: none;
-  font-size: clamp(10px, 0.9vw, 13px);
-  line-height: 1.25;
+  font-size: clamp(9px, 0.78vw, 12px);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
   box-sizing: border-box;
 }
-.navLink svg { width: 18px; height: 18px; flex: 0 0 18px; }
-.navLink:hover { background: #edf3ff; color: #000; }
-.active { background: #e2edff; color: #000; font-weight: 700; }
+
+.navLink svg {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 12px;
+  color: currentColor;
+}
+
+.navLink:hover { background: #edf3ff; color: #111; }
+.principalSelected {
+  border-radius: 10px 10px 0 0;
+  background: #e2edff;
+  color: #8a8a8a;
+  font-weight: 600;
+}
+.registerLink { color: #171717; font-weight: 700; }
+.active { background: #e2edff; color: #111; font-weight: 700; }
 
 .logout {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  min-height: 28px;
   margin-top: auto;
-  min-height: 30px;
-  padding: 7px 5px 2px;
+  padding: 5px 10px;
   border-top: 1px solid #ddd;
   color: #075a9c;
   text-decoration: none;
-  font-size: clamp(10px, 0.8vw, 12px);
+  font-size: clamp(9px, 0.75vw, 11px);
+  box-sizing: border-box;
 }
+
+.logout svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .logout:hover { color: #003e7e; }
 
 @media (max-width: 760px) {

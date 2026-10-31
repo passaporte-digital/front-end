@@ -1,7 +1,37 @@
 import { authService } from "@/features/auth";
 import type { Solicitacao } from "./types";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
+const API_BASE = "/api/backend";
+
+export type RegistrarSolicitacaoInput = {
+  maquinaId: number;
+  tipo: string;
+  descricao: string;
+  prioridade: string;
+};
+
+export async function registrarSolicitacao(
+  input: RegistrarSolicitacaoInput,
+): Promise<Solicitacao> {
+  const token = authService.getToken();
+  const resposta = await fetch(`${API_BASE}/solicitacoes`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    body: JSON.stringify(input),
+  });
+
+  if (!resposta.ok) {
+    const detalhe = (await resposta.text().catch(() => "")).trim();
+    throw new Error(
+      `Erro ${resposta.status} ao registrar solicitação${detalhe ? `: ${detalhe}` : ""}.`,
+    );
+  }
+
+  return (await resposta.json()) as Solicitacao;
+}
 
 /**
  * Enquanto o back-end não expõe `GET /solicitacoes`, essas respostas são

@@ -21,7 +21,7 @@
   flex-shrink: 0;
   width: clamp(54px, 5.2vw, 84px);
   height: clamp(48px, 5vw, 78px);
-  background-image: url("/images/logo-passaporte-digital-azul-header.png");
+  background-image: url("/images/logo-header-referencia.png");
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
@@ -43,3 +43,9 @@
 
 .settings { background-image: url("/images/settings.png"); }
 .profile { background-image: url("/images/profile.png"); }
+
+@media (max-height: 600px) and (min-width: 761px) {
+  .header { flex-basis: 40px; height: 40px; }
+  .logo { width: 48px; height: 38px; }
+  .settings, .profile { width: 18px; height: 18px; }
+}

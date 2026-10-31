@@ -1,0 +1,32 @@
+.page { height: 100%; min-height: 0; display: flex; flex-direction: column; gap: 9px; color: #111827; }
+.titleCard { flex: 0 0 auto; padding: 10px 14px; background: #c6d9fb; border-radius: 11px; box-shadow: 0 2px 3px #0004; }
+.titleCard h1 { margin: 0; font-size: clamp(15px, 1.1vw, 21px); font-weight: 700; line-height: 1.35; }
+.titleCard h1 span { font-size: 1.2em; }
+.titleCard p { margin: 1px 0 0 18px; font-size: clamp(9px, .7vw, 12px); }
+.form { min-height: 0; flex: 1; display: flex; flex-direction: column; gap: 0; }
+.fields { display: grid; width: min(1414px, 100%); grid-template-columns: minmax(0, 718fr) minmax(0, 651fr); align-content: start; column-gap: 45px; row-gap: 45px; }
+.field { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
+.label { display: block; font-size: clamp(10px, .75vw, 13px); font-weight: 600; line-height: 1.25; }
+.field select, .field textarea { width: 100%; border: 1px solid #0870c9; border-radius: 9px; background: #e4edfc; color: #283548; font: inherit; font-size: clamp(10px, .75vw, 13px); outline: none; box-sizing: border-box; }
+.field select { height: 74px; padding: 0 18px; }
+.field textarea { height: 203px; resize: vertical; padding: 12px 14px; }
+.field select:focus, .field textarea:focus { border-color: #005aaf; box-shadow: 0 0 0 2px #0870c933; }
+.descriptionField { grid-column: 1; grid-row: 2; position: relative; }
+.counter { position: absolute; right: 8px; bottom: 6px; color: #667085; font-size: 10px; }
+.evidence { width: min(1401px, 100%); flex: 0 0 auto; display: flex; flex-direction: column; gap: 3px; margin-top: 44px; }
+.dropzone { flex: 0 0 179px; height: 179px; min-height: 179px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 8px; border: 1px solid #0870c9; border-radius: 9px; background: #e4edfc; color: #687386; cursor: pointer; font: inherit; font-size: clamp(9px, .7vw, 12px); box-sizing: border-box; }
+.dropzone:hover { background: #dce9fc; }
+.plus { color: #101828; font-size: 24px; line-height: 1; }
+.dropzone small { font-size: .9em; }
+.fileInput { display: none; }
+.fileList { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0; padding: 0; list-style: none; }
+.fileList li { display: flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 5px; background: #e7effb; font-size: 11px; }
+.fileList button { border: 0; background: transparent; cursor: pointer; font-size: 16px; }
+.error, .success { margin: 0; font-size: 12px; }
+.error { color: #b42318; }
+.success { color: #067647; }
+.actions { display: flex; justify-content: flex-end; margin-top: 12px; }
+.submit { border: 0; border-radius: 18px; padding: 7px 16px; background: #0066be; color: #fff; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.submit:hover:not(:disabled) { background: #004f98; }
+.submit:disabled { opacity: .6; cursor: wait; }
+@media (max-width: 760px) { .page { height: auto; } .form { flex: 0 0 auto; } .fields { grid-template-columns: minmax(0, 1fr); row-gap: 22px; } .descriptionField { grid-column: auto; grid-row: auto; } .evidence { margin-top: 28px; } .actions { margin-bottom: 8px; } }
