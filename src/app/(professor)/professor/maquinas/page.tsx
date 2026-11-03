@@ -99,46 +99,55 @@ export default function MaquinasPage() {
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
 
-  async function buscarMaquinas() {
+  async function buscarMaquinas(sinal?: { cancelado: boolean }) {
     setCarregando(true);
     setErro(null);
-    try {
-      const dados = await carregarMaquinas();
-      setMaquinas(dados);
-    } catch (e) {
-      setErro(
-        e instanceof Error
-          ? e.message
-          : "Erro ao conectar à API (http://localhost:8080/maquinas)"
-      );
-      setMaquinas([]);
-    } finally {
-      setCarregando(false);
+
+    const maxTentativas = 3;
+
+    for (let tentativa = 1; tentativa <= maxTentativas; tentativa += 1) {
+      try {
+        const dados = await carregarMaquinas();
+        if (sinal?.cancelado) return;
+        setMaquinas(dados);
+        setErro(null);
+        setCarregando(false);
+        return;
+      } catch (e) {
+        const mensagem =
+          e instanceof Error
+            ? e.message
+            : "Erro ao conectar à API (http://localhost:8080/maquinas)";
+        const podeRepetir =
+          tentativa < maxTentativas &&
+          (mensagem.includes("401") || mensagem.includes("Sessão"));
+
+        if (podeRepetir) {
+          await new Promise((resolver) => {
+            window.setTimeout(resolver, 120 * tentativa);
+          });
+          continue;
+        }
+
+        if (sinal?.cancelado) return;
+        setErro(mensagem);
+        setMaquinas([]);
+        setCarregando(false);
+        return;
+      }
     }
   }
 
   useEffect(() => {
-    let cancelado = false;
+    const sinal = { cancelado: false };
 
-    carregarMaquinas()
-      .then((dados) => {
-        if (!cancelado) setMaquinas(dados);
-      })
-      .catch((e: unknown) => {
-        if (cancelado) return;
-        setErro(
-          e instanceof Error
-            ? e.message
-            : "Erro ao conectar à API (http://localhost:8080/maquinas)"
-        );
-        setMaquinas([]);
-      })
-      .finally(() => {
-        if (!cancelado) setCarregando(false);
-      });
+    async function carregar() {
+      await buscarMaquinas(sinal);
+    }
 
+    void carregar();
     return () => {
-      cancelado = true;
+      sinal.cancelado = true;
     };
   }, []);
 
@@ -154,7 +163,7 @@ export default function MaquinasPage() {
           <button
             type="button"
             className={styles.avisoBotao}
-            onClick={buscarMaquinas}
+            onClick={() => void buscarMaquinas()}
           >
             Tentar novamente
           </button>
