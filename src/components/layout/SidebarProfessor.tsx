@@ -31,7 +31,6 @@ const ITENS: ItemMenu[] = [
     href: "/professor/solicitacoes",
     label: "Solicitações",
     icone: "solicitacoes",
-    disponivel: false,
   },
   {
     href: "/professor/maquinas/cadastro",
