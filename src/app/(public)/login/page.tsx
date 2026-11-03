@@ -27,7 +27,7 @@ export default function LoginPage() {
                             <img
                                 src="/images/gradient_eclipse_1230x424.png"
                                 alt=""
-                                width={1130}
+                                width={1230}
                                 height={424}
                                 className="w-[1130px] h-[424px] max-w-none object-contain"
                             />
