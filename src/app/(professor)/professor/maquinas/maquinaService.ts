@@ -5,19 +5,42 @@ import { getToken } from "./cadastro/auth";
 // evita o bloqueio de CORS da API nas rotas protegidas por JWT.
 const API_BASE = "/api/backend";
 
-function authHeaders(): HeadersInit {
-  const token = getToken();
+function authHeaders(token: string): HeadersInit {
   return {
     "Content-Type": "application/json",
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    Authorization: `Bearer ${token}`,
   };
+}
+
+/** O JWT fica no storage do navegador; no servidor a listagem não deve ir à API. */
+async function obterTokenDoCliente(): Promise<string | null> {
+  if (typeof window === "undefined") {
+    return null;
+  }
+
+  for (let tentativa = 0; tentativa < 8; tentativa += 1) {
+    const token = getToken();
+    if (token) {
+      return token;
+    }
+    await new Promise((resolver) => {
+      window.setTimeout(resolver, 50);
+    });
+  }
+
+  return getToken();
 }
 
 export const maquinaService = {
   async listarMaquinas(): Promise<Maquina[]> {
+    const token = await obterTokenDoCliente();
+    if (!token) {
+      throw new Error("Sessão expirada. Faça login novamente.");
+    }
+
     const resposta = await fetch(`${API_BASE}/maquinas`, {
       method: "GET",
-      headers: authHeaders(),
+      headers: authHeaders(token),
       cache: "no-store",
     });
 
