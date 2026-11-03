@@ -306,7 +306,7 @@ __turbopack_context__.s([
     "authService",
     ()=>authService
 ]);
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
+const API_BASE = "/api/backend";
 const authService = {
     async login (credentials) {
         const endpoint = `${API_BASE}/auth/login`;
@@ -342,7 +342,7 @@ const authService = {
             const obj = data;
             token = obj.token ?? obj.accessToken ?? obj.jwt ?? obj.data?.token;
         }
-        if (!token) {
+        if (typeof token !== "string" || !token.trim()) {
             throw new Error("A API respondeu com sucesso (200), mas não retornou o token esperado no corpo.");
         }
         return token;
@@ -369,7 +369,11 @@ const authService = {
         if (!response.ok) {
             throw new Error(`Erro ${response.status}: não foi possível carregar o usuário logado.`);
         }
-        return await response.json();
+        const usuario = await response.json();
+        if (!usuario || usuario.role !== "ALUNO" && usuario.role !== "PROFESSOR") {
+            throw new Error("Não foi possível identificar seu perfil de acesso. Tente novamente.");
+        }
+        return usuario;
     },
     logout () {
         if ("TURBOPACK compile-time truthy", 1) return;

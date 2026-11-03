@@ -1,19 +1,70 @@
-{"timestamp":"00:00:02.743","source":"Server","level":"LOG","message":"- Cache Components enabled"}
-{"timestamp":"00:00:02.743","source":"Server","level":"LOG","message":"- Partial Prefetching enabled"}
-{"timestamp":"00:00:02.743","source":"Server","level":"LOG","message":"- Experiments (use with caution):"}
-{"timestamp":"00:00:02.743","source":"Server","level":"LOG","message":"  ✓ agentFeedback"}
-{"timestamp":"00:00:02.743","source":"Server","level":"LOG","message":""}
-{"timestamp":"00:00:17.590","source":"Server","level":"LOG","message":"○ Compiling / ..."}
-{"timestamp":"00:00:19.655","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:00:19.707","source":"Browser","level":"WARN","message":"Image with src \"/images/weg_passaporte_digital_logo_108x101.png\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio."}
-{"timestamp":"00:00:19.719","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mImage with src \\\"/images/weg_passaporte_digital_logo_108x101.png\\\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \\\"auto\\\"' or 'height: \\\"auto\\\"' to maintain the aspect ratio.\\u001b[39m\""}
-{"timestamp":"00:00:19.719","source":"Browser","level":"WARN","message":"Image with src \"/images/gradient_eclipse_1130x424.png\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio."}
-{"timestamp":"00:00:19.719","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mImage with src \\\"/images/gradient_eclipse_1130x424.png\\\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \\\"auto\\\"' or 'height: \\\"auto\\\"' to maintain the aspect ratio.\\u001b[39m\""}
-{"timestamp":"00:00:19.719","source":"Browser","level":"WARN","message":"Image with src \"/images/user_icon_login_96x100.png\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio."}
-{"timestamp":"00:00:19.720","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mImage with src \\\"/images/user_icon_login_96x100.png\\\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \\\"auto\\\"' or 'height: \\\"auto\\\"' to maintain the aspect ratio.\\u001b[39m\""}
-{"timestamp":"00:00:19.724","source":"Browser","level":"WARN","message":"Image with src \"/images/gradient_eclipse_1130x424.png\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading"}
-{"timestamp":"00:00:19.726","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mImage with src \\\"/images/gradient_eclipse_1130x424.png\\\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\\\"eager\\\"` property if this image is above the fold.\\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading\\u001b[39m\""}
-{"timestamp":"00:01:07.693","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:14:30.754","source":"Server","level":"LOG","message":"✓ Compiled in 57ms"}
-{"timestamp":"00:17:25.896","source":"Server","level":"LOG","message":"✓ Compiled in 109ms"}
-{"timestamp":"00:22:14.317","source":"Server","level":"LOG","message":"✓ Compiled in 133ms"}
+{"timestamp":"00:00:03.069","source":"Server","level":"LOG","message":"- Cache Components enabled"}
+{"timestamp":"00:00:03.069","source":"Server","level":"LOG","message":"- Partial Prefetching enabled"}
+{"timestamp":"00:00:03.069","source":"Server","level":"LOG","message":"- Experiments (use with caution):"}
+{"timestamp":"00:00:03.069","source":"Server","level":"LOG","message":"  ✓ agentFeedback"}
+{"timestamp":"00:00:03.069","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:18.811","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:02:49.361","source":"Server","level":"LOG","message":"✓ Compiled in 52ms"}
+{"timestamp":"00:03:14.611","source":"Server","level":"LOG","message":"✓ Compiled in 44ms"}
+{"timestamp":"00:03:23.877","source":"Server","level":"LOG","message":"✓ Compiled in 27ms"}
+{"timestamp":"00:03:30.897","source":"Server","level":"LOG","message":"✓ Compiled in 31ms"}
+{"timestamp":"00:03:40.629","source":"Server","level":"LOG","message":"✓ Compiled in 28ms"}
+{"timestamp":"00:03:45.496","source":"Server","level":"LOG","message":"✓ Compiled in 35ms"}
+{"timestamp":"00:03:49.907","source":"Server","level":"LOG","message":"✓ Compiled in 23ms"}
+{"timestamp":"00:04:29.624","source":"Server","level":"LOG","message":"✓ Compiled in 28ms"}
+{"timestamp":"00:04:32.656","source":"Server","level":"LOG","message":"✓ Compiled in 28ms"}
+{"timestamp":"00:04:40.756","source":"Server","level":"LOG","message":"✓ Compiled in 24ms"}
+{"timestamp":"00:04:58.724","source":"Server","level":"LOG","message":"✓ Compiled in 28ms"}
+{"timestamp":"00:05:13.489","source":"Server","level":"LOG","message":"✓ Compiled in 26ms"}
+{"timestamp":"00:05:23.227","source":"Server","level":"LOG","message":"✓ Compiled in 32ms"}
+{"timestamp":"00:05:30.243","source":"Server","level":"LOG","message":"✓ Compiled in 27ms"}
+{"timestamp":"00:05:42.009","source":"Server","level":"LOG","message":"✓ Compiled in 27ms"}
+{"timestamp":"00:05:54.121","source":"Server","level":"LOG","message":"✓ Compiled in 39ms"}
+{"timestamp":"00:06:27.261","source":"Server","level":"LOG","message":"✓ Compiled in 29ms"}
+{"timestamp":"00:06:30.625","source":"Server","level":"LOG","message":"✓ Compiled in 25ms"}
+{"timestamp":"00:06:37.159","source":"Server","level":"LOG","message":"✓ Compiled in 27ms"}
+{"timestamp":"00:06:40.892","source":"Server","level":"LOG","message":"✓ Compiled in 31ms"}
+{"timestamp":"00:11:40.623","source":"Server","level":"LOG","message":"✓ Compiled in 27ms"}
+{"timestamp":"00:11:43.476","source":"Server","level":"LOG","message":"✓ Compiled in 28ms"}
+{"timestamp":"00:11:47.506","source":"Server","level":"LOG","message":"✓ Compiled in 38ms"}
+{"timestamp":"00:11:54.776","source":"Server","level":"LOG","message":"✓ Compiled in 28ms"}
+{"timestamp":"00:12:04.259","source":"Server","level":"LOG","message":"✓ Compiled in 32ms"}
+{"timestamp":"00:12:19.554","source":"Server","level":"LOG","message":"✓ Compiled in 27ms"}
+{"timestamp":"00:12:30.140","source":"Server","level":"LOG","message":"✓ Compiled in 24ms"}
+{"timestamp":"00:12:32.925","source":"Server","level":"LOG","message":"✓ Compiled in 26ms"}
+{"timestamp":"00:12:37.004","source":"Server","level":"LOG","message":"✓ Compiled in 31ms"}
+{"timestamp":"00:12:39.740","source":"Server","level":"LOG","message":"✓ Compiled in 27ms"}
+{"timestamp":"00:12:50.789","source":"Server","level":"LOG","message":"✓ Compiled in 39ms"}
+{"timestamp":"00:13:03.936","source":"Server","level":"LOG","message":"✓ Compiled in 25ms"}
+{"timestamp":"00:13:11.746","source":"Server","level":"LOG","message":"✓ Compiled in 28ms"}
+{"timestamp":"00:13:20.784","source":"Server","level":"LOG","message":"✓ Compiled in 28ms"}
+{"timestamp":"00:13:28.922","source":"Server","level":"LOG","message":"✓ Compiled in 36ms"}
+{"timestamp":"00:13:38.727","source":"Server","level":"LOG","message":"✓ Compiled in 26ms"}
+{"timestamp":"00:13:42.553","source":"Server","level":"LOG","message":"✓ Compiled in 28ms"}
+{"timestamp":"00:13:44.755","source":"Server","level":"LOG","message":"✓ Compiled in 26ms"}
+{"timestamp":"00:14:05.322","source":"Server","level":"LOG","message":"✓ Compiled in 30ms"}
+{"timestamp":"00:14:42.905","source":"Server","level":"LOG","message":"✓ Compiled in 26ms"}
+{"timestamp":"00:14:48.555","source":"Server","level":"LOG","message":"✓ Compiled in 25ms"}
+{"timestamp":"00:14:54.457","source":"Server","level":"LOG","message":"✓ Compiled in 32ms"}
+{"timestamp":"00:15:26.486","source":"Server","level":"LOG","message":"✓ Compiled in 36ms"}
+{"timestamp":"00:15:33.875","source":"Server","level":"LOG","message":"✓ Compiled in 40ms"}
+{"timestamp":"00:15:41.648","source":"Server","level":"LOG","message":"✓ Compiled in 27ms"}
+{"timestamp":"00:17:39.852","source":"Server","level":"LOG","message":"✓ Compiled in 143ms"}
+{"timestamp":"00:17:49.903","source":"Server","level":"LOG","message":"✓ Compiled in 81ms"}
+{"timestamp":"00:18:18.813","source":"Server","level":"LOG","message":"✓ Compiled in 96ms"}
+{"timestamp":"00:18:22.251","source":"Server","level":"LOG","message":"✓ Compiled in 97ms"}
+{"timestamp":"00:18:29.443","source":"Server","level":"LOG","message":"✓ Compiled in 80ms"}
+{"timestamp":"00:19:00.210","source":"Server","level":"LOG","message":"✓ Compiled in 78ms"}
+{"timestamp":"00:19:03.990","source":"Server","level":"LOG","message":"✓ Compiled in 70ms"}
+{"timestamp":"00:19:14.257","source":"Server","level":"LOG","message":"✓ Compiled in 47ms"}
+{"timestamp":"00:19:16.169","source":"Server","level":"LOG","message":"✓ Compiled in 54ms"}
+{"timestamp":"00:20:11.586","source":"Server","level":"LOG","message":"✓ Compiled in 26ms"}
+{"timestamp":"00:20:14.488","source":"Server","level":"LOG","message":"✓ Compiled in 25ms"}
+{"timestamp":"00:20:19.035","source":"Server","level":"LOG","message":"✓ Compiled in 27ms"}
+{"timestamp":"00:20:21.886","source":"Server","level":"LOG","message":"✓ Compiled in 26ms"}
+{"timestamp":"00:20:24.370","source":"Server","level":"LOG","message":"✓ Compiled in 28ms"}
+{"timestamp":"00:20:26.334","source":"Server","level":"LOG","message":"✓ Compiled in 24ms"}
+{"timestamp":"00:20:28.164","source":"Server","level":"LOG","message":"✓ Compiled in 24ms"}
+{"timestamp":"00:20:31.022","source":"Server","level":"LOG","message":"✓ Compiled in 24ms"}
+{"timestamp":"00:20:33.584","source":"Server","level":"LOG","message":"✓ Compiled in 23ms"}
+{"timestamp":"00:20:36.070","source":"Server","level":"LOG","message":"✓ Compiled in 25ms"}

@@ -8,70 +8,90 @@
 }
 
 .page-module__r1KBeG__indicators {
-  flex: 0 0 clamp(77px, 12.5vh, 105px);
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(8px, 1.05vw, 16px);
-  min-height: 135px;
-  max-height: 135px;
+  align-items: stretch;
+  gap: 16px;
+  width: 100%;
   display: grid;
 }
 
 .page-module__r1KBeG__indicator {
   box-sizing: border-box;
-  border-radius: 12px;
+  border: 1px solid #0000000a;
+  border-radius: 15px;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 22px;
   min-width: 0;
-  padding: clamp(8px, 1vw, 12px);
-  box-shadow: 0 1px 2px #0002;
+  height: 110px;
+  padding: 10px;
+  display: flex;
+  box-shadow: 0 2px 2px #0003;
 }
 
 .page-module__r1KBeG__indicator strong {
   white-space: nowrap;
-  font-size: 20px;
-  line-height: 1.35;
+  margin-top: 4px;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 18px;
   display: block;
 }
 
 .page-module__r1KBeG__indicatorValue {
   align-items: center;
-  gap: 7px;
-  margin: 8px 0 2px;
+  gap: 8px;
+  min-width: 0;
   display: flex;
 }
 
-.page-module__r1KBeG__indicatorValue span {
-  background: #fffa;
-  border-radius: 6px;
-  flex: 0 0 23px;
-  place-items: center;
-  width: 23px;
-  height: 23px;
-  font-weight: 700;
-  display: grid;
+.page-module__r1KBeG__indicatorValue > span {
+  background: #ffffffa6;
+  border-radius: 7px;
+  flex: 0 0 30px;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  display: flex;
+}
+
+.page-module__r1KBeG__indicatorValue > span svg {
+  width: 40px;
+  height: 40px;
+  padding: 2px;
+  display: block;
 }
 
 .page-module__r1KBeG__indicatorValue b {
   font-size: 36px;
+  font-weight: 600;
+  line-height: 28px;
 }
 
-.page-module__r1KBeG__indicator small {
+.page-module__r1KBeG__indicatorValue small {
   color: #64748b;
+  white-space: nowrap;
+  align-self: flex-end;
+  margin-bottom: 4px;
   font-size: 12px;
+  line-height: 12px;
 }
 
 .page-module__r1KBeG__green {
-  background-color: #d6f2d2;
+  background: #d4f2d1;
 }
 
 .page-module__r1KBeG__blue {
-  background-color: #edf5ff;
+  background: #eef6fd;
 }
 
 .page-module__r1KBeG__red {
-  background-color: #ffebeb;
+  background: #fdebed;
 }
 
 .page-module__r1KBeG__yellow {
-  background-color: #fff9e6;
+  background: #fffbea;
 }
 
 .page-module__r1KBeG__machineSection {
@@ -93,8 +113,9 @@
 
 .page-module__r1KBeG__mapCard {
   flex-direction: column;
-  align-self: stretch;
-  height: 100%;
+  align-self: center;
+  width: 112%;
+  height: 78%;
   padding: 12px;
   display: flex;
   overflow: hidden;
@@ -107,13 +128,13 @@
 .page-module__r1KBeG__sectionHeader h2 {
   margin: 0;
   font-size: 32px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.3;
 }
 
 .page-module__r1KBeG__sectionHeader p {
   color: #64748b;
-  margin: 3px 0 8px;
+  margin: 3px 48px 8px;
   font-size: 18px;
 }
 
@@ -171,13 +192,17 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  height: 85%;
+  width: 85%;
+  height: 78%;
   min-height: 0;
   padding: 20px;
   display: flex;
+  position: relative;
+  left: 95px;
 }
 
 .page-module__r1KBeG__machineIcon {
+  justify-items: center;
   margin-bottom: 12px;
   font-size: clamp(30px, 3vw, 42px);
   line-height: 1;
@@ -186,6 +211,7 @@
 .page-module__r1KBeG__detailsCard h2 {
   margin: 0 0 12px;
   font-size: 30px;
+  font-weight: 600;
 }
 
 .page-module__r1KBeG__detailsCard p {

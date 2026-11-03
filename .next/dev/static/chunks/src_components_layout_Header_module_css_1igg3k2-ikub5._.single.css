@@ -35,8 +35,8 @@
   background-size: contain;
   border: 0;
   flex-shrink: 0;
-  width: clamp(22px, 1.8vw, 29px);
-  height: clamp(22px, 1.8vw, 29px);
+  width: 40px;
+  height: 50px;
   padding: 0;
   display: block;
 }
@@ -47,6 +47,7 @@
 
 .Header-module__lnUIdW__profile {
   background-image: url("/images/profile.png");
+  width: 50px;
 }
 
 /*# sourceMappingURL=src_components_layout_Header_module_css_1igg3k2-ikub5._.single.css.map*/

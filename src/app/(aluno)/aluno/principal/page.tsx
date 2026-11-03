@@ -3,6 +3,13 @@
 
 import { useState } from "react";
 import styles from "./page.module.css";
+import type { ReactNode } from "react";
+import IconeMaquinasAtivas from "@/components/layout/IconeMaquinasAtivas";
+import IconeSolicitacoesPendentes from "@/components/layout/IconeSolicitacoesPendentes";
+import IconeMaquinasParadas from "@/components/layout/IconeMaquinasParadas";
+import IconeMaquinaManutencao from "@/components/layout/IconeMaquinaManutencao";
+import IconeSelecionarMaquina from "@/components/layout/IconeSelecionarMaquina";
+import IconeMapaMaquinas from "@/components/layout/IconeMapaMaquinas";
 
 // Status permitidos para uma máquina.
 type StatusMaquina = "ATIVA" | "MANUTENCAO" | "PARADA";
@@ -26,7 +33,7 @@ type Indicador = {
     valor: string;
     descricao: string;
     cor: CorIndicador;
-    icone: string;
+    icone: ReactNode;
 };
 
 // Máquinas demonstrativas do mapa.
@@ -72,28 +79,28 @@ const indicadores: Indicador[] = [
         valor: "10",
         descricao: "Disponíveis",
         cor: "green",
-        icone: "✓",
+        icone: <IconeMaquinasAtivas />,
     },
     {
         titulo: "Solicitações pendentes",
         valor: "6",
         descricao: "Aguardando análise",
         cor: "blue",
-        icone: "◷",
+        icone: <IconeSolicitacoesPendentes />,
     },
     {
         titulo: "Máquinas paradas",
         valor: "2",
         descricao: "Indisponíveis",
         cor: "red",
-        icone: "⚠",
+        icone: <IconeMaquinasParadas />,
     },
     {
         titulo: "Em manutenção",
         valor: "34",
         descricao: "Em atendimento",
         cor: "yellow",
-        icone: "⚒",
+        icone: <IconeMaquinaManutencao />,
     },
 ];
 
@@ -121,9 +128,9 @@ const nomesStatus: Record<StatusMaquina, string> = {
 
 // Ícones apresentados no mapa.
 const iconesStatus: Record<StatusMaquina, string> = {
-    ATIVA: "✓",
-    MANUTENCAO: "⚒",
-    PARADA: "!",
+    ATIVA: "",
+    MANUTENCAO: "",
+    PARADA: "",
 };
 
 export default function AlunoPrincipalPage() {
@@ -157,8 +164,12 @@ export default function AlunoPrincipalPage() {
                 {/* Mapa */}
                 <div className={styles.mapCard}>
                     <div className={styles.sectionHeader}>
+                      <div className="flex gap-3 justify-items-center align-middle items-center">
+                        <IconeMapaMaquinas />
                         <h2>Mapa de Máquinas</h2>
-                        <p>
+                      </div>
+                        
+                        <p className="">
                             Visualize o status das máquinas por aqui.
                         </p>
                     </div>
@@ -242,7 +253,7 @@ export default function AlunoPrincipalPage() {
                     ) : (
                         <>
                             <span className={styles.machineIcon}>
-                                ⚒
+                                <IconeSelecionarMaquina />
                             </span>
 
                             <h2>Selecione uma máquina</h2>

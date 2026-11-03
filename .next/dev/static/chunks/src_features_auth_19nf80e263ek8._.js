@@ -21,11 +21,11 @@ var _s = __turbopack_context__.k.signature();
 function LoginForm() {
     _s();
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(51);
-    if ($[0] !== "c7149085f45169d40e956c75940521cd61b16088972af265d6f6152570519980") {
+    if ($[0] !== "b96d8ca4fffc35b3c818ce6f86d5842b6f70273244fdeccc75c21c7ef0b0b7b3") {
         for(let $i = 0; $i < 51; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "c7149085f45169d40e956c75940521cd61b16088972af265d6f6152570519980";
+        $[0] = "b96d8ca4fffc35b3c818ce6f86d5842b6f70273244fdeccc75c21c7ef0b0b7b3";
     }
     const { email, setEmail, senha, setSenha, lembrarAcesso, setLembrarAcesso, mostrarSenha, setMostrarSenha, carregando, erro, handleLogin } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$auth$2f$hooks$2f$useLogin$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLogin"])();
     let t0;
@@ -409,6 +409,7 @@ function LoginForm() {
     let t23;
     if ($[39] !== erro) {
         t23 = erro && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+            role: "alert",
             className: "w-full text-xs md:text-sm text-red-600 font-medium text-center mt-3 bg-red-50 py-1.5 px-3 rounded-lg border border-red-200",
             children: erro
         }, void 0, false, {
@@ -511,12 +512,8 @@ var _s = __turbopack_context__.k.signature();
 ;
 // Define a tela inicial de acordo com o perfil do usuário autenticado
 async function obterRotaInicial() {
-    try {
-        const usuario = await __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$auth$2f$services$2f$auth$2e$service$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["authService"].obterUsuarioAtual();
-        return usuario.role === "PROFESSOR" ? "/professor" : "/aluno/principal";
-    } catch  {
-        return "/aluno/principal";
-    }
+    const usuario = await __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$auth$2f$services$2f$auth$2e$service$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["authService"].obterUsuarioAtual();
+    return usuario.role === "PROFESSOR" ? "/professor" : "/aluno/principal";
 }
 function useLogin() {
     _s();
@@ -537,10 +534,11 @@ function useLogin() {
                 senha
             });
             __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$auth$2f$services$2f$auth$2e$service$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["authService"].saveToken(token, lembrarAcesso);
-            router.push(await obterRotaInicial());
+            router.replace(await obterRotaInicial());
         } catch (err) {
+            __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$auth$2f$services$2f$auth$2e$service$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["authService"].logout();
             if (err instanceof TypeError && err.message.toLowerCase().includes("fetch")) {
-                setErro("Erro de conexão (Failed to fetch). Verificar se o backend está rodando na porta 8080 e se o CORS está liberado.");
+                setErro("Não foi possível conectar ao servidor. Tente novamente em alguns instantes.");
             } else if (err instanceof Error) {
                 setErro(err.message);
             } else {
@@ -580,8 +578,7 @@ __turbopack_context__.s([
     "authService",
     ()=>authService
 ]);
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$build$2f$polyfills$2f$process$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = /*#__PURE__*/ __turbopack_context__.i("[project]/node_modules/next/dist/build/polyfills/process.js [app-client] (ecmascript)");
-const API_BASE = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$build$2f$polyfills$2f$process$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
+const API_BASE = "/api/backend";
 const authService = {
     async login (credentials) {
         const endpoint = `${API_BASE}/auth/login`;
@@ -617,7 +614,7 @@ const authService = {
             const obj = data;
             token = obj.token ?? obj.accessToken ?? obj.jwt ?? obj.data?.token;
         }
-        if (!token) {
+        if (typeof token !== "string" || !token.trim()) {
             throw new Error("A API respondeu com sucesso (200), mas não retornou o token esperado no corpo.");
         }
         return token;
@@ -625,6 +622,8 @@ const authService = {
     saveToken (token, persist) {
         if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
         ;
+        localStorage.removeItem("token");
+        sessionStorage.removeItem("token");
         const storage = persist ? localStorage : sessionStorage;
         storage.setItem("token", token);
     },
@@ -644,7 +643,11 @@ const authService = {
         if (!response.ok) {
             throw new Error(`Erro ${response.status}: não foi possível carregar o usuário logado.`);
         }
-        return await response.json();
+        const usuario = await response.json();
+        if (!usuario || usuario.role !== "ALUNO" && usuario.role !== "PROFESSOR") {
+            throw new Error("Não foi possível identificar seu perfil de acesso. Tente novamente.");
+        }
+        return usuario;
     },
     logout () {
         if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
