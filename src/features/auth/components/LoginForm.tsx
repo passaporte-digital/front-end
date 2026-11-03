@@ -20,13 +20,13 @@ export function LoginForm() {
     } = useLogin();
 
     return (
-        <div className="w-full max-w-md sm:max-w-[440px] lg:max-w-[480px]">
+        <div className="w-[500px]">
             <form
                 onSubmit={handleLogin}
-                className="w-full flex flex-col items-center rounded-3xl bg-[#E3EDFF]/80 backdrop-blur-md border border-white/40 shadow-2xl p-6 sm:p-8 md:p-10"
+                className="w-full flex flex-col items-center rounded-3xl bg-[#E3EDFF]/66 backdrop-blur-md border border-white/40 shadow-2xl p-6 sm:p-8 md:p-10"
             >
                 {/* Ícone de Usuário */}
-                <div className="w-16 h-16 md:w-20 md:h-20 flex items-center justify-center">
+                <div className="w-16 h-16 md:w-20 md:h-20 flex pb-5 items-center justify-center">
                     <Image
                         src="/images/user_icon_login_96x100.png"
                         alt="Ícone de Usuário"
@@ -74,7 +74,7 @@ export function LoginForm() {
                 </div>
 
                 {/* Campo Senha */}
-                <div className="w-full mt-4">
+                <div className="w-full mt-4 pt-5">
                     <label
                         htmlFor="senha"
                         className="block text-sm md:text-base font-semibold text-gray-800 mb-1.5"
@@ -118,7 +118,7 @@ export function LoginForm() {
                 </div>
 
                 {/* Lembrar Acesso & Esqueci Minha Senha */}
-                <div className="w-full flex items-center justify-between gap-2 mt-4 flex-wrap">
+                <div className="w-full flex items-center justify-between gap-2 mt-4 flex-wrap pb-10">
                     <label className="flex items-center gap-2 cursor-pointer select-none">
                         <input
                             type="checkbox"
