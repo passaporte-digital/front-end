@@ -66,6 +66,7 @@ As rotas de registro e consulta de solicitações do aluno fazem parte do escopo
 - **qrcode.react 4.2.0** — geração do QR Code em SVG.
 - **ESLint 9** — análise estática e padronização do código.
 - **PostCSS + @tailwindcss/postcss** — processamento do Tailwind CSS 4.
+- **PostgreSQL (via back-end)** — banco relacional utilizado pelo sistema; o front-end acessa os dados exclusivamente pela API REST.
 
 ## Estrutura do projeto
 
@@ -162,7 +163,7 @@ npm run start
 
 ## Integração com o back-end
 
-O front-end utiliza `NEXT_PUBLIC_API_URL` como endereço-base da API. O `next.config.ts` também configura um proxy para encaminhar chamadas de `/api/backend/:path*` ao back-end, ajudando a manter chamadas protegidas no mesmo domínio do front-end.
+O front-end utiliza `NEXT_PUBLIC_API_URL` como endereço-base da API. O `next.config.ts` também configura um proxy para encaminhar chamadas de `/api/backend/:path*` ao back-end, ajudando a manter chamadas protegidas no mesmo domínio do front-end. O banco utilizado pelo sistema é PostgreSQL, mas a conexão com ele é responsabilidade exclusiva do back-end; o navegador não deve receber credenciais nem acessar o banco diretamente.
 
 Entre os caminhos consultados pelos serviços do front-end estão:
 
