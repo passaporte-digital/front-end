@@ -1,7 +1,8 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import styles from "./page.module.css";
 import type { ReactNode } from "react";
 import IconeMaquinasAtivas from "@/components/layout/IconeMaquinasAtivas";
@@ -25,6 +26,10 @@ type MaquinaMapa = {
     status: StatusMaquina;
     x: string;
     y: string;
+    local?: string;
+    tipo?: string;
+    descricao?: string;
+    imagem?: string;
 };
 
 // Estrutura dos indicadores do painel.
@@ -45,6 +50,11 @@ const maquinas: MaquinaMapa[] = [
         status: "ATIVA",
         x: "18%",
         y: "25%",
+        local: "Laboratório 02 - Bancada de Motores",
+        tipo: "Torno CNC",
+        descricao:
+            "Equipamento utilizado em atividades práticas de usinagem. Consulte o responsável antes de realizar qualquer intervenção ou manutenção.",
+        imagem: "/images/maquinas/evidencia-01.png",
     },
     {
         id: 2,
@@ -119,6 +129,13 @@ const classesStatus: Record<StatusMaquina, string> = {
     PARADA: styles.PARADA ?? "",
 };
 
+// Classes específicas do selo de status no card ampliado.
+const classesStatusModal: Record<StatusMaquina, string> = {
+    ATIVA: styles.modalStatusATIVA ?? "",
+    MANUTENCAO: styles.modalStatusMANUTENCAO ?? "",
+    PARADA: styles.modalStatusPARADA ?? "",
+};
+
 // Nomes apresentados ao usuário.
 const nomesStatus: Record<StatusMaquina, string> = {
     ATIVA: "Ativa",
@@ -136,6 +153,25 @@ const iconesStatus: Record<StatusMaquina, string> = {
 export default function AlunoPrincipalPage() {
     const [maquinaSelecionada, setMaquinaSelecionada] =
         useState<MaquinaMapa | null>(null);
+    const [detalhesAbertos, setDetalhesAbertos] = useState(false);
+
+    // Fecha o card de detalhes com Esc e impede a rolagem do fundo enquanto aberto.
+    useEffect(() => {
+        if (!detalhesAbertos) return;
+
+        const fecharComEsc = (event: KeyboardEvent) => {
+            if (event.key === "Escape") setDetalhesAbertos(false);
+        };
+
+        const overflowAnterior = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        window.addEventListener("keydown", fecharComEsc);
+
+        return () => {
+            document.body.style.overflow = overflowAnterior;
+            window.removeEventListener("keydown", fecharComEsc);
+        };
+    }, [detalhesAbertos]);
 
     return (
         <div className={styles.dashboard}>
@@ -240,15 +276,25 @@ export default function AlunoPrincipalPage() {
                                 {nomesStatus[maquinaSelecionada.status]}
                             </span>
 
-                            <button
-                                type="button"
-                                className={styles.secondaryButton}
-                                onClick={() =>
-                                    setMaquinaSelecionada(null)
-                                }
-                            >
-                                Voltar ao mapa
-                            </button>
+                            <div className={styles.detailActions}>
+                                <button
+                                    type="button"
+                                    className={styles.secondaryButton}
+                                    onClick={() =>
+                                        setMaquinaSelecionada(null)
+                                    }
+                                >
+                                    Voltar ao mapa
+                                </button>
+
+                                <button
+                                    type="button"
+                                    className={styles.detailsButton}
+                                    onClick={() => setDetalhesAbertos(true)}
+                                >
+                                    Ver mais detalhes
+                                </button>
+                            </div>
                         </>
                     ) : (
                         <>
@@ -266,6 +312,93 @@ export default function AlunoPrincipalPage() {
                     )}
                 </aside>
             </section>
+
+            {/* Card ampliado de detalhes: abre ao clicar em "Ver mais detalhes". */}
+            {detalhesAbertos && maquinaSelecionada && (
+                <div
+                    className={styles.detailsOverlay}
+                    role="presentation"
+                    onMouseDown={() => setDetalhesAbertos(false)}
+                >
+                    <section
+                        className={styles.detailsModal}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="machine-details-title"
+                        onMouseDown={(event) => event.stopPropagation()}
+                    >
+                        <div className={styles.modalImageWrap}>
+                            <Image
+                                src={
+                                    maquinaSelecionada.imagem ??
+                                    "/images/maquinas/sem-imagem.svg"
+                                }
+                                alt={`Imagem de ${maquinaSelecionada.nome}`}
+                                fill
+                                sizes="(max-width: 720px) 90vw, 350px"
+                                className={styles.modalImage}
+                            />
+                            <span className={styles.modalId}>
+                                ID #{String(maquinaSelecionada.id).padStart(2, "0")}
+                            </span>
+                        </div>
+
+                        <div className={styles.modalContent}>
+                            <button
+                                type="button"
+                                className={styles.modalClose}
+                                aria-label="Fechar detalhes da máquina"
+                                onClick={() => setDetalhesAbertos(false)}
+                            >
+                                ×
+                            </button>
+
+                            <div className={styles.modalHeader}>
+                                <div className={styles.modalTitleGroup}>
+                                    <span className={styles.modalDocumentIcon} aria-hidden="true">
+                                        <svg
+                                            viewBox="0 0 24 24"
+                                            width="24"
+                                            height="24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="1.8"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                        >
+                                            <path d="M6 3.75h9l3 3V20.25H6z" />
+                                            <path d="M15 3.75v3h3M9 11h6M9 14.5h6M9 18h4" />
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <h2 id="machine-details-title">Detalhes da Máquina</h2>
+                                        <p>
+                                            {maquinaSelecionada.local ?? "Localização não informada"}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <span
+                                    className={`${styles.modalStatus} ${classesStatusModal[maquinaSelecionada.status]}`}
+                                >
+                                    {nomesStatus[maquinaSelecionada.status]}
+                                </span>
+                            </div>
+
+                            <p className={styles.modalType}>
+                                <strong>Tipo:</strong> {maquinaSelecionada.tipo ?? maquinaSelecionada.nome}
+                            </p>
+
+                            <div className={styles.modalDivider} />
+
+                            <p className={styles.modalDescription}>
+                                {maquinaSelecionada.descricao ??
+                                    "Descrição e informações adicionais deste equipamento ainda não foram cadastradas."}
+                            </p>
+                        </div>
+                    </section>
+                </div>
+            )}
         </div>
     );
 }
