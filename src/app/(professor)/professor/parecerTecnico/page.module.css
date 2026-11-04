@@ -1,0 +1,228 @@
+.painel {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: #080808;
+  font-family: inherit;
+}
+
+.cabecalho {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 13px;
+  background: #bfd5f7;
+  box-shadow: 0 2px 2px rgb(0 0 0 / 25%);
+}
+
+.iconeCabecalho {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+}
+
+.iconeCabecalho svg {
+  width: 100%;
+  height: 100%;
+}
+
+.cabecalho h1 {
+  margin: 0;
+  font-size: clamp(16px, 1.45vw, 20px);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.cabecalho p {
+  margin: 2px 0 0;
+  font-size: clamp(11px, 0.95vw, 13px);
+  line-height: 1.3;
+}
+
+.solicitacao {
+  min-height: 58px;
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(150px, 240px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 10px 14px 10px 16px;
+  border: 1.5px solid #0068be;
+  border-radius: 12px;
+  background: #dfeaff;
+}
+
+.solicitacao strong {
+  font-size: clamp(14px, 1.2vw, 16px);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.solicitacao > span {
+  color: #676767;
+  font-size: clamp(12px, 1vw, 14px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.solicitacao b {
+  justify-self: end;
+  min-width: 108px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: #ff4147;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  min-height: 0;
+}
+
+.campo > span,
+.statusMaquina > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: clamp(13px, 1.1vw, 15px);
+  font-weight: 700;
+}
+
+.campo svg,
+.statusMaquina svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+.campo textarea {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  resize: none;
+  padding: 14px 16px;
+  border: 1.5px solid #0068be;
+  border-radius: 12px;
+  background: #dfeaff;
+  color: #222;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.35;
+  outline: none;
+}
+
+.campo textarea::placeholder {
+  color: #6d7179;
+  opacity: 1;
+}
+
+.parecer {
+  flex: 1.15 1 0;
+}
+
+.dupla {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.dupla .campo {
+  height: 100%;
+}
+
+.rodape {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+}
+
+.statusMaquina {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.statusMaquina select {
+  width: min(280px, 100%);
+  height: 56px;
+  padding: 0 14px;
+  border: 1.5px solid #0068be;
+  border-radius: 10px;
+  background: #dfeaff;
+  color: #111;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.conclusao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.conclusao button {
+  min-width: 230px;
+  height: 56px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: #0068be;
+  box-shadow: 0 2px 2px rgb(0 0 0 / 25%);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.conclusao button span {
+  margin-left: 8px;
+}
+
+.conclusao p {
+  margin: 0;
+  color: #5a5a5a;
+  font-size: 12px;
+}
+
+@media (max-width: 800px) {
+  .solicitacao {
+    grid-template-columns: 1fr auto;
+  }
+
+  .solicitacao > span {
+    display: none;
+  }
+
+  .dupla {
+    grid-template-columns: 1fr;
+  }
+
+  .rodape {
+    flex-wrap: wrap;
+  }
+}

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { LoginForm } from "@/features/auth";
 
+
 export default function LoginPage() {
     return (
         <main className="min-h-screen w-full bg-[url('/images/login_background.png')] bg-cover bg-center bg-no-repeat relative">
@@ -18,6 +19,7 @@ export default function LoginPage() {
                     />
                 </header>
 
+
                 {/* Conteúdo Central */}
                 <section className="w-full mx-auto px-16 py-6 flex flex-col lg:flex-row items-center justify-left gap-145 z-10">
                     {/* Título e Identidade */}
@@ -27,11 +29,12 @@ export default function LoginPage() {
                             <img
                                 src="/images/gradient_eclipse_1230x424.png"
                                 alt=""
-                                width={1130}
+                                width={1230}
                                 height={424}
                                 className="w-[1130px] h-[424px] max-w-none object-contain"
                             />
                         </div>
+
 
                         <h1 className="text-[96px] w-[1000px] font-bold text-[#00579D] drop-shadow-[0px_4px_4px_rgba(0,0,0,0.25)] leading-tight">
                             Passaporte Digital de Máquinas
@@ -39,9 +42,11 @@ export default function LoginPage() {
                         <div className="mt-3 md:mt-4 w-24 md:w-36 h-1.5 bg-[#00579D] rounded-full drop-shadow-[0px_4px_4px_rgba(0,0,0,0.4)]" />
                     </div>
 
+
                     {/* Formulário desacoplado da Feature Auth */}
                     <LoginForm />
                 </section>
+
 
                 {/* Footer */}
                 <footer className="w-full flex flex-col sm:flex-row items-center justify-between gap-4 px-6 py-4 md:px-10 md:py-6 z-10">
