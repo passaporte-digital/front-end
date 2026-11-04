@@ -48,10 +48,9 @@ const ITENS: ItemMenu[] = [
     icone: "historico",
   },
   {
-    href: "/professor/parecer-tecnico",
+    href: "/professor/parecerTecnico",
     label: "Parecer Técnico",
     icone: "parecer",
-    disponivel: false,
   },
 ];
 
