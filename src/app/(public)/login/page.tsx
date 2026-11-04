@@ -2,10 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { LoginForm } from "@/features/auth";
 
+
 export default function LoginPage() {
     return (
         <main className="min-h-screen w-full bg-[url('/images/login_background.png')] bg-cover bg-center bg-no-repeat relative">
-            <div className="min-h-screen w-full flex flex-col justify-between bg-gradient-to-b lg:bg-gradient-to-l from-[#3172AA] via-[#3172AA] via-40% to-[#FFFFFF]/60 relative overflow-x-hidden">
+            <div className="min-h-screen w-full flex flex-col justify-between bg-gradient-to-b lg:bg-gradient-to-l from-[#3172AA] via-[#3172AA] via-30% to-[#FFFFFF]/60 relative overflow-x-hidden">
                 {/* Header */}
                 <header className="w-full flex justify-end items-center px-6 py-4 md:px-10 md:py-6 z-10">
                     <Image
@@ -18,30 +19,34 @@ export default function LoginPage() {
                     />
                 </header>
 
+
                 {/* Conteúdo Central */}
-                <section className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-12 py-6 flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-8 lg:gap-12 z-10">
+                <section className="w-full mx-auto px-16 py-6 flex flex-col lg:flex-row items-center justify-left gap-145 z-10">
                     {/* Título e Identidade */}
-                    <div className="flex-1 w-full max-w-xl flex flex-col items-center lg:items-start text-center lg:text-left relative">
+                    <div className="max-w-xl flex flex-col items-center lg:items-start text-center lg:text-left relative">
                         {/* Efeito Eclipse Gradiente */}
-                        <div className="absolute -left-10 sm:-left-20 -top-12 w-[320px] sm:w-[460px] lg:w-[620px] pointer-events-none -z-10 opacity-70">
-                            <Image
-                                src="/images/gradient_eclipse_1130x424.png"
+                        <div className="absolute -left-10 sm:-left-20 -top-18 pointer-events-none -z-10">
+                            <img
+                                src="/images/gradient_eclipse_1230x424.png"
                                 alt=""
-                                width={620}
-                                height={232}
-                                className="w-full h-auto object-contain"
+                                width={1230}
+                                height={424}
+                                className="w-[1130px] h-[424px] max-w-none object-contain"
                             />
                         </div>
 
-                        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-[#00579D] drop-shadow-[0px_4px_4px_rgba(0,0,0,0.25)] leading-tight">
+
+                        <h1 className="text-[96px] w-[1000px] font-bold text-[#00579D] drop-shadow-[0px_4px_4px_rgba(0,0,0,0.25)] leading-tight">
                             Passaporte Digital de Máquinas
                         </h1>
                         <div className="mt-3 md:mt-4 w-24 md:w-36 h-1.5 bg-[#00579D] rounded-full drop-shadow-[0px_4px_4px_rgba(0,0,0,0.4)]" />
                     </div>
 
+
                     {/* Formulário desacoplado da Feature Auth */}
                     <LoginForm />
                 </section>
+
 
                 {/* Footer */}
                 <footer className="w-full flex flex-col sm:flex-row items-center justify-between gap-4 px-6 py-4 md:px-10 md:py-6 z-10">

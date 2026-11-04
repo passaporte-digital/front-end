@@ -1,0 +1,14 @@
+{
+  "/(aluno)/aluno/principal/page": "/aluno/principal",
+  "/(professor)/professor/maquinas/[id]/page": "/professor/maquinas/[id]",
+  "/(professor)/professor/maquinas/cadastro/page": "/professor/maquinas/cadastro",
+  "/(professor)/professor/maquinas/historico/page": "/professor/maquinas/historico",
+  "/(professor)/professor/maquinas/page": "/professor/maquinas",
+  "/(professor)/professor/page": "/professor",
+  "/(public)/login/page": "/login",
+  "/(public)/qr-code/page": "/qr-code",
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/favicon.ico/route": "/favicon.ico",
+  "/page": "/"
+}

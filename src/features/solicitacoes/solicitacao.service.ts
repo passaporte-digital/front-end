@@ -1,13 +1,7 @@
 import { authService } from "@/features/auth";
 import type { Solicitacao } from "./types";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
-
-/**
- * Enquanto o back-end não expõe `GET /solicitacoes`, essas respostas são
- * tratadas como "lista vazia" em vez de erro — o dashboard continua útil.
- */
-const SEM_ENDPOINT = new Set([404, 405, 501]);
+const API_BASE = "/api/backend";
 
 export async function listarSolicitacoes(): Promise<Solicitacao[]> {
   const token = authService.getToken();
@@ -20,8 +14,6 @@ export async function listarSolicitacoes(): Promise<Solicitacao[]> {
     },
     cache: "no-store",
   });
-
-  if (SEM_ENDPOINT.has(resposta.status)) return [];
 
   if (!resposta.ok) {
     const detalhe = (await resposta.text().catch(() => "")).trim();

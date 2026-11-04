@@ -15,7 +15,28 @@ export function contarPorStatus(
   solicitacoes: readonly Solicitacao[],
   status: StatusSolicitacao
 ): number {
-  return solicitacoes.filter((solicitacao) => solicitacao.status === status).length;
+  return solicitacoes.filter(
+    (solicitacao) => normalizarStatusSolicitacao(solicitacao.status) === status
+  ).length;
+}
+
+/**
+ * A API atual retorna os status em português (por exemplo, "Em análise"),
+ * enquanto os tipos do front usam as chaves do domínio.
+ */
+function normalizarStatusSolicitacao(status: string): StatusSolicitacao | string {
+  const chave = status
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toUpperCase()
+    .replace(/[\s-]+/g, "_");
+
+  if (chave === "EM_ANALISE") return "EM_ANALISE";
+  if (chave === "EM_MANUTENCAO") return "EM_MANUTENCAO";
+  if (chave === "CONCLUIDA") return "CONCLUIDO";
+  if (chave === "CANCELADA") return "CANCELADO";
+  return chave;
 }
 
 export function resumirKpis(solicitacoes: readonly Solicitacao[]): ResumoKpis {

@@ -1,6 +1,11 @@
+"use client";
 import styles from "./Header.module.css";
+import { usePathname } from "next/navigation";
 
 export default function Header() {
+  const pathname = usePathname();
+  const perfilAtivo = pathname === "/aluno/meu-perfil";
+
   return (
     <header className={styles.header}>
       <div className={styles.logo}></div>
