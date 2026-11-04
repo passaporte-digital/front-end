@@ -1,3 +1,4 @@
+
 import { authService } from "@/features/auth";
 import type { Solicitacao } from "./types";
 
@@ -14,6 +15,7 @@ export async function registrarSolicitacao(
   input: RegistrarSolicitacaoInput,
 ): Promise<Solicitacao> {
   const token = authService.getToken();
+
   const resposta = await fetch(`${API_BASE}/solicitacoes`, {
     method: "POST",
     headers: {
@@ -25,6 +27,7 @@ export async function registrarSolicitacao(
 
   if (!resposta.ok) {
     const detalhe = (await resposta.text().catch(() => "")).trim();
+
     throw new Error(
       `Erro ${resposta.status} ao registrar solicitação${detalhe ? `: ${detalhe}` : ""}.`,
     );
@@ -34,8 +37,8 @@ export async function registrarSolicitacao(
 }
 
 /**
- * Enquanto o back-end não expõe `GET /solicitacoes`, essas respostas são
- * tratadas como "lista vazia" em vez de erro — o dashboard continua útil.
+ * Enquanto o back-end não expõe GET /solicitacoes,
+ * essas respostas são tratadas como lista vazia.
  */
 const SEM_ENDPOINT = new Set([404, 405, 501]);
 
@@ -51,15 +54,19 @@ export async function listarSolicitacoes(): Promise<Solicitacao[]> {
     cache: "no-store",
   });
 
-  if (SEM_ENDPOINT.has(resposta.status)) return [];
+  if (SEM_ENDPOINT.has(resposta.status)) {
+    return [];
+  }
 
   if (!resposta.ok) {
     const detalhe = (await resposta.text().catch(() => "")).trim();
+
     throw new Error(
-      `Erro ${resposta.status} ao buscar solicitações${detalhe ? `: ${detalhe}` : ""}.`
+      `Erro ${resposta.status} ao buscar solicitações${detalhe ? `: ${detalhe}` : ""}.`,
     );
   }
 
   const dados: unknown = await resposta.json();
+
   return Array.isArray(dados) ? (dados as Solicitacao[]) : [];
 }

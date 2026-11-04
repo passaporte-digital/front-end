@@ -8,7 +8,7 @@
   padding: 4px clamp(7px, 0.7vw, 12px);
   box-sizing: border-box;
   color: #fff;
-  font-size: clamp(7px, 0.65vw, 10px);
+  font-size: clamp(7px, 15px, 20px);
 }
 
 .partnerMarks { display: flex; align-items: center; gap: 4px; }
@@ -20,15 +20,15 @@
   background-position: center;
   background-size: contain;
 }
-.senaiFundoAzul { width: 42px; height: 20px; background-image: url("/images/senai-fundo-azul.png"); }
-.wegBrancaPequena { width: 18px; height: 18px; background-image: url("/images/weg-branca-pequena.png"); }
+.senaiFundoAzul { width: 70px; height: 20px; background-image: url("/images/senai-fundo-azul.png"); }
+.wegBrancaPequena { width: 30px; height: 20px; background-image: url("/images/weg-branca-pequena.png"); }
 .copyright { white-space: nowrap; }
 .brands { display: flex; align-items: center; gap: clamp(22px, 4.5vw, 52px); }
 .brand { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
-.senai { width: clamp(54px, 5.2vw, 72px); height: clamp(26px, 3vw, 38px); background-image: url("/images/senai-branca 1.png"); }
-.wegBranca { width: clamp(28px, 3vw, 38px); height: clamp(28px, 3.5vw, 42px); background-image: url("/images/weg-branca.png"); }
+.senai { width: clamp(54px, 125px, 125px); height: clamp(26px, 3vw, 38px); background-image: url("/images/senai-branca 1.png"); }
+.wegBranca { width: clamp(28px, 55px, 70px); height: clamp(28px, 3.5vw, 42px); background-image: url("/images/weg-branca.png"); }
 .socials { display: flex; justify-content: center; align-items: center; gap: 6px; }
-.facebook, .youtube, .linkedin, .instagram { width: 12px; height: 12px; }
+.facebook, .youtube, .linkedin, .instagram { width: 20px; height: 20px; }
 .facebook { background-image: url("/images/facebook.png"); }
 .youtube { background-image: url("/images/youtube.png"); }
 .linkedin { background-image: url("/images/linkedin.png"); }
@@ -49,5 +49,5 @@
     padding: 18px;
     text-align: center;
   }
-  .copyright, .help { white-space: normal; text-align: center; }
+  .copyright, .help { white-space: normal; text-align: center; font-size: 20px;}
 }

@@ -4,7 +4,15 @@ import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { authService } from "@/features/auth";
+<<<<<<< HEAD
 import styles from "./SidebarProfessor.module.css";
+=======
+import styles from "./Sidebar.module.css";
+import IconePrincipal from "./IconePrincipal";
+import IconeRegistrarSolicitacao from "./IconeRegistrarSolicitacao";
+import IconeMinhasSolicitacoes from "./IconeMinhasSolicitacoes";
+import IconeOlaAluno from "./IconeOlaAluno";
+>>>>>>> b71f55717b0fdbd0bb429892de5ca4ccfd704b44
 
 const CAMINHOS_ICONE = {
   principal: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
@@ -83,8 +91,9 @@ function SidebarAlunoConteudo() {
     };
   }, []);
 
-  return (
-    <aside className={styles.sidebar}>
+return (
+  <aside className={styles.sidebar}>
+    <div className={styles.sidebarAluno}>
       <div className={styles.user}>
         <span className={styles.userIcon}>
           <Icone caminho="M6 3h12v18H6zM9 3v8l3-2 3 2V3M9 17h6" />
@@ -123,6 +132,7 @@ function SidebarAlunoConteudo() {
           ↪ Sair
         </Link>
       </nav>
+      </div>
     </aside>
   );
 }
