@@ -257,3 +257,34 @@ FAM | META SEQ | SST SEQ         | RANGE
     |          | 00000106 00000115 00000125 META DELETED
     |          | 00000107 00000116 00000126 META DELETED
     |          | 00000019 00000105 00000114 00000124 META DELETED
+Time 2026-11-04T18:34:10.3283924Z
+Commit 00000144 41377 keys in 15ms 270µs 200ns
+FAM | META SEQ | SST SEQ         | RANGE
+  0 | 00000141 | 00000140 SST    |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb (0 MiB, fresh, 38 bytes, 1 entries, 0 tombstones)
+  3 | 00000142 | 00000137 SST    | [==================================================================================================] | 00118357327c4404-ffefa423be24575f (0 MiB, fresh, 50845 bytes, 4218 entries, 0 tombstones)
+  2 | 00000143 | 00000138 SST    | [==================================================================================================] | 0006d6fc9f9da11c-fff76eacabb18c85 (8 MiB, fresh, 9058747 bytes, 11121 entries, 0 tombstones)
+  1 | 00000144 | 00000139 SST    | [==================================================================================================] | 0004dc10b5979702-ffff5a78eab7aa8b (4 MiB, fresh, 4351920 bytes, 26037 entries, 0 tombstones)
+Time 2026-11-04T23:35:25.1752599Z
+Commit 00000152 5376 keys in 11ms 716µs 400ns
+FAM | META SEQ | SST SEQ         | RANGE
+  0 | 00000149 | 00000148 SST    |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb (0 MiB, fresh, 38 bytes, 1 entries, 0 tombstones)
+  3 | 00000150 | 00000146 SST    | [==================================================================================================] | 00d77b847aeb4496-feddfdaf41e78e0b (0 MiB, fresh, 3057 bytes, 252 entries, 0 tombstones)
+  1 | 00000151 | 00000147 SST    | [==================================================================================================] | 0026384d8b33f81e-fffd13bbd9b33ac5 (1 MiB, fresh, 1634963 bytes, 3985 entries, 0 tombstones)
+  2 | 00000152 | 00000145 SST    | [==================================================================================================] | 003debe30865aabd-ffd5ba9cd8cbc04f (2 MiB, fresh, 2998746 bytes, 1138 entries, 0 tombstones)
+  0 | 00000154 | Compaction:
+  0 | 00000154 | MERGE (1 keys):
+  0 | 00000154 | 00000080 INPUT  |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb
+  0 | 00000154 | 00000086 INPUT  |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb
+  0 | 00000154 | 00000095 INPUT  |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb
+  0 | 00000154 | 00000112 INPUT  |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb
+  0 | 00000154 | 00000122 INPUT  |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb
+  0 | 00000154 | 00000140 INPUT  |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb
+  0 | 00000154 | 00000148 INPUT  |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb
+  0 | 00000154 | 00000153 OUTPUT |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb (compacted)
+Time 2026-11-04T23:35:25.2153748Z
+Commit 00000155 1 keys in 6ms 532µs 800ns
+FAM | META SEQ | SST SEQ         | RANGE
+  0 | 00000154 | 00000153 SST    |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb (0 MiB, compacted, 38 bytes, 1 entries, 0 tombstones)
+  0 | 00000154 | 00000080 00000086 00000095 00000112 00000122 00000140 00000148 OBSOLETE SST
+    |          | 00000080 00000086 00000095 00000112 00000122 00000140 00000148 SST DELETED
+    |          | 00000081 00000087 00000096 00000113 00000123 00000141 00000149 META DELETED
