@@ -9,35 +9,6 @@ import {
 import { useDadosDashboard } from "./useDadosDashboard";
 import styles from "./DashboardProfessor.module.css";
 
-function EstadoDados({ titulo, descricao, vazio = false }: {
-  titulo: string;
-  descricao: string;
-  vazio?: boolean;
-}) {
-  return (
-    <article className={styles.estadoDados} role="status">
-      <span className={styles.estadoIcone} aria-hidden="true">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M4 19h16M6 15v-4m6 4V5m6 10V8" />
-          {!vazio && <path d="m3 3 18 18" />}
-        </svg>
-      </span>
-      <span className={styles.estadoEtiqueta}>{vazio ? "Aguardando registros" : "Dados indisponíveis"}</span>
-      <h2>{titulo}</h2>
-      <p>{descricao}</p>
-      {!vazio && (
-        <button className={styles.tentarNovamente} type="button" onClick={() => window.location.reload()}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M20 7v5h-5M4 17v-5h5" />
-            <path d="M6.1 7a7 7 0 0 1 11.6-1L20 9M4 15l2.3 3A7 7 0 0 0 17.9 17" />
-          </svg>
-          Tentar novamente
-        </button>
-      )}
-    </article>
-  );
-}
-
 function Esqueleto() {
   return (
     <section
@@ -67,7 +38,7 @@ function Esqueleto() {
 }
 
 export default function DashboardProfessor() {
-  const { resumo, carregando, erro, solicitacoesDisponiveis, maquinasDisponiveis, atendimentosDisponiveis, semSolicitacoes, semAtendimentos } = useDadosDashboard();
+  const { resumo, carregando, erro } = useDadosDashboard();
 
   if (carregando || !resumo) return <Esqueleto />;
 
@@ -76,13 +47,12 @@ export default function DashboardProfessor() {
   return (
     <section className={styles.dashboard}>
       {erro && (
-        <div className={styles.erro} role="status">
-          <span className={styles.avisoIcone} aria-hidden="true">!</span>
-          <div><strong>Algumas informações não puderam ser atualizadas</strong><p>{erro}</p></div>
-        </div>
+        <p className={styles.erro} role="status">
+          {erro}
+        </p>
       )}
 
-      {solicitacoesDisponiveis ? <div className={styles.kpis}>
+      <div className={styles.kpis}>
         <KpiCard
           titulo="Total de chamados"
           valor={kpis.total}
@@ -115,15 +85,15 @@ export default function DashboardProfessor() {
           icone="concluida"
           unidade="solicitações"
         />
-      </div> : <div className={styles.resumoIndisponivel}><span aria-hidden="true">—</span><div><strong>Indicadores de solicitações</strong><p>Os totais serão exibidos quando os dados estiverem disponíveis.</p></div></div>}
+      </div>
 
       <div className={styles.tendencia}>
-        {solicitacoesDisponiveis ? (semSolicitacoes ? <EstadoDados vazio titulo="Sua visão geral começa aqui" descricao="Assim que houver solicitações cadastradas, você poderá acompanhar a evolução mensal dos chamados neste espaço." /> : <GraficoLinha pontos={serie} />) : <EstadoDados titulo="Não foi possível exibir a tendência mensal" descricao="Não conseguimos consultar as solicitações agora. Tente atualizar os dados em alguns instantes." />}
+        <GraficoLinha pontos={serie} />
       </div>
 
       <div className={styles.linhaInferior}>
-        {atendimentosDisponiveis ? (semAtendimentos ? <EstadoDados vazio titulo="Ainda não há categorias para mostrar" descricao="Os atendimentos registrados vão compor a distribuição por categoria técnica." /> : <GraficoBarras itens={categorias} />) : <EstadoDados titulo="Categorias técnicas indisponíveis" descricao="Não conseguimos carregar os atendimentos para montar este gráfico." />}
-        {maquinasDisponiveis ? (statusEquipamentos.length ? <GraficoPizza fatias={statusEquipamentos} /> : <EstadoDados vazio titulo="Nenhum equipamento por aqui ainda" descricao="Quando houver máquinas cadastradas, a situação de cada equipamento aparecerá neste gráfico." />) : <EstadoDados titulo="Equipamentos indisponíveis" descricao="Não conseguimos consultar a situação dos equipamentos neste momento." />}
+        <GraficoBarras itens={categorias} />
+        <GraficoPizza fatias={statusEquipamentos} />
       </div>
     </section>
   );

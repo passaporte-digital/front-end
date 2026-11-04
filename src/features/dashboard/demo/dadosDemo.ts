@@ -3,11 +3,10 @@ import type { Solicitacao, StatusSolicitacao } from "@/features/solicitacoes";
 /**
  * Chave única para ligar/desligar a simulação.
  *
- * `true`  → dashboard usa os dados abaixo (enquanto `GET /solicitacoes`
- *           não existe no back-end).
+ * `true`  → dashboard usa os dados abaixo.
  * `false` → dashboard passa a consumir a API real, sem mudar mais nada.
  */
-export const USAR_DADOS_DEMO = true;
+export const USAR_DADOS_DEMO = false;
 
 /**
  * Monta a data a partir de uma referência recebida de fora.
