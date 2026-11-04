@@ -1,0 +1,142 @@
+{
+  "version": 3,
+  "pages404": true,
+  "appType": "app",
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "priority": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    }
+  ],
+  "headers": [],
+  "onMatchHeaders": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [
+      {
+        "source": "/api/backend/:path*",
+        "destination": "http://localhost:8080/:path*",
+        "regex": "^/api/backend(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+      }
+    ],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/professor/maquinas/[id]",
+      "regex": "^/professor/maquinas/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/professor/maquinas/(?<nxtPid>[^/]+?)(?:/)?$",
+      "prefetchSegmentDataRoutes": [
+        {
+          "destination": "/professor/maquinas/[id].segments/!KHByb2Zlc3Nvcik/professor/maquinas/$d$id$segment",
+          "source": "^/professor/maquinas/(?<nxtPid>[^/]+?)\\.segments/!KHByb2Zlc3Nvcik/professor/maquinas/\\$d\\$id(?<segment>/__PAGE__\\.segment\\.rsc|\\.segment\\.rsc)(?:/)?$",
+          "routeKeys": {
+            "nxtPid": "nxtPid"
+          }
+        }
+      ]
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_global-error",
+      "regex": "^/_global\\-error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_global\\-error(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/aluno/principal",
+      "regex": "^/aluno/principal(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/aluno/principal(?:/)?$"
+    },
+    {
+      "page": "/favicon.ico",
+      "regex": "^/favicon\\.ico(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/favicon\\.ico(?:/)?$"
+    },
+    {
+      "page": "/login",
+      "regex": "^/login(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/login(?:/)?$"
+    },
+    {
+      "page": "/professor",
+      "regex": "^/professor(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/professor(?:/)?$"
+    },
+    {
+      "page": "/professor/maquinas",
+      "regex": "^/professor/maquinas(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/professor/maquinas(?:/)?$"
+    },
+    {
+      "page": "/professor/maquinas/cadastro",
+      "regex": "^/professor/maquinas/cadastro(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/professor/maquinas/cadastro(?:/)?$"
+    },
+    {
+      "page": "/professor/maquinas/historico",
+      "regex": "^/professor/maquinas/historico(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/professor/maquinas/historico(?:/)?$"
+    },
+    {
+      "page": "/qr-code",
+      "regex": "^/qr\\-code(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/qr\\-code(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": true,
+    "dynamicRSCPrerender": true
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  },
+  "ppr": {
+    "chain": {
+      "headers": {
+        "next-resume": "1"
+      }
+    }
+  }
+}

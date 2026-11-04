@@ -7,6 +7,7 @@ import styles from "./Sidebar.module.css";
 import IconePrincipal from "./IconePrincipal";
 import IconeRegistrarSolicitacao from "./IconeRegistrarSolicitacao";
 import IconeMinhasSolicitacoes from "./IconeMinhasSolicitacoes";
+import IconeOlaAluno from "./IconeOlaAluno";
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -14,19 +15,35 @@ export default function Sidebar() {
   const registrarAtivo = pathname === "/aluno/registrar-solicitacao";
   const solicitacoesAtivo = pathname === "/aluno/minhas-solicitacoes";
 
-  return (
-    <aside className={styles.sidebar}>
+return (
+  <aside className={styles.sidebar}>
+    <div className={styles.sidebarAluno}>
       <div className={styles.user}>
-        <strong>Olá Aluno(a)! 👋</strong>
-        <small>Aluno</small>
-      </div>
+        <div className={styles.userIcon}>
+          <IconeOlaAluno size={37} color="#00579D" />
+        </div>
 
+        <div className={styles.userInfo}>
+          <strong>Olá Aluno(a)! 👋</strong>
+          <small>Aluno tal</small>
+        </div>
+      </div>
+    </div>
+
+    <nav className={styles.sidebarLinks}>
       <Link
         href="/aluno/principal"
         className={`${styles.navLink} ${principalAtivo ? styles.active : ""}`}
         aria-current={principalAtivo ? "page" : undefined}
       >
-        <IconePrincipal />
+        <IconePrincipal
+          size={30}
+          color={
+            pathname === "/aluno/principal"
+              ? "#000000"
+              : "#999999"
+          }
+        />
         <span>Principal</span>
       </Link>
 
@@ -36,7 +53,7 @@ export default function Sidebar() {
         aria-current={registrarAtivo ? "page" : undefined}
       >
         <IconeRegistrarSolicitacao
-          size={18}
+          size={30}
           color={registrarAtivo ? "#000000" : "#929292"}
         />
         <span>Registrar solicitação</span>
@@ -48,7 +65,7 @@ export default function Sidebar() {
         aria-current={solicitacoesAtivo ? "page" : undefined}
       >
         <IconeMinhasSolicitacoes
-          size={18}
+          size={30}
           color={solicitacoesAtivo ? "#000000" : "#929292"}
         />
         <span>Minhas solicitações</span>
@@ -61,6 +78,7 @@ export default function Sidebar() {
       >
         ↪ Sair
       </Link>
-    </aside>
-  );
+    </nav>
+  </aside>
+);
 }
