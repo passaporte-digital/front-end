@@ -1,162 +1,65 @@
-
 .sidebar {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0;
   width: 100%;
-  height: 100%;
   min-width: 0;
-  min-height: 0;
+  height: 100%;
+  padding: 8px;
   box-sizing: border-box;
-}
-
-/* Área de identificação do aluno */
-.sidebarAluno {
-  flex: 0 0 auto;
-  width: 100%;
-  padding: 6px;
-  box-sizing: border-box;
-  background: #ffffff;
-  border-radius: 25px;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
 }
 
 .user {
   display: flex;
-  align-items: center;
-  width: 100%;
-  min-height: 90px;
-  overflow: hidden;
-  background: #ffffff;
-  border-radius: 24px;
-  box-sizing: border-box;
-}
-
-.userIcon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 54px;
-  height: 54px;
-  margin-left: 8px;
-  border-radius: 12px;
-  background: #e2edff;
-  color: #00579d;
-}
-
-.userIcon svg {
-  width: 25px;
-  height: 25px;
-}
-
-.userInfo {
-  display: flex;
-  flex: 1;
-  min-width: 0;
   flex-direction: column;
   justify-content: center;
-  gap: 6px;
-  padding: 10px;
+  gap: 5px;
+  min-height: 65px;
+  padding: 8px;
+  margin-bottom: 5px;
+  border-radius: 10px;
+  background: #f2f6fc;
   box-sizing: border-box;
 }
-
-.userInfo strong {
-  overflow: hidden;
-  color: #141414;
-  font-size: clamp(11px, 1vw, 15px);
-  font-weight: 700;
-  line-height: 1.2;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.userInfo small {
-  overflow: hidden;
-  color: #666666;
-  font-size: clamp(9px, 0.8vw, 12px);
-  line-height: 1.3;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* Área dos links de navegação */
-.sidebarLinks {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 4px;
-  width: 100%;
-  min-width: 0;
-  min-height: 0;
-  padding: 8px 6px;
-  box-sizing: border-box;
-  background: #ffffff;
-  border-radius: 25px;
-}
+.user strong { font-size: clamp(11px, 0.95vw, 14px); font-weight: 700; white-space: nowrap; }
+.user small { font-size: clamp(9px, 0.72vw, 10px); color: #64748b; }
 
 .navLink {
   display: flex;
   align-items: center;
   gap: 9px;
-  min-height: 38px;
-  padding: 6px 9px;
-  border-radius: 20px;
+  min-height: 32px;
+  padding: 5px 7px;
+  border-radius: 0;
   color: #929292;
   text-decoration: none;
-  font-size: clamp(10px, 0.9vw, 14px);
+  font-size: clamp(10px, 0.9vw, 13px);
   line-height: 1.25;
-  font-weight: 600;
   box-sizing: border-box;
-  transition: background 0.2s, color 0.2s;
 }
+.navLink svg { width: 18px; height: 18px; flex: 0 0 18px; }
+.navLink:hover { background: #edf3ff; color: #000; }
+.active { background: #e2edff; color: #000; font-weight: 700; }
 
-.navLink svg {
-  width: 21px;
-  height: 21px;
-  flex: 0 0 21px;
-}
-
-.navLink:hover {
-  background: #edf3ff;
-  color: #000000;
-}
-
-.active {
-  background: #e2edff;
-  color: #000000;
-  font-weight: 600;
-}
-
-/* Botão sair */
 .logout {
   display: flex;
   align-items: center;
-  gap: 7px;
-  min-height: 36px;
+  gap: 6px;
   margin-top: auto;
-  padding: 6px 10px;
-  border-top: 1px solid #dddddd;
+  min-height: 30px;
+  padding: 7px 5px 2px;
+  border-top: 1px solid #ddd;
   color: #075a9c;
   text-decoration: none;
-  font-size: clamp(10px, 0.85vw, 13px);
-  box-sizing: border-box;
+  font-size: clamp(10px, 0.8vw, 12px);
 }
+.logout:hover { color: #003e7e; }
 
-.logout:hover {
-  color: #003e7e;
-}
-
-/* Responsividade */
 @media (max-width: 760px) {
-  .sidebar {
-    min-height: 230px;
-  }
-
-  .user {
-    min-height: 75px;
-  }
-
-  .navLink {
-    min-height: 40px;
-    font-size: 14px;
-  }
+  .sidebar { min-height: 230px; }
+  .navLink { font-size: 14px; min-height: 40px; }
 }
