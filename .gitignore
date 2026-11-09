@@ -1,7 +1,6 @@
-<<<<<<< HEAD
-node_modules
-=======
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+/.next/
 
 # dependencies
 /node_modules
@@ -42,4 +41,3 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
->>>>>>> a46b92dd82d75e577130fbe6d5d043f7c8221e7b
