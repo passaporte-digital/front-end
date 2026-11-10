@@ -1,38 +1,37 @@
-
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import styles from "./page.module.css";
 import type { ReactNode } from "react";
+import styles from "./page.module.css";
 import IconeMaquinasAtivas from "@/components/layout/IconeMaquinasAtivas";
 import IconeSolicitacoesPendentes from "@/components/layout/IconeSolicitacoesPendentes";
 import IconeMaquinasParadas from "@/components/layout/IconeMaquinasParadas";
 import IconeMaquinaManutencao from "@/components/layout/IconeMaquinaManutencao";
 import IconeSelecionarMaquina from "@/components/layout/IconeSelecionarMaquina";
 import IconeMapaMaquinas from "@/components/layout/IconeMapaMaquinas";
+import { maquinaService } from "@/features/maquinas/services/maquina-service";
+import type { MaquinaApi } from "@/features/maquinas/services/maquina-service";
 
-// Status permitidos para uma máquina.
-type StatusMaquina = "ATIVA" | "MANUTENCAO" | "PARADA";
-
-// Cores utilizadas nos indicadores.
+// Os status da API são convertidos para os nomes usados pela interface.
+type StatusMaquina = "ATIVA" | "MANUTENCAO" | "PARADA" | "DESCONHECIDO";
 type CorIndicador = "green" | "blue" | "red" | "yellow";
+type PosicaoMapa = { x: string; y: string };
 
-// Estrutura das máquinas exibidas no mapa.
 type MaquinaMapa = {
     id: number;
     codigo: string;
     nome: string;
+    descricao?: string | null;
     status: StatusMaquina;
     x: string;
     y: string;
+    imagem?: string;
+    // O DTO atual do back-end ainda não possui localização nem tipo separados.
     local?: string;
     tipo?: string;
-    descricao?: string;
-    imagem?: string;
 };
 
-// Estrutura dos indicadores do painel.
 type Indicador = {
     titulo: string;
     valor: string;
@@ -41,80 +40,94 @@ type Indicador = {
     icone: ReactNode;
 };
 
-// Máquinas demonstrativas do mapa.
-const maquinas: MaquinaMapa[] = [
-    {
-        id: 1,
-        codigo: "M-01",
-        nome: "Torno CNC",
-        status: "ATIVA",
-        x: "18%",
-        y: "25%",
-        local: "Laboratório 02 - Bancada de Motores",
-        tipo: "Torno CNC",
-        descricao:
-            "Equipamento utilizado em atividades práticas de usinagem. Consulte o responsável antes de realizar qualquer intervenção ou manutenção.",
-        imagem: "/images/maquinas/evidencia-01.png",
-    },
-    {
-        id: 2,
-        codigo: "M-02",
-        nome: "Fresadora",
-        status: "MANUTENCAO",
-        x: "44%",
-        y: "34%",
-    },
-    {
-        id: 3,
-        codigo: "M-03",
-        nome: "Centro de usinagem",
-        status: "ATIVA",
-        x: "35%",
-        y: "69%",
-    },
-    {
-        id: 4,
-        codigo: "M-04",
-        nome: "Equipamento industrial",
-        status: "PARADA",
-        x: "78%",
-        y: "28%",
-    },
+/**
+ * O DTO atual de MaquinaResponse não possui coordenadas x/y.
+ * Por isso, as posições dos marcadores ficam configuradas no front-end,
+ * usando o código da máquina como chave. Ajuste os pontos conforme a
+ * posição física de cada equipamento no desenho do mapa.
+ */
+const POSICOES_MAPA: Record<string, PosicaoMapa> = {
+    "MOT-001": { x: "15%", y: "72%" },
+    "INV-001": { x: "16%", y: "22%" },
+    "MAQ-011": { x: "43%", y: "18%" },
+    "MAQ-012": { x: "75%", y: "22%" },
+    "MAQ-013": { x: "27%", y: "69%" },
+    "MAQ-014": { x: "47%", y: "70%" },
+    "MAQ-015": { x: "77%", y: "70%" },
+};
+
+const POSICOES_RESERVA: PosicaoMapa[] = [
+    { x: "18%", y: "25%" },
+    { x: "44%", y: "34%" },
+    { x: "35%", y: "69%" },
+    { x: "78%", y: "28%" },
+    { x: "20%", y: "52%" },
+    { x: "60%", y: "53%" },
+    { x: "84%", y: "78%" },
+    { x: "50%", y: "86%" },
 ];
 
-// Indicadores do painel.
-const indicadores: Indicador[] = [
-    {
-        titulo: "Máquinas ativas",
-        valor: "10",
-        descricao: "Disponíveis",
-        cor: "green",
-        icone: <IconeMaquinasAtivas />,
-    },
-    {
-        titulo: "Solicitações pendentes",
-        valor: "6",
-        descricao: "Aguardando análise",
-        cor: "blue",
-        icone: <IconeSolicitacoesPendentes />,
-    },
-    {
-        titulo: "Máquinas paradas",
-        valor: "2",
-        descricao: "Indisponíveis",
-        cor: "red",
-        icone: <IconeMaquinasParadas />,
-    },
-    {
-        titulo: "Em manutenção",
-        valor: "34",
-        descricao: "Em atendimento",
-        cor: "yellow",
-        icone: <IconeMaquinaManutencao />,
-    },
-];
+function normalizarStatus(statusApi: string | null | undefined): StatusMaquina {
+    const status = (statusApi ?? "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim()
+        .toUpperCase()
+        .replace(/[\s-]+/g, "_");
 
-// Classes CSS dos indicadores.
+    switch (status) {
+        case "OPERANDO":
+        case "ATIVA":
+        case "ATIVO":
+        case "DISPONIVEL":
+            return "ATIVA";
+        case "EM_MANUTENCAO":
+        case "MANUTENCAO":
+            return "MANUTENCAO";
+        case "PARADA":
+        case "INOPERANTE":
+        case "INDISPONIVEL":
+            return "PARADA";
+        default:
+            return "DESCONHECIDO";
+    }
+}
+
+function normalizarUrlFoto(urlFoto: string | null | undefined): string | undefined {
+    const url = urlFoto?.trim();
+    if (!url) return undefined;
+
+    if (/^https?:\/\//i.test(url) || url.startsWith("data:")) {
+        return url;
+    }
+
+    // Fotos servidas pelo próprio back-end passam pelo mesmo proxy da API.
+    if (url.startsWith("/api/backend/")) return url;
+    if (url.startsWith("/uploads/")) return `${"/api/backend"}${url}`;
+    if (url.startsWith("uploads/")) return `/api/backend/${url}`;
+
+    return url.startsWith("/") ? url : `/api/backend/${url}`;
+}
+
+function converterMaquinaApi(
+    maquina: MaquinaApi,
+    indice: number
+): MaquinaMapa {
+    const codigo = maquina.codigo?.trim() || `MAQ-${maquina.id}`;
+    const posicao = POSICOES_MAPA[codigo] ?? POSICOES_RESERVA[indice % POSICOES_RESERVA.length];
+
+    return {
+        id: Number(maquina.id),
+        codigo,
+        nome: maquina.nome?.trim() || "Máquina sem nome",
+        descricao: maquina.descricao,
+        status: normalizarStatus(maquina.status),
+        imagem: normalizarUrlFoto(maquina.urlFoto),
+        tipo: maquina.nome?.trim() || "Não informado",
+        ...posicao,
+    };
+}
+
 const classesIndicador: Record<CorIndicador, string> = {
     green: styles.green ?? "",
     blue: styles.blue ?? "",
@@ -122,40 +135,71 @@ const classesIndicador: Record<CorIndicador, string> = {
     yellow: styles.yellow ?? "",
 };
 
-// Classes CSS dos status das máquinas.
 const classesStatus: Record<StatusMaquina, string> = {
     ATIVA: styles.ATIVA ?? "",
     MANUTENCAO: styles.MANUTENCAO ?? "",
     PARADA: styles.PARADA ?? "",
+    DESCONHECIDO: styles.DESCONHECIDO ?? "",
 };
 
-// Classes específicas do selo de status no card ampliado.
 const classesStatusModal: Record<StatusMaquina, string> = {
     ATIVA: styles.modalStatusATIVA ?? "",
     MANUTENCAO: styles.modalStatusMANUTENCAO ?? "",
     PARADA: styles.modalStatusPARADA ?? "",
+    DESCONHECIDO: styles.modalStatusDESCONHECIDO ?? "",
 };
 
-// Nomes apresentados ao usuário.
 const nomesStatus: Record<StatusMaquina, string> = {
     ATIVA: "Ativa",
     MANUTENCAO: "Em manutenção",
     PARADA: "Parada",
+    DESCONHECIDO: "Status não informado",
 };
 
-// Ícones apresentados no mapa.
 const iconesStatus: Record<StatusMaquina, string> = {
     ATIVA: "",
     MANUTENCAO: "",
     PARADA: "",
+    DESCONHECIDO: "",
 };
 
 export default function AlunoPrincipalPage() {
-    const [maquinaSelecionada, setMaquinaSelecionada] =
-        useState<MaquinaMapa | null>(null);
+    const [maquinas, setMaquinas] = useState<MaquinaMapa[]>([]);
+    const [maquinaSelecionada, setMaquinaSelecionada] = useState<MaquinaMapa | null>(null);
     const [detalhesAbertos, setDetalhesAbertos] = useState(false);
+    const [carregando, setCarregando] = useState(true);
+    const [erro, setErro] = useState<string | null>(null);
 
-    // Fecha o card de detalhes com Esc e impede a rolagem do fundo enquanto aberto.
+    const carregarMaquinas = useCallback(async () => {
+        setCarregando(true);
+        setErro(null);
+
+        try {
+            const resposta = await maquinaService.listarMaquinas();
+            const ordenadas = [...resposta].sort((a, b) => Number(a.id) - Number(b.id));
+            const maquinasConvertidas = ordenadas.map(converterMaquinaApi);
+
+            setMaquinas(maquinasConvertidas);
+            setMaquinaSelecionada((selecionada) => {
+                if (!selecionada) return null;
+                return maquinasConvertidas.find((item) => item.id === selecionada.id) ?? null;
+            });
+        } catch (erroBusca) {
+            setErro(
+                erroBusca instanceof Error
+                    ? erroBusca.message
+                    : "Ocorreu um erro ao carregar as máquinas."
+            );
+        } finally {
+            setCarregando(false);
+        }
+    }, []);
+
+    useEffect(() => {
+        void carregarMaquinas();
+    }, [carregarMaquinas]);
+
+    // Fecha o card ampliado com Esc e bloqueia a rolagem do fundo enquanto aberto.
     useEffect(() => {
         if (!detalhesAbertos) return;
 
@@ -173,10 +217,47 @@ export default function AlunoPrincipalPage() {
         };
     }, [detalhesAbertos]);
 
+    const totais = useMemo(() => ({
+        ativas: maquinas.filter((maquina) => maquina.status === "ATIVA").length,
+        manutencao: maquinas.filter((maquina) => maquina.status === "MANUTENCAO").length,
+        paradas: maquinas.filter((maquina) => maquina.status === "PARADA").length,
+    }), [maquinas]);
+
+    const indicadores: Indicador[] = [
+        {
+            titulo: "Máquinas ativas",
+            valor: carregando ? "—" : String(totais.ativas),
+            descricao: "Disponíveis",
+            cor: "green",
+            icone: <IconeMaquinasAtivas />,
+        },
+        {
+            titulo: "Solicitações pendentes",
+            // O endpoint /dashboard atual é restrito a PROFESSOR; não usar aqui no perfil ALUNO.
+            valor: "6",
+            descricao: "Aguardando análise",
+            cor: "blue",
+            icone: <IconeSolicitacoesPendentes />,
+        },
+        {
+            titulo: "Máquinas paradas",
+            valor: carregando ? "—" : String(totais.paradas),
+            descricao: "Indisponíveis",
+            cor: "red",
+            icone: <IconeMaquinasParadas />,
+        },
+        {
+            titulo: "Em manutenção",
+            valor: carregando ? "—" : String(totais.manutencao),
+            descricao: "Em atendimento",
+            cor: "yellow",
+            icone: <IconeMaquinaManutencao />,
+        },
+    ];
+
     return (
         <div className={styles.dashboard}>
-
-            {/* Indicadores do painel */}
+            {/* Indicadores de máquinas calculados com os dados retornados pela API. */}
             <section className={styles.indicators}>
                 {indicadores.map((item) => (
                     <article
@@ -184,7 +265,6 @@ export default function AlunoPrincipalPage() {
                         className={`${styles.indicator} ${classesIndicador[item.cor]}`}
                     >
                         <strong>{item.titulo}</strong>
-
                         <div className={styles.indicatorValue}>
                             <span>{item.icone}</span>
                             <b>{item.valor}</b>
@@ -194,39 +274,30 @@ export default function AlunoPrincipalPage() {
                 ))}
             </section>
 
-            {/* Seção principal das máquinas */}
             <section className={styles.machineSection}>
-
-                {/* Mapa */}
                 <div className={styles.mapCard}>
                     <div className={styles.sectionHeader}>
-                      <div className="flex gap-3 justify-items-center align-middle items-center">
-                        <IconeMapaMaquinas />
-                        <h2>Mapa de Máquinas</h2>
-                      </div>
-                        
-                        <p className="">
-                            Visualize o status das máquinas por aqui.
-                        </p>
+                        <div className="flex gap-3 justify-items-center align-middle items-center">
+                            <IconeMapaMaquinas />
+                            <h2>Mapa de Máquinas</h2>
+                        </div>
+                        <p>Visualize o status das máquinas por aqui.</p>
                     </div>
 
                     <div
                         className={styles.map}
                         role="group"
                         aria-label="Mapa interativo das máquinas"
+                        aria-busy={carregando}
                     >
                         {maquinas.map((maquina) => (
                             <button
                                 key={maquina.id}
                                 type="button"
-                                title={maquina.nome}
-                                aria-label={`Selecionar ${maquina.codigo}: ${maquina.nome}`}
-                                aria-pressed={
-                                    maquinaSelecionada?.id === maquina.id
-                                }
-                                onClick={() =>
-                                    setMaquinaSelecionada(maquina)
-                                }
+                                title={`${maquina.nome} (${maquina.codigo})`}
+                                aria-label={`Selecionar ${maquina.codigo}: ${maquina.nome}. Status: ${nomesStatus[maquina.status]}`}
+                                aria-pressed={maquinaSelecionada?.id === maquina.id}
+                                onClick={() => setMaquinaSelecionada(maquina)}
                                 className={[
                                     styles.machinePin,
                                     classesStatus[maquina.status],
@@ -234,18 +305,34 @@ export default function AlunoPrincipalPage() {
                                         ? styles.selectedPin ?? ""
                                         : "",
                                 ].join(" ")}
-                                style={{
-                                    left: maquina.x,
-                                    top: maquina.y,
-                                }}
+                                style={{ left: maquina.x, top: maquina.y }}
                             >
-                                {iconesStatus[maquina.status]}{" "}
-                                {maquina.codigo}
+                                {iconesStatus[maquina.status]} {maquina.codigo}
                             </button>
                         ))}
+
+                        {carregando && (
+                            <div className={styles.mapStateMessage} role="status">
+                                Carregando máquinas...
+                            </div>
+                        )}
+
+                        {!carregando && erro && (
+                            <div className={styles.mapStateMessage} role="alert">
+                                <span>{erro}</span>
+                                <button type="button" onClick={() => void carregarMaquinas()}>
+                                    Tentar novamente
+                                </button>
+                            </div>
+                        )}
+
+                        {!carregando && !erro && maquinas.length === 0 && (
+                            <div className={styles.mapStateMessage}>
+                                Nenhuma máquina cadastrada.
+                            </div>
+                        )}
                     </div>
 
-                    {/* Legenda */}
                     <div className={styles.legend}>
                         <span>🟢 Ativa</span>
                         <span>🟡 Em manutenção</span>
@@ -253,20 +340,12 @@ export default function AlunoPrincipalPage() {
                     </div>
                 </div>
 
-                {/* Detalhes da máquina selecionada */}
                 <aside className={styles.detailsCard}>
                     {maquinaSelecionada ? (
                         <>
-                            <span className={styles.machineIcon}>
-                                ⚙️
-                            </span>
-
+                            <span className={styles.machineIcon}>⚙️</span>
                             <h2>{maquinaSelecionada.nome}</h2>
-
-                            <p>
-                                Código: {maquinaSelecionada.codigo}
-                            </p>
-
+                            <p>Código: {maquinaSelecionada.codigo}</p>
                             <span
                                 className={[
                                     styles.status,
@@ -280,13 +359,10 @@ export default function AlunoPrincipalPage() {
                                 <button
                                     type="button"
                                     className={styles.secondaryButton}
-                                    onClick={() =>
-                                        setMaquinaSelecionada(null)
-                                    }
+                                    onClick={() => setMaquinaSelecionada(null)}
                                 >
                                     Voltar ao mapa
                                 </button>
-
                                 <button
                                     type="button"
                                     className={styles.detailsButton}
@@ -301,19 +377,13 @@ export default function AlunoPrincipalPage() {
                             <span className={styles.machineIcon}>
                                 <IconeSelecionarMaquina />
                             </span>
-
                             <h2>Selecione uma máquina</h2>
-
-                            <p>
-                                Clique em um equipamento no mapa
-                                para ver mais detalhes.
-                            </p>
+                            <p>Clique em um equipamento no mapa para ver mais detalhes.</p>
                         </>
                     )}
                 </aside>
             </section>
 
-            {/* Card ampliado de detalhes: abre ao clicar em "Ver mais detalhes". */}
             {detalhesAbertos && maquinaSelecionada && (
                 <div
                     className={styles.detailsOverlay}
@@ -329,12 +399,10 @@ export default function AlunoPrincipalPage() {
                     >
                         <div className={styles.modalImageWrap}>
                             <Image
-                                src={
-                                    maquinaSelecionada.imagem ??
-                                    "/images/maquinas/sem-imagem.svg"
-                                }
+                                src={maquinaSelecionada.imagem ?? "/images/maquinas/sem-imagem.svg"}
                                 alt={`Imagem de ${maquinaSelecionada.nome}`}
                                 fill
+                                unoptimized
                                 sizes="(max-width: 720px) 90vw, 350px"
                                 className={styles.modalImage}
                             />
@@ -372,9 +440,7 @@ export default function AlunoPrincipalPage() {
                                     </span>
                                     <div>
                                         <h2 id="machine-details-title">Detalhes da Máquina</h2>
-                                        <p>
-                                            {maquinaSelecionada.local ?? "Localização não informada"}
-                                        </p>
+                                        <p>{maquinaSelecionada.local ?? "Localização não informada"}</p>
                                     </div>
                                 </div>
 
@@ -388,11 +454,9 @@ export default function AlunoPrincipalPage() {
                             <p className={styles.modalType}>
                                 <strong>Tipo:</strong> {maquinaSelecionada.tipo ?? maquinaSelecionada.nome}
                             </p>
-
                             <div className={styles.modalDivider} />
-
                             <p className={styles.modalDescription}>
-                                {maquinaSelecionada.descricao ??
+                                {maquinaSelecionada.descricao ||
                                     "Descrição e informações adicionais deste equipamento ainda não foram cadastradas."}
                             </p>
                         </div>

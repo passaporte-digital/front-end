@@ -611,3 +611,21 @@
 {"timestamp":"01:06:55.912","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
 {"timestamp":"01:08:03.699","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
 >>>>>>> 738de7ce5847a28f9b58ced119a88ce9e9de2303
+{"timestamp":"00:32:18.217","source":"Server","level":"LOG","message":"✓ Compiled in 45ms"}
+{"timestamp":"00:32:19.982","source":"Server","level":"LOG","message":"✓ Compiled in 70ms"}
+{"timestamp":"00:53:19.001","source":"Server","level":"LOG","message":"✓ Compiled in 51ms"}
+{"timestamp":"01:00:57.072","source":"Server","level":"LOG","message":"✓ Compiled in 42ms"}
+{"timestamp":"01:01:22.320","source":"Server","level":"LOG","message":"✓ Compiled in 34ms"}
+{"timestamp":"01:02:31.666","source":"Server","level":"LOG","message":"✓ Compiled in 30ms"}
+{"timestamp":"01:10:16.998","source":"Server","level":"LOG","message":"✓ Compiled in 38ms"}
+{"timestamp":"01:10:26.462","source":"Server","level":"LOG","message":"✓ Compiled in 31ms"}
+{"timestamp":"01:11:17.839","source":"Server","level":"LOG","message":"✓ Compiled in 30ms"}
+{"timestamp":"01:19:56.399","source":"Server","level":"LOG","message":"✓ Compiled in 246ms"}
+{"timestamp":"01:22:29.955","source":"Server","level":"LOG","message":"✓ Compiled in 34ms"}
+{"timestamp":"01:22:49.706","source":"Server","level":"LOG","message":"✓ Compiled in 30ms"}
+{"timestamp":"01:23:06.905","source":"Server","level":"LOG","message":"✓ Compiled in 41ms"}
+{"timestamp":"01:23:19.305","source":"Server","level":"LOG","message":"✓ Compiled in 27ms"}
+{"timestamp":"01:23:31.754","source":"Server","level":"LOG","message":"✓ Compiled in 27ms"}
+{"timestamp":"01:23:40.508","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"01:24:37.155","source":"Server","level":"LOG","message":"✓ Compiled in 51ms"}
+{"timestamp":"01:24:56.626","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
