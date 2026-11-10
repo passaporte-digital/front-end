@@ -21,11 +21,11 @@ var _s = __turbopack_context__.k.signature();
 function LoginForm() {
     _s();
     const $ = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$compiler$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["c"])(51);
-    if ($[0] !== "b96d8ca4fffc35b3c818ce6f86d5842b6f70273244fdeccc75c21c7ef0b0b7b3") {
+    if ($[0] !== "dca0777109691d45dffcb36d63048e0ecca734141ead8458cfa7d524c24321a6") {
         for(let $i = 0; $i < 51; $i += 1){
             $[$i] = Symbol.for("react.memo_cache_sentinel");
         }
-        $[0] = "b96d8ca4fffc35b3c818ce6f86d5842b6f70273244fdeccc75c21c7ef0b0b7b3";
+        $[0] = "dca0777109691d45dffcb36d63048e0ecca734141ead8458cfa7d524c24321a6";
     }
     const { email, setEmail, senha, setSenha, lembrarAcesso, setLembrarAcesso, mostrarSenha, setMostrarSenha, carregando, erro, handleLogin } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$auth$2f$hooks$2f$useLogin$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useLogin"])();
     let t0;
@@ -33,7 +33,7 @@ function LoginForm() {
     let t2;
     if ($[1] === Symbol.for("react.memo_cache_sentinel")) {
         t0 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "w-16 h-16 md:w-20 md:h-20 flex items-center justify-center",
+            className: "w-16 h-16 md:w-20 md:h-20 flex pb-5 items-center justify-center",
             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$image$2d$component$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__Image__as__default$3e$__["default"], {
                 src: "/images/user_icon_login_96x100.png",
                 alt: "\xCDcone de Usu\xE1rio",
@@ -43,7 +43,7 @@ function LoginForm() {
             }, void 0, false, {
                 fileName: "[project]/src/features/auth/components/LoginForm.tsx",
                 lineNumber: 32,
-                columnNumber: 86
+                columnNumber: 91
             }, this)
         }, void 0, false, {
             fileName: "[project]/src/features/auth/components/LoginForm.tsx",
@@ -286,7 +286,7 @@ function LoginForm() {
     let t16;
     if ($[25] !== t11 || $[26] !== t15) {
         t16 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "w-full mt-4",
+            className: "w-full mt-4 pt-5",
             children: [
                 t7,
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -299,7 +299,7 @@ function LoginForm() {
                 }, void 0, true, {
                     fileName: "[project]/src/features/auth/components/LoginForm.tsx",
                     lineNumber: 140,
-                    columnNumber: 44
+                    columnNumber: 49
                 }, this)
             ]
         }, void 0, true, {
@@ -391,7 +391,7 @@ function LoginForm() {
     let t22;
     if ($[37] !== t20) {
         t22 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "w-full flex items-center justify-between gap-2 mt-4 flex-wrap",
+            className: "w-full flex items-center justify-between gap-2 mt-4 flex-wrap pb-10",
             children: [
                 t20,
                 t21
@@ -444,10 +444,10 @@ function LoginForm() {
     let t26;
     if ($[44] !== handleLogin || $[45] !== t16 || $[46] !== t22 || $[47] !== t23 || $[48] !== t25 || $[49] !== t6) {
         t26 = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "w-full max-w-md sm:max-w-[440px] lg:max-w-[480px]",
+            className: "w-[500px]",
             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
                 onSubmit: handleLogin,
-                className: "w-full flex flex-col items-center rounded-3xl bg-[#E3EDFF]/80 backdrop-blur-md border border-white/40 shadow-2xl p-6 sm:p-8 md:p-10",
+                className: "w-full flex flex-col items-center rounded-3xl bg-[#E3EDFF]/66 backdrop-blur-md border border-white/40 shadow-2xl p-6 sm:p-8 md:p-10",
                 children: [
                     t0,
                     t1,
@@ -461,7 +461,7 @@ function LoginForm() {
             }, void 0, true, {
                 fileName: "[project]/src/features/auth/components/LoginForm.tsx",
                 lineNumber: 216,
-                columnNumber: 78
+                columnNumber: 38
             }, this)
         }, void 0, false, {
             fileName: "[project]/src/features/auth/components/LoginForm.tsx",
