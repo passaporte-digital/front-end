@@ -1,10 +1,11 @@
 "use client";
 import styles from "./Header.module.css";
+import { Suspense } from "react";
 import { usePathname } from "next/navigation";
 
-export default function Header() {
+function HeaderContent() {
   const pathname = usePathname();
-  const perfilAtivo = pathname === "/aluno/meu-perfil";
+  void pathname;
 
   return (
     <header className={styles.header}>
@@ -15,5 +16,13 @@ export default function Header() {
         <button className={styles.profile} type="button" aria-label="Perfil"></button>
       </div>
     </header>
+  );
+}
+
+export default function Header() {
+  return (
+    <Suspense fallback={<header className={styles.header} aria-hidden="true" />}>
+      <HeaderContent />
+    </Suspense>
   );
 }
