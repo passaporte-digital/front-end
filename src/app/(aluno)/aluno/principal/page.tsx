@@ -412,14 +412,6 @@ export default function AlunoPrincipalPage() {
                         </div>
 
                         <div className={styles.modalContent}>
-                            <button
-                                type="button"
-                                className={styles.modalClose}
-                                aria-label="Fechar detalhes da máquina"
-                                onClick={() => setDetalhesAbertos(false)}
-                            >
-                                ×
-                            </button>
 
                             <div className={styles.modalHeader}>
                                 <div className={styles.modalTitleGroup}>

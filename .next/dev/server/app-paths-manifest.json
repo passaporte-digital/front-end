@@ -1,3 +1,4 @@
 {
-  "/(aluno)/aluno/principal/page": "app/(aluno)/aluno/principal/page.js"
+  "/(aluno)/aluno/principal/page": "app/(aluno)/aluno/principal/page.js",
+  "/page": "app/page.js"
 }
