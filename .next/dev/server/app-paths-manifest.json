@@ -1,4 +1,15 @@
 {
+<<<<<<< HEAD
   "/(aluno)/aluno/principal/page": "app/(aluno)/aluno/principal/page.js",
   "/(public)/login/page": "app/(public)/login/page.js"
+=======
+  "/(professor)/professor/maquinas/cadastro/page": "app/(professor)/professor/maquinas/cadastro/page.js",
+  "/(professor)/professor/maquinas/historico/page": "app/(professor)/professor/maquinas/historico/page.js",
+  "/(professor)/professor/maquinas/page": "app/(professor)/professor/maquinas/page.js",
+  "/(professor)/professor/page": "app/(professor)/professor/page.js",
+  "/(professor)/professor/parecerTecnico/page": "app/(professor)/professor/parecerTecnico/page.js",
+  "/(professor)/professor/solicitacoes/page": "app/(professor)/professor/solicitacoes/page.js",
+  "/(public)/login/page": "app/(public)/login/page.js",
+  "/page": "app/page.js"
+>>>>>>> 738de7ce5847a28f9b58ced119a88ce9e9de2303
 }
