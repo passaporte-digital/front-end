@@ -8,6 +8,7 @@ import IconePrincipal from "./IconePrincipal";
 import IconeRegistrarSolicitacao from "./IconeRegistrarSolicitacao";
 import IconeMinhasSolicitacoes from "./IconeMinhasSolicitacoes";
 import IconeOlaAluno from "./IconeOlaAluno";
+import IconeSair from "./IconeSair";
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -76,7 +77,8 @@ return (
         onClick={() => authService.logout()}
         className={styles.logout}
       >
-        ↪ Sair
+        <IconeSair />
+        Sair
       </Link>
     </nav>
   </aside>

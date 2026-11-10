@@ -411,7 +411,7 @@ export default function AlunoPrincipalPage() {
                             </span>
                         </div>
 
-                        <div className={styles.modalContent}>
+                        <div className={styles.modalContent}>-
 
                             <div className={styles.modalHeader}>
                                 <div className={styles.modalTitleGroup}>
