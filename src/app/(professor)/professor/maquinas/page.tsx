@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { maquinaService } from "./maquinaService";
 import type { Maquina } from "./maquina";
 import { FaixaTitulo } from "./FaixaTitulo";
+import DetalhesMaquinaPage from "./[id]/page";
 import styles from "./maquinas.module.css";
 
 const IMAGEM_FALLBACK = "/images/maquinas/sem-imagem.svg";
@@ -35,7 +35,7 @@ function obterStatus(status?: string | null): StatusCard {
   return { rotulo: "Operacional", classe: styles.seloOperacional };
 }
 
-function CardMaquina({ maquina }: { maquina: Maquina }) {
+function CardMaquina({ maquina, aoAbrir }: { maquina: Maquina; aoAbrir: (id: number | string) => void }) {
   const [imgSrc, setImgSrc] = useState(
     maquina.urlFoto || maquina.url_foto || IMAGEM_FALLBACK
   );
@@ -83,12 +83,13 @@ function CardMaquina({ maquina }: { maquina: Maquina }) {
           <span>{ultimaManutencao}</span>
         </div>
 
-        <Link
-          href={`/professor/maquinas/${maquina.id}`}
+        <button
+          type="button"
+          onClick={() => aoAbrir(maquina.id)}
           className={styles.botao}
         >
           Ver Detalhes
-        </Link>
+        </button>
       </div>
     </article>
   );
@@ -98,6 +99,7 @@ export default function MaquinasPage() {
   const [maquinas, setMaquinas] = useState<Maquina[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
+  const [maquinaSelecionada, setMaquinaSelecionada] = useState<string | null>(null);
 
   async function buscarMaquinas(sinal?: { cancelado: boolean }) {
     setCarregando(true);
@@ -194,8 +196,26 @@ export default function MaquinasPage() {
       ) : (
         <div className={styles.grade}>
           {maquinas.map((maquina) => (
-            <CardMaquina key={maquina.id} maquina={maquina} />
+            <CardMaquina key={maquina.id} maquina={maquina} aoAbrir={(id) => setMaquinaSelecionada(String(id))} />
           ))}
+        </div>
+      )}
+      {maquinaSelecionada && (
+        <div
+          className="fixed inset-0 z-[1000] flex items-center justify-center overflow-y-auto bg-black/60 p-4"
+          role="presentation"
+          onMouseDown={() => setMaquinaSelecionada(null)}
+        >
+          <section
+            className="relative my-auto max-h-[calc(100dvh-2rem)] w-full max-w-4xl overflow-y-auto rounded-2xl bg-white p-4 shadow-2xl sm:p-6"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Detalhes da máquina"
+            onMouseDown={(evento) => evento.stopPropagation()}
+          >
+            <button type="button" className="absolute right-4 top-3 z-10 text-3xl text-gray-600" aria-label="Fechar detalhes" onClick={() => setMaquinaSelecionada(null)}>×</button>
+            <DetalhesMaquinaPage id={maquinaSelecionada} />
+          </section>
         </div>
       )}
     </section>
