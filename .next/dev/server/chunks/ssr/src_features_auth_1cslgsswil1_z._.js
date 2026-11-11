@@ -18,13 +18,13 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$auth$2f$h
 function LoginForm() {
     const { email, setEmail, senha, setSenha, lembrarAcesso, setLembrarAcesso, mostrarSenha, setMostrarSenha, carregando, erro, handleLogin } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$auth$2f$hooks$2f$useLogin$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useLogin"])();
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "w-full max-w-md sm:max-w-[440px] lg:max-w-[480px]",
+        className: "w-[500px]",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
             onSubmit: handleLogin,
-            className: "w-full flex flex-col items-center rounded-3xl bg-[#E3EDFF]/80 backdrop-blur-md border border-white/40 shadow-2xl p-6 sm:p-8 md:p-10",
+            className: "w-full flex flex-col items-center rounded-3xl bg-[#E3EDFF]/66 backdrop-blur-md border border-white/40 shadow-2xl p-6 sm:p-8 md:p-10",
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "w-16 h-16 md:w-20 md:h-20 flex items-center justify-center",
+                    className: "w-16 h-16 md:w-20 md:h-20 flex pb-5 items-center justify-center",
                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$image$2d$component$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__Image__as__default$3e$__["default"], {
                         src: "/images/user_icon_login_96x100.png",
                         alt: "Ícone de Usuário",
@@ -33,12 +33,12 @@ function LoginForm() {
                         className: "w-full h-auto object-contain"
                     }, void 0, false, {
                         fileName: "[project]/src/features/auth/components/LoginForm.tsx",
-                        lineNumber: 30,
+                        lineNumber: 33,
                         columnNumber: 21
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/src/features/auth/components/LoginForm.tsx",
-                    lineNumber: 29,
+                    lineNumber: 32,
                     columnNumber: 17
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -46,7 +46,7 @@ function LoginForm() {
                     children: "Bem vindo(a)!"
                 }, void 0, false, {
                     fileName: "[project]/src/features/auth/components/LoginForm.tsx",
-                    lineNumber: 39,
+                    lineNumber: 43,
                     columnNumber: 17
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -54,7 +54,7 @@ function LoginForm() {
                     children: "Faça login para continuar"
                 }, void 0, false, {
                     fileName: "[project]/src/features/auth/components/LoginForm.tsx",
-                    lineNumber: 42,
+                    lineNumber: 46,
                     columnNumber: 17
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -66,7 +66,7 @@ function LoginForm() {
                             children: "E-mail"
                         }, void 0, false, {
                             fileName: "[project]/src/features/auth/components/LoginForm.tsx",
-                            lineNumber: 48,
+                            lineNumber: 53,
                             columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -82,12 +82,12 @@ function LoginForm() {
                                         className: "w-5 h-5 object-contain opacity-80"
                                     }, void 0, false, {
                                         fileName: "[project]/src/features/auth/components/LoginForm.tsx",
-                                        lineNumber: 56,
+                                        lineNumber: 61,
                                         columnNumber: 29
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/features/auth/components/LoginForm.tsx",
-                                    lineNumber: 55,
+                                    lineNumber: 60,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -100,23 +100,23 @@ function LoginForm() {
                                     className: "w-full h-12 md:h-14 bg-white text-base text-gray-700 pl-11 pr-4 rounded-xl border border-[#00579D] focus:outline-none focus:ring-2 focus:ring-[#00579D] transition-all"
                                 }, void 0, false, {
                                     fileName: "[project]/src/features/auth/components/LoginForm.tsx",
-                                    lineNumber: 64,
+                                    lineNumber: 69,
                                     columnNumber: 25
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/features/auth/components/LoginForm.tsx",
-                            lineNumber: 54,
+                            lineNumber: 59,
                             columnNumber: 21
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/features/auth/components/LoginForm.tsx",
-                    lineNumber: 47,
+                    lineNumber: 52,
                     columnNumber: 17
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "w-full mt-4",
+                    className: "w-full mt-4 pt-5",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
                             htmlFor: "senha",
@@ -124,7 +124,7 @@ function LoginForm() {
                             children: "Senha"
                         }, void 0, false, {
                             fileName: "[project]/src/features/auth/components/LoginForm.tsx",
-                            lineNumber: 78,
+                            lineNumber: 84,
                             columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -140,12 +140,12 @@ function LoginForm() {
                                         className: "w-5 h-5 object-contain opacity-80"
                                     }, void 0, false, {
                                         fileName: "[project]/src/features/auth/components/LoginForm.tsx",
-                                        lineNumber: 86,
+                                        lineNumber: 92,
                                         columnNumber: 29
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/features/auth/components/LoginForm.tsx",
-                                    lineNumber: 85,
+                                    lineNumber: 91,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -158,7 +158,7 @@ function LoginForm() {
                                     className: "w-full h-12 md:h-14 bg-white text-base text-gray-700 pl-11 pr-11 rounded-xl border border-[#00579D] focus:outline-none focus:ring-2 focus:ring-[#00579D] transition-all"
                                 }, void 0, false, {
                                     fileName: "[project]/src/features/auth/components/LoginForm.tsx",
-                                    lineNumber: 94,
+                                    lineNumber: 100,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -174,28 +174,28 @@ function LoginForm() {
                                         className: "w-5 h-auto object-contain"
                                     }, void 0, false, {
                                         fileName: "[project]/src/features/auth/components/LoginForm.tsx",
-                                        lineNumber: 109,
+                                        lineNumber: 115,
                                         columnNumber: 29
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/features/auth/components/LoginForm.tsx",
-                                    lineNumber: 103,
+                                    lineNumber: 109,
                                     columnNumber: 25
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/features/auth/components/LoginForm.tsx",
-                            lineNumber: 84,
+                            lineNumber: 90,
                             columnNumber: 21
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/features/auth/components/LoginForm.tsx",
-                    lineNumber: 77,
+                    lineNumber: 83,
                     columnNumber: 17
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "w-full flex items-center justify-between gap-2 mt-4 flex-wrap",
+                    className: "w-full flex items-center justify-between gap-2 mt-4 flex-wrap pb-10",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
                             className: "flex items-center gap-2 cursor-pointer select-none",
@@ -207,7 +207,7 @@ function LoginForm() {
                                     className: "appearance-none w-5 h-5 bg-white border border-[#00579D] rounded checkbox-personalizado shrink-0 cursor-pointer focus:outline-none focus:ring-1 focus:ring-[#00579D]"
                                 }, void 0, false, {
                                     fileName: "[project]/src/features/auth/components/LoginForm.tsx",
-                                    lineNumber: 123,
+                                    lineNumber: 130,
                                     columnNumber: 25
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -215,13 +215,13 @@ function LoginForm() {
                                     children: "Lembrar meu acesso"
                                 }, void 0, false, {
                                     fileName: "[project]/src/features/auth/components/LoginForm.tsx",
-                                    lineNumber: 129,
+                                    lineNumber: 136,
                                     columnNumber: 25
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/features/auth/components/LoginForm.tsx",
-                            lineNumber: 122,
+                            lineNumber: 129,
                             columnNumber: 21
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -230,13 +230,13 @@ function LoginForm() {
                             children: "Esqueci minha senha"
                         }, void 0, false, {
                             fileName: "[project]/src/features/auth/components/LoginForm.tsx",
-                            lineNumber: 134,
+                            lineNumber: 142,
                             columnNumber: 21
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/features/auth/components/LoginForm.tsx",
-                    lineNumber: 121,
+                    lineNumber: 128,
                     columnNumber: 17
                 }, this),
                 erro && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -245,7 +245,7 @@ function LoginForm() {
                     children: erro
                 }, void 0, false, {
                     fileName: "[project]/src/features/auth/components/LoginForm.tsx",
-                    lineNumber: 144,
+                    lineNumber: 153,
                     columnNumber: 21
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -255,18 +255,18 @@ function LoginForm() {
                     children: carregando ? "Entrando..." : "Entrar"
                 }, void 0, false, {
                     fileName: "[project]/src/features/auth/components/LoginForm.tsx",
-                    lineNumber: 150,
+                    lineNumber: 160,
                     columnNumber: 17
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/features/auth/components/LoginForm.tsx",
-            lineNumber: 24,
+            lineNumber: 27,
             columnNumber: 13
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/features/auth/components/LoginForm.tsx",
-        lineNumber: 23,
+        lineNumber: 26,
         columnNumber: 9
     }, this);
 }

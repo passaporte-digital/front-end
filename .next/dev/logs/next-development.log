@@ -1,7 +1,22 @@
-{"timestamp":"00:00:02.036","source":"Server","level":"LOG","message":"- Cache Components enabled"}
-{"timestamp":"00:00:02.037","source":"Server","level":"LOG","message":"- Partial Prefetching enabled"}
-{"timestamp":"00:00:02.037","source":"Server","level":"LOG","message":"- Experiments (use with caution):"}
-{"timestamp":"00:00:02.037","source":"Server","level":"LOG","message":"  ✓ agentFeedback"}
-{"timestamp":"00:00:02.037","source":"Server","level":"LOG","message":""}
-{"timestamp":"00:00:05.000","source":"Server","level":"ERROR","message":"Failed to proxy http://localhost:8081/auth/login AggregateError"}
-{"timestamp":"00:00:05.002","source":"Server","level":"ERROR","message":"AggregateError"}
+{"timestamp":"00:00:01.238","source":"Server","level":"LOG","message":"- Cache Components enabled"}
+{"timestamp":"00:00:01.238","source":"Server","level":"LOG","message":"- Partial Prefetching enabled"}
+{"timestamp":"00:00:01.238","source":"Server","level":"LOG","message":"- Experiments (use with caution):"}
+{"timestamp":"00:00:01.238","source":"Server","level":"LOG","message":"  ✓ agentFeedback"}
+{"timestamp":"00:00:01.238","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:02.512","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:00:37.126","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:00:37.149","source":"Browser","level":"WARN","message":"Image with src \"/images/weg_passaporte_digital_logo_108x101.png\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio."}
+{"timestamp":"00:00:37.167","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mImage with src \\\"/images/weg_passaporte_digital_logo_108x101.png\\\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \\\"auto\\\"' or 'height: \\\"auto\\\"' to maintain the aspect ratio.\\u001b[39m\""}
+{"timestamp":"00:00:37.168","source":"Browser","level":"WARN","message":"Image with src \"/images/user_icon_login_96x100.png\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio."}
+{"timestamp":"00:00:37.168","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mImage with src \\\"/images/user_icon_login_96x100.png\\\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \\\"auto\\\"' or 'height: \\\"auto\\\"' to maintain the aspect ratio.\\u001b[39m\""}
+{"timestamp":"00:08:39.432","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:40:28.183","source":"Server","level":"LOG","message":"✓ Compiled in 95ms"}
+{"timestamp":"01:00:58.250","source":"Server","level":"LOG","message":"✓ Compiled in 190ms"}
+{"timestamp":"01:08:49.636","source":"Server","level":"LOG","message":"✓ Compiled in 171ms"}
+{"timestamp":"01:09:22.213","source":"Server","level":"LOG","message":"✓ Compiled in 33ms"}
+{"timestamp":"01:24:15.130","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"01:24:19.838","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"01:24:19.897","source":"Browser","level":"WARN","message":"Image with src \"/images/weg_passaporte_digital_logo_108x101.png\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio."}
+{"timestamp":"01:24:19.900","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mImage with src \\\"/images/weg_passaporte_digital_logo_108x101.png\\\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \\\"auto\\\"' or 'height: \\\"auto\\\"' to maintain the aspect ratio.\\u001b[39m\""}
+{"timestamp":"01:24:19.901","source":"Browser","level":"WARN","message":"Image with src \"/images/user_icon_login_96x100.png\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio."}
+{"timestamp":"01:24:19.901","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mImage with src \\\"/images/user_icon_login_96x100.png\\\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \\\"auto\\\"' or 'height: \\\"auto\\\"' to maintain the aspect ratio.\\u001b[39m\""}
