@@ -1,10 +1,32 @@
-"use client"
+"use client";
 
-import Header from "@/components/layout/Header";
-import { useState } from "react";
 import Image from "next/image";
+import { useEffect, useState } from "react";
+
+import { authService } from "@/features/auth";
+import type { UsuarioAtual } from "@/features/auth/types/auth.types";
 
 export default function PerfilAlunoPage(){
+    const [usuario, setUsuario] = useState<UsuarioAtual | null>(null);
+    const [carregando, setCarregando] = useState(true);
+    const [erro, setErro] = useState("");
+
+    useEffect(() => {
+        async function carregarUsuario() {
+            try {
+                const dados = await authService.obterUsuarioAtual();
+                setUsuario(dados);
+            } catch (error) {
+                console.error("Erro ao carregar perfil:", error);
+                setErro("Não foi possível carregar seus dados.");
+            } finally {
+                setCarregando(false);
+            }
+        }
+
+        carregarUsuario();
+    }, []);
+    
     return(
         <main className="relative isolate min-h-screen">
             <div className="
@@ -39,7 +61,7 @@ export default function PerfilAlunoPage(){
                     <div className="border-r border-[#626466] w-[480px]">
                         <div className="flex justify-center">
                             <Image
-                                src="/images/user_blank_profile_picture.png"
+                                src={usuario?.urlFoto || "/images/user_blank_profile_picture.png"}
                                 width={135}
                                 height={135}
                                 alt="Foto em branco"
@@ -54,8 +76,8 @@ export default function PerfilAlunoPage(){
                             />
                         </div>
                         
-                        <p className="text-[#005594] font-bold text-2xl text-center mt-5">Ana Silva</p>
-                        <p className="text-[#005594] text-base text-center mt-2">Aluno(a)</p>
+                        <p className="text-[#005594] font-bold text-2xl text-center mt-5">{usuario?.nome ?? "Carregando..."}</p>
+                        <p className="text-[#005594] text-base text-center mt-2">{!usuario ? "Carregando..." : usuario.role === "ALUNO" ? "Aluno(a)" : "Professor(a)"}</p>
 
                         <div className="bg-[#E3EDFF] rounded-xl p-3 ml-5 mr-5 mt-12 mb-12 shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)]">
                             <div className="flex p-2 gap-5">
@@ -65,7 +87,7 @@ export default function PerfilAlunoPage(){
                                     height={24}
                                     alt="Icone de email"
                                 />
-                                <p className="text-black text-base">ana.silva@estudante.sesisenai.org.br</p>
+                                <p className="text-black text-base">{usuario?.email ?? "Carregando..."}</p>
                             </div>
                             <div className="flex p-2 gap-5">
                                 <Image
@@ -83,7 +105,7 @@ export default function PerfilAlunoPage(){
                                     height={24}
                                     alt="Icone de calendário"
                                 />
-                                <p className="text-black text-base">Cadastrado desde 2025</p>
+                                <p className="text-black text-base">Cadastrado desde {" "} {usuario?.criadoEm ? new Date(`${usuario.criadoEm}T00:00:00`).toLocaleDateString("pt-BR") : "Carregando..."}</p>
                             </div>
                         </div>
                     </div>
@@ -92,17 +114,17 @@ export default function PerfilAlunoPage(){
 
                         <p className="text-black text-base">Nome completo</p>
                         <div className="border border-[#005594] rounded-xl pl-5 pr-3 pt-3 pb-3 mx-auto mb-6.5">
-                            <p className="text-black text-base">Ana Silva</p>
+                            <p className="text-black text-base">{usuario?.nome ?? "Carregando..."}</p>
                         </div>
 
                         <p className="text-black text-base">E-mail institucional</p>
                         <div className="border border-[#005594] rounded-xl pl-5 pr-3 pt-3 pb-3 mx-auto mb-6.5">
-                            <p className="text-black text-base">ana.silva@estudante.sesisenai.org.br</p>
+                            <p className="text-black text-base">{usuario?.email ?? "Carregando..."}</p>
                         </div>
                         
                         <p className="text-black text-base">Cargo / Função</p>
                         <div className="border border-[#005594] rounded-xl pl-5 pr-3 pt-3 pb-3 mx-auto mb-6.5">
-                            <p className="text-black text-base">Aluno(a)</p>
+                            <p className="text-black text-base">{!usuario ? "Carregando..." : usuario.role === "ALUNO" ? "Aluno(a)" : "Professor(a)"}</p>
                         </div>
 
                         <p className="text-black text-base">Unidade</p>

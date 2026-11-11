@@ -11,7 +11,7 @@ import IconeMinhasSolicitacoes from "./IconeMinhasSolicitacoes";
 import IconeOlaAluno from "./IconeOlaAluno";
 import IconeSair from "./IconeSair";
 
-function SidebarConteudo() {
+export default function SidebarConteudo() {
   const pathname = usePathname();
   const principalAtivo = pathname === "/aluno/principal";
   const registrarAtivo = pathname === "/aluno/registrar-solicitacao";

@@ -1,11 +1,7 @@
 {
-<<<<<<< HEAD
   "/(aluno)/aluno/perfil/page": "app/(aluno)/aluno/perfil/page.js",
   "/(aluno)/aluno/principal/page": "app/(aluno)/aluno/principal/page.js",
+  "/(professor)/professor/page": "app/(professor)/professor/page.js",
+  "/(public)/login/page": "app/(public)/login/page.js",
   "/page": "app/page.js"
 }
-=======
-  "/(aluno)/aluno/principal/page": "app/(aluno)/aluno/principal/page.js",
-  "/page": "app/page.js"
-}
->>>>>>> 1fd3ce707fd1d6c22977e3ef27185fd034f13012

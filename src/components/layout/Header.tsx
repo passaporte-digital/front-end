@@ -16,7 +16,6 @@ function HeaderConteudo() {
       <div className={styles.headerActions}>
         <button className={styles.settings} type="button" aria-label="Configurações"></button>
         <Link href="/aluno/perfil" className={styles.profile} role="button" aria-label="Perfil"></Link>
-        <button className={styles.profile} type="button" aria-label="Perfil"></button>
       </div>
     </header>
   );
