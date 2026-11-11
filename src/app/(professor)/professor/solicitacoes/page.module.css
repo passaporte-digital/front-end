@@ -1,4 +1,4 @@
-.painel { min-height: 100%; display: flex; flex-direction: column; color: #101010; }
+.painel { height: 100%; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #9fc2e4 transparent; color: #101010; animation: surgirSolicitacoes 420ms cubic-bezier(.22,.9,.3,1) both; }
 .carregando { display: grid; min-height: 280px; place-items: center; color: #626262; font-size: 13px; }
 
 .cabecalho { min-height: 54px; display: flex; align-items: center; gap: 9px; padding: 8px 14px; border-radius: 13px; background: #bfd5f7; box-shadow: 0 2px 2px rgb(0 0 0 / 25%); }
@@ -29,11 +29,17 @@
 .tabela td { height: 108px; padding: 6px 8px; border-bottom: 1px solid #83b4e4; font-size: clamp(12px, 1vw, 14px); text-align: center; vertical-align: middle; overflow-wrap: anywhere; }
 
 .status { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 116px; min-height: 29px; padding: 4px 10px; border-radius: 20px; font-size: clamp(12px, 1vw, 14px); white-space: nowrap; }
-.status span { font-size: 18px; line-height: 0; }.statusAnalise { background: #eadb60; }.statusManutencao { background: #ffbc61; }.statusConcluido { background: #a9dfa6; }.statusCancelado { background: #f5aaaa; }.statusPadrao { background: #e5e7eb; }
+.status, .paginacao button, .mensagemErro button { transition: filter 140ms ease, transform 140ms ease, box-shadow 140ms ease; cursor: pointer; }
+.status:hover, .paginacao button:not(:disabled):hover, .mensagemErro button:hover { filter: brightness(.94); transform: translateY(-1px); box-shadow: 0 2px 5px rgb(0 0 0 / 16%); }
+.status:active, .paginacao button:not(:disabled):active, .mensagemErro button:active { transform: translateY(0); }
+.status span { font-size: 18px; line-height: 0; }.statusAnalise { background: #eadb60; }.statusManutencao { background: #ffbc61; }.statusConcluido { background: #15b000; color: #fff; }.statusCancelado { background: #f5aaaa; }.statusPadrao { background: #e5e7eb; }
 .vazio { margin: 34px 0; text-align: center; color: #666; font-size: 13px; }
 .rodapeTabela { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding: 12px 4px 2px; color: #656565; font-size: 10px; }
 .paginacao { display: flex; gap: 6px; }.paginacao button { width: 26px; height: 26px; border: 1px solid #a9a9a9; border-radius: 6px; background: #fff; color: #454545; cursor: pointer; }.paginacao button[aria-current="page"] { background: #dce9fc; color: #1c4d7a; }.paginacao button:disabled { opacity: .45; cursor: default; }
 .mensagemErro { display: grid; place-items: center; flex: 1; gap: 12px; min-height: 260px; text-align: center; color: #5b5b5b; }.mensagemErro p { margin: 0; }.mensagemErro button { border: 0; border-radius: 7px; padding: 9px 14px; background: #0068bb; color: #fff; cursor: pointer; }
 
-@media (max-width: 780px) { .filtros { grid-template-columns: 1fr 1fr; }.painel { min-height: 500px; }.rodapeTabela { align-items: flex-start; flex-direction: column; }.paginacao { flex-wrap: wrap; } }
+@keyframes surgirSolicitacoes { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .painel { animation: none; } }
+
+@media (max-width: 780px) { .filtros { grid-template-columns: 1fr 1fr; }.painel { height: auto; min-height: 500px; overflow: visible; }.rodapeTabela { align-items: flex-start; flex-direction: column; }.paginacao { flex-wrap: wrap; } }
 @media (max-width: 460px) { .filtros { grid-template-columns: 1fr; }.cabecalho { border-radius: 10px; } }
