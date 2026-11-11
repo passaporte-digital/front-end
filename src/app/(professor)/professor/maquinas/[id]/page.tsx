@@ -9,9 +9,9 @@ import type { MaquinaDetalhes } from "./maquina";
 
 const IMAGEM_FALLBACK = "/images/maquinas/sem-imagem.svg";
 
-export default function DetalhesMaquinaPage() {
+export default function DetalhesMaquinaPage({ id: idInformado }: { id?: string } = {}) {
   const params = useParams<{ id: string }>();
-  const id = params?.id;
+  const id = idInformado ?? params?.id;
 
   const [maquina, setMaquina] = useState<MaquinaDetalhes | null>(null);
   const [carregando, setCarregando] = useState(true);
@@ -112,7 +112,7 @@ export default function DetalhesMaquinaPage() {
   const descricao = maquina.descricao || "Nenhuma descrição cadastrada no sistema.";
   
   // Datas vindas do banco
-  const dataManutencao = maquina.ultimaManutencaoData || maquina.ultimaManutencao || "Não registrada";
+  const dataManutencao = maquina.ultimaManutencaoData || maquina.ultimaManutencao || "Não foi registrada ainda";
   const horaManutencao = maquina.ultimaManutencaoHora || "";
 
   const foto = maquina.urlFoto || maquina.url_foto || IMAGEM_FALLBACK;
@@ -122,7 +122,8 @@ export default function DetalhesMaquinaPage() {
   const isOperacional =
     stLower.includes("operacional") ||
     stLower.includes("dispon") ||
-    stLower.includes("ativ");
+    stLower.includes("ativ") ||
+    stLower.includes("operando");
   const isManutencao =
     stLower.includes("manuten") || stLower.includes("reparo");
 
@@ -180,7 +181,7 @@ export default function DetalhesMaquinaPage() {
         </div>
 
         {/* Seção Central Dividida */}
-        <div className="grid grid-cols-1 @xl:grid-cols-12 mt-5">
+        <div className="grid grid-cols-1 gap-5 @xl:grid-cols-12 mt-5">
           {/* Lado Esquerdo: Informações Técnicas e Descrição (~58%) */}
           <div className="@xl:col-span-7 flex flex-col justify-between @xl:pr-7 @xl:border-r border-[#9fc2e4]">
             {/* Topo do Lado Esquerdo: Máquina e Última Manutenção */}
@@ -206,7 +207,7 @@ export default function DetalhesMaquinaPage() {
                   </svg>
                   <span>Máquina</span>
                 </div>
-                <p className="mt-2 text-base @md:text-[17px] font-extrabold text-black tracking-tight">
+                <p className="mt-2 min-w-0 break-words [overflow-wrap:anywhere] text-base @md:text-[17px] font-extrabold text-black tracking-tight">
                   {nome}
                 </p>
               </div>
@@ -245,7 +246,7 @@ export default function DetalhesMaquinaPage() {
               <h2 className="text-[#005eb8] font-bold text-sm @md:text-[15px] mb-2">
                 Descrição
               </h2>
-              <p className="text-xs @md:text-[13px] text-[#2b2b2b] leading-[1.65] text-justify @md:text-left">
+              <p className="min-w-0 break-words [overflow-wrap:anywhere] text-xs @md:text-[13px] text-[#2b2b2b] leading-[1.65] text-justify @md:text-left">
                 {descricao}
               </p>
             </div>
