@@ -29,6 +29,7 @@
   padding: clamp(24px, 2.5vw, 50px) clamp(28px, 3vw, 60px) clamp(18px, 1.85vw, 35px);
   scrollbar-width: thin;
   scrollbar-color: #9fc2e4 transparent;
+  scrollbar-gutter: stable;
   container-type: inline-size;
 }
 

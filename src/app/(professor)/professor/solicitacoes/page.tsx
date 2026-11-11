@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import Loading from "./loading";
 import { solicitacoesService, type AtendimentoListagem, type SolicitacaoListagem } from "./solicitacoesService";
 import styles from "./page.module.css";
@@ -15,6 +16,7 @@ const STATUS: Record<string, { rotulo: string; classe: string }> = {
   EM_MANUTENCAO: { rotulo: "Em manutenção", classe: styles.statusManutencao },
   "EM MANUTENÇÃO": { rotulo: "Em manutenção", classe: styles.statusManutencao },
   CONCLUIDO: { rotulo: "Concluída", classe: styles.statusConcluido },
+  CONCLUIDA: { rotulo: "Concluída", classe: styles.statusConcluido },
   "CONCLUÍDA": { rotulo: "Concluída", classe: styles.statusConcluido },
   CANCELADO: { rotulo: "Cancelada", classe: styles.statusCancelado },
   CANCELADA: { rotulo: "Cancelada", classe: styles.statusCancelado },
@@ -45,6 +47,9 @@ export default function SolicitacoesPage() {
   const [tipo, setTipo] = useState("");
   const [pagina, setPagina] = useState(1);
   const [solicitacaoSelecionada, setSolicitacaoSelecionada] = useState<string | null>(null);
+  const [portalPronto, setPortalPronto] = useState(false);
+
+  useEffect(() => setPortalPronto(true), []);
 
   const carregar = useCallback(async () => {
     setCarregando(true); setErro(null);
@@ -99,11 +104,11 @@ export default function SolicitacoesPage() {
       })}</tbody></table>{filtradas.length === 0 && <p className={styles.vazio}>Nenhuma solicitação encontrada com os filtros informados.</p>}</div>
       {filtradas.length > 0 && <footer className={styles.rodapeTabela}><span>Mostrando {(paginaAtual - 1) * ITENS_POR_PAGINA + 1} a {Math.min(paginaAtual * ITENS_POR_PAGINA, filtradas.length)} de {filtradas.length} registros</span><div className={styles.paginacao} aria-label="Paginação"><button type="button" onClick={() => setPagina((atual) => Math.max(1, atual - 1))} disabled={paginaAtual === 1} aria-label="Página anterior">‹</button>{Array.from({ length: totalPaginas }, (_, indice) => indice + 1).map((numero) => <button key={numero} type="button" onClick={() => setPagina(numero)} aria-current={numero === paginaAtual ? "page" : undefined}>{numero}</button>)}<button type="button" onClick={() => setPagina((atual) => Math.min(totalPaginas, atual + 1))} disabled={paginaAtual === totalPaginas} aria-label="Próxima página">›</button></div></footer>}</div>
     </>}
-    {solicitacaoSelecionada && <div className={detalheStyles.overlay} role="presentation" onMouseDown={() => setSolicitacaoSelecionada(null)}>
+    {portalPronto && solicitacaoSelecionada && createPortal(<div className={detalheStyles.overlay} role="presentation" onMouseDown={() => setSolicitacaoSelecionada(null)}>
       <section className={detalheStyles.modal} role="dialog" aria-modal="true" aria-label="Detalhes da solicitação" onMouseDown={(event) => event.stopPropagation()}>
         <button type="button" className={detalheStyles.fechar} aria-label="Fechar detalhes" onClick={() => setSolicitacaoSelecionada(null)}>×</button>
         <DetalheSolicitacao id={solicitacaoSelecionada} />
       </section>
-    </div>}
+    </div>, document.body)}
   </section>;
 }
