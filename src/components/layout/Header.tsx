@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 
 function HeaderConteudo() {
   const pathname = usePathname();
-  const perfilAtivo = pathname === "/aluno/meu-perfil";
+  void pathname;
 
   return (
     <header className={styles.header}>

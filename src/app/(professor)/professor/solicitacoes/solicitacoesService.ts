@@ -35,4 +35,14 @@ async function buscarLista<T>(recurso: string, signal?: AbortSignal): Promise<T[
 export const solicitacoesService = {
   listarSolicitacoes: (signal?: AbortSignal) => buscarLista<SolicitacaoListagem>("solicitacoes", signal),
   listarAtendimentos: (signal?: AbortSignal) => buscarLista<AtendimentoListagem>("atendimentos", signal),
+  async encaminhar(id: string | number, prioridade: string, categoriaTecnica: string, nomeResponsavel: string): Promise<void> {
+    const token = authService.getToken();
+    const resposta = await fetch("/api/backend/atendimentos/encaminhar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+      body: JSON.stringify({ solicitacaoId: Number(id), prioridade, categoriaTecnica, nomeResponsavel }),
+      cache: "no-store",
+    });
+    if (!resposta.ok) throw new Error(`Não foi possível encaminhar a solicitação (HTTP ${resposta.status}).`);
+  },
 };
