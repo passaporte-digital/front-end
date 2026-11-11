@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./cadastro.module.css";
 import { maquinaService } from "./maquinaService";
 import type { MaquinaRequest } from "./maquina";
@@ -25,6 +25,13 @@ export default function TelaCadastroMaquina() {
   const [erro, setErro] = useState<string | null>(null);
   const [sucesso, setSucesso] = useState<string | null>(null);
   const [fazendoUpload, setFazendoUpload] = useState(false);
+
+  useEffect(() => {
+    if (!sucesso) return;
+
+    const temporizador = window.setTimeout(() => setSucesso(null), 2000);
+    return () => window.clearTimeout(temporizador);
+  }, [sucesso]);
 
   function atualizarCampo<T extends keyof MaquinaForm>(campo: T, valor: MaquinaForm[T]) {
     setForm((prev) => ({ ...prev, [campo]: valor }));
@@ -52,7 +59,9 @@ export default function TelaCadastroMaquina() {
       const url = await maquinaService.uploadImagem(arquivo);
       atualizarCampo("urlFoto", url);
     } catch (e) {
-      setErro(e instanceof Error ? e.message : "Erro ao fazer upload da imagem");
+      setErro(e instanceof TypeError
+        ? "Não foi possível conectar ao serviço. Tente novamente."
+        : e instanceof Error ? e.message : "Não foi possível enviar a imagem.");
     } finally {
       setFazendoUpload(false);
     }
@@ -76,7 +85,9 @@ export default function TelaCadastroMaquina() {
       setSucesso(`Máquina "${resposta.nome}" (${resposta.codigo}) cadastrada com sucesso.`);
       setForm({ nome: "", descricao: "", urlFoto: "" });
     } catch (e) {
-      setErro(e instanceof Error ? e.message : "Erro inesperado ao cadastrar máquina");
+      setErro(e instanceof TypeError
+        ? "Não foi possível conectar ao serviço. Tente novamente."
+        : e instanceof Error ? e.message : "Não foi possível cadastrar a máquina.");
     } finally {
       setSalvando(false);
     }
@@ -183,19 +194,8 @@ export default function TelaCadastroMaquina() {
           </div>
         </div>
 
-        {sucesso && (
-          <p className="text-sm text-green-600" role="status">
-            {sucesso}
-          </p>
-        )}
-
-        {erro && (
-          <p className="text-sm text-red-600" role="alert">
-            {erro}
-          </p>
-        )}
-
         <div className={styles.acoes}>
+          {erro && <p className={styles.erroCadastro} role="alert">{erro}</p>}
           <button
             type="submit"
             disabled={salvando || fazendoUpload}
@@ -206,6 +206,36 @@ export default function TelaCadastroMaquina() {
           </button>
         </div>
       </form>
+
+      {sucesso && (
+        <div className={styles.sucessoOverlay}>
+          <section
+            className={styles.sucessoCard}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titulo-sucesso-maquina"
+            aria-describedby="descricao-sucesso-maquina"
+          >
+            <div className={styles.iconeSucesso} aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="20" />
+                <path d="m13 24 7 7 15-16" />
+              </svg>
+            </div>
+            <h2 id="titulo-sucesso-maquina">Máquina registrada com sucesso!</h2>
+            <p id="descricao-sucesso-maquina">
+              A máquina foi registrada no sistema com sucesso, com todos os detalhes prontos.
+            </p>
+            <button
+              type="button"
+              className={styles.voltarSucesso}
+              onClick={() => setSucesso(null)}
+            >
+              Voltar
+            </button>
+          </section>
+        </div>
+      )}
     </div>
   );
 }

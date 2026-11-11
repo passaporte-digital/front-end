@@ -569,6 +569,7 @@
     position: relative;
   }
 
+<<<<<<< HEAD
   .inset-0 {
     inset: 0;
   }
@@ -587,28 +588,39 @@
 
   .top-34 {
     top: calc(var(--spacing) * 34);
+=======
+  .-top-18 {
+    top: calc(var(--spacing) * -18);
+>>>>>>> 1fd3ce707fd1d6c22977e3ef27185fd034f13012
   }
 
   .right-3 {
     right: calc(var(--spacing) * 3);
   }
 
+<<<<<<< HEAD
   .right-4 {
     right: calc(var(--spacing) * 4);
   }
 
+=======
+>>>>>>> 1fd3ce707fd1d6c22977e3ef27185fd034f13012
   .-left-10 {
     left: calc(var(--spacing) * -10);
   }
 
+<<<<<<< HEAD
   .left-1\/2 {
     left: 50%;
   }
 
+=======
+>>>>>>> 1fd3ce707fd1d6c22977e3ef27185fd034f13012
   .left-3\.5 {
     left: calc(var(--spacing) * 3.5);
   }
 
+<<<<<<< HEAD
   .left-64 {
     left: calc(var(--spacing) * 64);
   }
@@ -617,6 +629,8 @@
     isolation: isolate;
   }
 
+=======
+>>>>>>> 1fd3ce707fd1d6c22977e3ef27185fd034f13012
   .-z-10 {
     z-index: calc(10 * -1);
   }
@@ -725,6 +739,7 @@
     margin-bottom: calc(var(--spacing) * 6);
   }
 
+<<<<<<< HEAD
   .mb-6\.5 {
     margin-bottom: calc(var(--spacing) * 6.5);
   }
@@ -741,6 +756,8 @@
     margin-left: calc(var(--spacing) * 5);
   }
 
+=======
+>>>>>>> 1fd3ce707fd1d6c22977e3ef27185fd034f13012
   .ml-auto {
     margin-left: auto;
   }
@@ -832,10 +849,13 @@
     height: 424px;
   }
 
+<<<<<<< HEAD
   .h-\[900px\] {
     height: 900px;
   }
 
+=======
+>>>>>>> 1fd3ce707fd1d6c22977e3ef27185fd034f13012
   .h-auto {
     height: auto;
   }
@@ -932,10 +952,13 @@
     width: calc(var(--spacing) * 96);
   }
 
+<<<<<<< HEAD
   .w-\[480px\] {
     width: 480px;
   }
 
+=======
+>>>>>>> 1fd3ce707fd1d6c22977e3ef27185fd034f13012
   .w-\[500px\] {
     width: 500px;
   }
@@ -1250,6 +1273,7 @@
     background-color: #00579d;
   }
 
+<<<<<<< HEAD
   .bg-\[\#C0D7FF\] {
     background-color: #c0d7ff;
   }
@@ -1258,6 +1282,8 @@
     background-color: #e3edff;
   }
 
+=======
+>>>>>>> 1fd3ce707fd1d6c22977e3ef27185fd034f13012
   .bg-\[\#E3EDFF\]\/66 {
     background-color: #e3edffa8;
     background-color: lab(93.3914% -.872374 -9.92129 / .66);
@@ -1532,10 +1558,13 @@
     padding-bottom: calc(var(--spacing) * 10);
   }
 
+<<<<<<< HEAD
   .pl-5 {
     padding-left: calc(var(--spacing) * 5);
   }
 
+=======
+>>>>>>> 1fd3ce707fd1d6c22977e3ef27185fd034f13012
   .pl-11 {
     padding-left: calc(var(--spacing) * 11);
   }
@@ -1983,10 +2012,13 @@
       padding: calc(var(--spacing) * 6);
     }
 
+<<<<<<< HEAD
     .sm\:p-8 {
       padding: calc(var(--spacing) * 8);
     }
 
+=======
+>>>>>>> 1fd3ce707fd1d6c22977e3ef27185fd034f13012
     .sm\:px-11 {
       padding-inline: calc(var(--spacing) * 11);
     }

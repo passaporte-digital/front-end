@@ -41,10 +41,6 @@
   display: block;
 }
 
-.Header-module__lnUIdW__settings {
-  background-image: url("/images/settings.png");
-}
-
 .Header-module__lnUIdW__profile {
   background-image: url("/images/profile.png");
   width: 50px;

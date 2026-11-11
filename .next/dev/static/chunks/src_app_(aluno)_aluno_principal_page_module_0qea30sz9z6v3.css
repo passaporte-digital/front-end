@@ -31,6 +31,7 @@
 
 .page-module__r1KBeG__indicator strong {
   white-space: nowrap;
+  color: #000;
   margin-top: 4px;
   font-size: 21px;
   font-weight: 600;
@@ -64,6 +65,7 @@
 }
 
 .page-module__r1KBeG__indicatorValue b {
+  color: #000;
   font-size: 36px;
   font-weight: 600;
   line-height: 28px;
@@ -126,6 +128,7 @@
 }
 
 .page-module__r1KBeG__sectionHeader h2 {
+  color: #000;
   margin: 0;
   font-size: 32px;
   font-weight: 600;
@@ -209,6 +212,7 @@
 }
 
 .page-module__r1KBeG__detailsCard h2 {
+  color: #000;
   margin: 0 0 12px;
   font-size: 30px;
   font-weight: 600;
@@ -553,6 +557,49 @@
   .page-module__r1KBeG__detailsOverlay, .page-module__r1KBeG__detailsModal {
     animation: none;
   }
+}
+
+.page-module__r1KBeG__DESCONHECIDO {
+  background-color: #64748b;
+}
+
+.page-module__r1KBeG__mapStateMessage {
+  z-index: 2;
+  color: #334155;
+  text-align: center;
+  background: #f3f7ffeb;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 18px;
+  font-size: 14px;
+  line-height: 1.45;
+  display: flex;
+  position: absolute;
+  inset: 0;
+}
+
+.page-module__r1KBeG__mapStateMessage button {
+  color: #075a9c;
+  min-height: 34px;
+  font: inherit;
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid #075a9c;
+  border-radius: 7px;
+  padding: 6px 12px;
+  font-weight: 600;
+}
+
+.page-module__r1KBeG__mapStateMessage button:hover {
+  background: #e8f2ff;
+}
+
+.page-module__r1KBeG__modalStatusDESCONHECIDO {
+  color: #334155;
+  background: #e2e8f0;
+  border-color: #64748b;
 }
 
 /*# sourceMappingURL=src_app_%28aluno%29_aluno_principal_page_module_0qea30sz9z6v3.css.map*/

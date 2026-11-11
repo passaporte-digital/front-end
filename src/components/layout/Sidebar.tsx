@@ -9,6 +9,7 @@ import IconePrincipal from "./IconePrincipal";
 import IconeRegistrarSolicitacao from "./IconeRegistrarSolicitacao";
 import IconeMinhasSolicitacoes from "./IconeMinhasSolicitacoes";
 import IconeOlaAluno from "./IconeOlaAluno";
+import IconeSair from "./IconeSair";
 
 function SidebarConteudo() {
   const pathname = usePathname();
@@ -72,22 +73,15 @@ function SidebarConteudo() {
           <span>Minhas solicitações</span>
         </Link>
 
-        <Link
-          href="/login"
-          onClick={() => authService.logout()}
-          className={styles.logout}
-        >
-          ↪ Sair
-        </Link>
-      </nav>
-    </aside>
-  );
-}
-
-export default function Sidebar() {
-  return (
-    <Suspense fallback={<aside className={styles.sidebar} />}>
-      <SidebarConteudo />
-    </Suspense>
-  );
+      <Link
+        href="/login"
+        onClick={() => authService.logout()}
+        className={styles.logout}
+      >
+        <IconeSair />
+        Sair
+      </Link>
+    </nav>
+  </aside>
+);
 }

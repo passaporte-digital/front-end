@@ -32,9 +32,21 @@
 .selecionar { border: 0; padding: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .selecionar:hover { text-decoration: underline; }
 .selecionar:focus-visible { outline: 2px solid #005eb8; outline-offset: 3px; }
-.acoes { display: flex; justify-content: flex-end; margin-top: auto; }
+.acoes { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: auto; }
+.erroCadastro { max-width: min(320px, 45%); margin: 0; color: #b42318; font-size: clamp(10px, 1.2cqi, 13px); font-weight: 600; line-height: 1.3; text-align: right; }
 .registrar { display: flex; align-items: center; justify-content: center; gap: 14px; border: 0; border-radius: 13px; background: #005eb8; padding: 5px 20px; color: white; font: inherit; font-size: clamp(14px, 1.7cqi, 18px); font-weight: 600; box-shadow: 0 2px 1px #00000030; cursor: pointer; }
 .registrar > span { font-size: 23px; font-weight: 400; line-height: 1; }
 .registrar:hover { background: #004a91; }
 .registrar:disabled { cursor: not-allowed; opacity: .6; }
-@container (max-width: 500px) { .formulario { padding: 0; gap: 14px; } .cabecalho { padding: 10px 12px; } }
+.sucessoOverlay { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgb(0 0 0 / 58%); }
+.sucessoCard { display: flex; width: min(100%, 320px); flex-direction: column; align-items: center; border: 1px solid #005eb8; border-radius: 14px; background: #fff; padding: 18px 20px 16px; color: #111; text-align: center; box-shadow: 0 8px 28px #00000035; }
+.iconeSucesso { display: flex; width: 54px; height: 54px; align-items: center; justify-content: center; margin-bottom: 10px; border-radius: 50%; background: #e5f3e9; color: #5a9568; }
+.iconeSucesso svg { width: 46px; height: 46px; stroke: currentColor; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.iconeSucesso circle { stroke: currentColor; }
+.iconeSucesso path { stroke: #379653; }
+.sucessoCard h2 { margin: 0 0 10px; font-size: 15px; font-weight: 700; line-height: 1.35; }
+.sucessoCard p { margin: 0 0 18px; font-size: 12px; line-height: 1.4; }
+.voltarSucesso { min-width: 138px; border: 1px solid #005eb8; border-radius: 999px; background: #e3edff; padding: 7px 18px; color: #111; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.voltarSucesso:hover { background: #c1d8fc; }
+.voltarSucesso:focus-visible { outline: 2px solid #005eb8; outline-offset: 3px; }
+@container (max-width: 500px) { .formulario { padding: 0; gap: 14px; } .cabecalho { padding: 10px 12px; } .acoes { gap: 7px; } .erroCadastro { max-width: 42%; } .registrar { gap: 7px; padding-inline: 12px; } }
