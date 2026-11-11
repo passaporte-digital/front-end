@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Loading from "./loading";
 import { solicitacoesService, type AtendimentoListagem, type SolicitacaoListagem } from "./solicitacoesService";
 import styles from "./page.module.css";
+import Link from "next/link";
 
 const ITENS_POR_PAGINA = 5;
 
@@ -92,7 +93,7 @@ export default function SolicitacoesPage() {
       <div className={styles.tabelaArea}><div className={styles.rolagem}><table className={styles.tabela}><thead><tr><th>Tipo</th><th>Descrição</th><th>Data</th><th>Responsável</th><th>Status</th></tr></thead><tbody>{exibidas.map((item) => {
         const status = STATUS[normalizar(item.status)] ?? { rotulo: item.status, classe: styles.statusPadrao };
         const responsavel = responsavelPorSolicitacao.get(String(item.id)) ?? "Não definido";
-        return <tr key={String(item.id)}><td>{formatarTipo(item.tipo)}</td><td>{item.descricao}</td><td>{formatarData(item.criadoEm)}</td><td>{responsavel}</td><td><span className={`${styles.status} ${status.classe}`}>{status.rotulo}<span aria-hidden="true">›</span></span></td></tr>;
+        return <tr key={String(item.id)}><td>{formatarTipo(item.tipo)}</td><td>{item.descricao}</td><td>{formatarData(item.criadoEm)}</td><td>{responsavel}</td><td><Link href={`/professor/solicitacoes/${item.id}`} className={`${styles.status} ${status.classe}`}>{status.rotulo}<span aria-hidden="true">›</span></Link></td></tr>;
       })}</tbody></table>{filtradas.length === 0 && <p className={styles.vazio}>Nenhuma solicitação encontrada com os filtros informados.</p>}</div>
       {filtradas.length > 0 && <footer className={styles.rodapeTabela}><span>Mostrando {(paginaAtual - 1) * ITENS_POR_PAGINA + 1} a {Math.min(paginaAtual * ITENS_POR_PAGINA, filtradas.length)} de {filtradas.length} registros</span><div className={styles.paginacao} aria-label="Paginação"><button type="button" onClick={() => setPagina((atual) => Math.max(1, atual - 1))} disabled={paginaAtual === 1} aria-label="Página anterior">‹</button>{Array.from({ length: totalPaginas }, (_, indice) => indice + 1).map((numero) => <button key={numero} type="button" onClick={() => setPagina(numero)} aria-current={numero === paginaAtual ? "page" : undefined}>{numero}</button>)}<button type="button" onClick={() => setPagina((atual) => Math.min(totalPaginas, atual + 1))} disabled={paginaAtual === totalPaginas} aria-label="Próxima página">›</button></div></footer>}</div>
     </>}

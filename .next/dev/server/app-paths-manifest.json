@@ -1,9 +1,0 @@
-{
-  "/(aluno)/aluno/perfil/page": "app/(aluno)/aluno/perfil/page.js",
-  "/(aluno)/aluno/principal/page": "app/(aluno)/aluno/principal/page.js",
-  "/(professor)/professor/page": "app/(professor)/professor/page.js",
-  "/(professor)/professor/parecerTecnico/page": "app/(professor)/professor/parecerTecnico/page.js",
-  "/(public)/login/page": "app/(public)/login/page.js",
-  "/_not-found/page": "app/_not-found/page.js",
-  "/page": "app/page.js"
-}
