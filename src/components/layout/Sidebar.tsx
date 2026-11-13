@@ -62,7 +62,7 @@ export default function SidebarConteudo() {
         </Link>
 
         <Link
-          href="/aluno/principal"
+          href="/aluno/minhas-solicitacoes"
           className={`${styles.navLink} ${solicitacoesAtivo ? styles.active : ""}`}
           aria-current={solicitacoesAtivo ? "page" : undefined}
         >
