@@ -41,5 +41,4 @@
   cursor: pointer;
 }
 
-.settings { background-image: url("/images/settings.png"); }
-.profile { background-image: url("/images/profile.png"); }
+.profile { background-image: url("/images/profile.png"); width: 50px;}
