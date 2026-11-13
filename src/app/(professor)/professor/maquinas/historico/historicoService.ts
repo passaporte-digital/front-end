@@ -5,6 +5,8 @@ export type MaquinaHistorico = {
   codigo: string;
   nome: string;
   status: string;
+  descricao?: string | null;
+  urlFoto?: string | null;
 };
 
 export type SolicitacaoHistorico = {
@@ -22,6 +24,12 @@ export type AtendimentoHistorico = {
   solicitacaoId: number | string;
   dataInicio: string;
   parecerTecnico: string | null;
+  dataFim?: string | null;
+  nomeResponsavel?: string | null;
+  categoriaTecnica?: string | null;
+  prioridade?: string | null;
+  acoesPreventivas?: string | null;
+  acoesCorretivas?: string | null;
 };
 
 async function listar<T>(recurso: string, signal: AbortSignal): Promise<T[]> {
