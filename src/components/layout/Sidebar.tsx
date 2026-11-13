@@ -50,7 +50,7 @@ export default function SidebarConteudo() {
         </Link>
 
         <Link
-          href="/aluno/principal"
+          href="/aluno/registrar-solicitacao"
           className={`${styles.navLink} ${registrarAtivo ? styles.active : ""}`}
           aria-current={registrarAtivo ? "page" : undefined}
         >
