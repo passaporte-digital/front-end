@@ -1,3 +1,0 @@
-module.exports=[28157,a=>{"use strict";var b=a.i(7997);a.s(["default",0,function(){return(0,b.jsxs)("div",{className:"mx-auto w-full max-w-5xl animate-pulse",children:[(0,b.jsxs)("div",{className:"mb-6 space-y-2",children:[(0,b.jsx)("div",{className:"h-7 w-64 rounded bg-gray-200"}),(0,b.jsx)("div",{className:"h-4 w-96 max-w-full rounded bg-gray-200"})]}),(0,b.jsx)("div",{className:"mb-6 h-12 w-full max-w-md rounded-lg bg-gray-100"}),(0,b.jsx)("div",{className:"mb-6 h-48 rounded-xl bg-gray-100"}),(0,b.jsx)("div",{className:"h-64 rounded-xl bg-gray-100"})]})}])},42270,function(a){a.n(a.i(28157))}];
-
-//# sourceMappingURL=src_app_%28professor%29_professor_maquinas_historico_loading_tsx_07t_0xr-2mvzl._.js.map
