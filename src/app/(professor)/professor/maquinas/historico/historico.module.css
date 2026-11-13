@@ -1,0 +1,42 @@
+.pagina { display:flex; flex-direction:column; gap:16px; height:100%; min-height:0; overflow:hidden; padding-right:14px; box-sizing:border-box; color:#111; animation: surgirHistorico 420ms cubic-bezier(.22,.9,.3,1) both; }
+.cabecalho { min-height:72px; display:flex; align-items:center; gap:12px; padding:12px 18px; border-radius:14px; background:#C0D7FF; box-shadow:0 2px 2px #0004; }
+.icone { width:24px; height:24px; flex:none; color:#005EB8; }
+.cabecalho h1 { margin:0; font-size:clamp(21px,1.75vw,27px); line-height:1.2; font-weight:700; }
+.cabecalho p { margin:4px 0 0; font-size:clamp(13px,1.05vw,16px); }
+.seletor { display:flex; flex-direction:column; gap:6px; margin:0 18px; }
+.seletor label { font-size:15px; font-weight:600; }
+.seletor select { width:min(420px,100%); height:42px; padding:0 12px; border:1px solid #005EB8; border-radius:6px; background:#fff; color:#777; font-size:16px; }
+.maquina { display:flex; align-items:center; gap:7px; min-height:50px; margin:0 18px; padding:7px 13px; border:1px solid #005EB8; border-radius:6px; }
+.maquinaIcone { display:grid; width:24px; height:24px; place-items:center; background:#E3EDFF; color:#005EB8; font-size:17px; }
+.codigoNome { display:flex; flex-direction:column; font-size:12px; line-height:1.2; }
+.codigoNome strong:first-child { color:#005EB8; }
+.statusMaquina { margin-left:auto; padding:4px 14px; border:1px solid #15B000; border-radius:4px; background:#15B000; color:#fff; font-size:12px; font-weight:600; }
+.contagem { margin:0 18px -8px; color:#888; font-size:13px; font-weight:400; }
+.lista { display:flex; flex:1 1 auto; min-height:0; flex-direction:column; gap:10px; margin:0 18px; padding-right:10px; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#9fc2e4 transparent; }
+.solicitacao { display:flex; flex-direction:column; padding:9px 12px 14px; border:1px solid #78aee1; border-radius:5px; background:#fff; }
+.solTopo { display:flex; align-items:center; flex-wrap:wrap; gap:7px 12px; }
+.badge { padding:4px 10px; border:1px solid transparent; border-radius:4px; font-size:13px; font-weight:600; line-height:1.25; }
+.statusConcluido,.prioridadeBaixa { background:#15B000; color:#fff; }
+.prioridadeMedia,.statusAnalise { background:#EDD520; color:#fff; }
+.prioridadeAlta,.statusManutencao { background:#FF9500; color:#fff; }
+.prioridadeUrgente,.statusCancelado { background:#FF4040; color:#fff; }
+.prioridadePadrao,.statusPadrao { background:#707780; color:#fff; }
+.badge.statusConcluido,.badge.statusAnalise,.badge.statusManutencao,.badge.statusCancelado,.badge.statusPadrao,.badge.prioridadeBaixa,.badge.prioridadeMedia,.badge.prioridadeAlta,.badge.prioridadeUrgente,.badge.prioridadePadrao { color:#fff !important; -webkit-text-fill-color:#fff; }
+.textoStatus { color:#fff !important; -webkit-text-fill-color:#fff !important; }
+.badge.textoStatus.statusManutencao { color:#fff !important; -webkit-text-fill-color:#fff !important; }
+.categoria { border-color:#005EB8; background:#005EB8; color:#fff; }
+.badge { color:#fff; }
+.responsavel { font-size:14px; }
+.data { margin-left:auto; color:#888; font-size:14px; }
+.rotuloRelato { margin:10px 2px 5px; color:#005EB8; font-size:14px; font-weight:700; }
+.textoRelato { margin:0 2px 10px; color:#565656; font-size:14px; line-height:1.55; }
+.parecer { margin-top:9px; padding:9px 2px 0; border-top:1px solid #ddd; }
+.parecer h3 { margin:0 0 5px; color:#005EB8; font-size:14px; }
+.parecer strong,.parecer p { margin:0; font-size:13px; line-height:1.6; }
+.parecer p span { color:#333; }
+.parecer p { color:#666; }
+.encerrado { margin:10px 2px 0 !important; color:#43a34b !important; font-size:12px !important; }
+.mensagem { margin:5px 18px; color:#777; font-size:14px; }
+@keyframes surgirHistorico { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+@media(prefers-reduced-motion:reduce) { .pagina { animation:none; } }
+@media(max-width:760px) { .pagina { padding-right:0; }.dados { grid-template-columns:repeat(2,minmax(0,1fr)); }.maquina,.seletor,.lista,.contagem { margin-left:4px; margin-right:4px; }.lista { min-height:120px; }.solTopo { gap:6px; }.data { margin-left:0; width:100%; } }
