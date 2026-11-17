@@ -33,6 +33,11 @@
   container-type: inline-size;
 }
 
+.main:has(.historico-pagina) {
+  overflow-y: hidden;
+  padding: 10px 12px 8px;
+}
+
 @media (max-width: 760px) {
   .shell {
     height: auto;
