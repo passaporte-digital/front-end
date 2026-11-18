@@ -1,6 +1,7 @@
 /**
  * Tipos do domínio de solicitações usados no front-end.
- * Os campos refletem o contrato de SolicitacaoResponse do back-end.
+ * Os campos marcados como opcionais dependem de informações que podem ser
+ * adicionadas ao contrato da API em uma evolução futura.
  */
 
 export type StatusSolicitacao =
@@ -34,4 +35,17 @@ export type Solicitacao = {
   criadoEm: string;
   /** Campo retornado pelo back-end quando já existe um atendimento vinculado. */
   nomeResponsavel?: string | null;
+  /** Campos opcionais: a API atual ainda não os inclui na resposta da solicitação. */
+  nomeMaquina?: string | null;
+  motivoCancelamento?: string | null;
+  solucaoAplicada?: string | null;
+  parecerTecnico?: string | null;
+};
+
+/** Resposta do endpoint GET /solicitacoes/{id}/anexos. */
+export type AnexoSolicitacao = {
+  id: number | string;
+  solicitacaoId: number | string;
+  url: string;
+  tamanhoBytes?: number | null;
 };

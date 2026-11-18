@@ -1,13 +1,25 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { createPortal } from "react-dom";
 import styles from "./page.module.css";
-import { listarMinhasSolicitacoes } from "@/features/solicitacoes";
-import type { Solicitacao } from "@/features/solicitacoes";
+import {
+  listarAnexosSolicitacao,
+  listarMinhasSolicitacoes,
+} from "@/features/solicitacoes";
+import type { AnexoSolicitacao, Solicitacao } from "@/features/solicitacoes";
+import IconeSolicitacoes from "@/components/layout/IconeMinhasSolicitacoes";
+import IconeSetaDireita from "@/components/layout/IconeSetaDireita";
+import { IconeSetaEsquerda } from "@/components/layout/IconeSetaEsquerda";
 
 const ITENS_POR_PAGINA = 4;
 
-// Valores correspondentes ao enum CATEGORIA_TECNICA do back-end.
 const TIPOS_SOLICITACAO = [
   "PREVENTIVA",
   "CORRETIVA",
@@ -33,8 +45,6 @@ function normalizar(valor: string | null | undefined): string {
 }
 
 function formatarTipo(tipo: string | null | undefined): string {
-  const tipoNormalizado = normalizar(tipo);
-
   const nomes: Record<string, string> = {
     PREVENTIVA: "Manutenção preventiva",
     CORRETIVA: "Manutenção corretiva",
@@ -45,7 +55,7 @@ function formatarTipo(tipo: string | null | undefined): string {
     OUTROS: "Outros",
   };
 
-  return nomes[tipoNormalizado] ?? (tipo ?? "Não informado");
+  return nomes[normalizar(tipo)] ?? tipo ?? "Não informado";
 }
 
 function obterStatus(status: string | null | undefined): StatusVisual {
@@ -65,17 +75,17 @@ function obterStatus(status: string | null | undefined): StatusVisual {
   }
 }
 
-function formatarData(data: string | null | undefined): string {
+function formatarData(data: string | null | undefined, anoCompleto = false): string {
   if (!data) return "Data não informada";
 
-  // LocalDateTime do Java chega sem fuso; o navegador interpreta no horário local.
+  // O back-end envia LocalDateTime sem fuso; o navegador interpreta no horário local.
   const valor = new Date(data);
   if (Number.isNaN(valor.getTime())) return "Data não informada";
 
   return valor.toLocaleString("pt-BR", {
     day: "2-digit",
     month: "2-digit",
-    year: "2-digit",
+    year: anoCompleto ? "numeric" : "2-digit",
     hour: "2-digit",
     minute: "2-digit",
   });
@@ -121,6 +131,34 @@ function mensagemErro(erro: unknown): string {
     : "Não foi possível carregar suas solicitações. Tente novamente.";
 }
 
+function IconeDocumento() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <path d="M6 2.8h9l4 4V21H6a1.5 1.5 0 0 1-1.5-1.5V4.3A1.5 1.5 0 0 1 6 2.8Z" />
+      <path d="M14.5 3v4.5H19M8 12h8M8 15.5h8M8 19h5" />
+    </svg>
+  );
+}
+
+function IconeStatus({ status }: { status: string | null | undefined }) {
+  switch (normalizar(status)) {
+    case "CONCLUIDA":
+    case "CONCLUIDO":
+      return <span aria-hidden="true">✓</span>;
+    case "CANCELADA":
+    case "CANCELADO":
+      return <span aria-hidden="true">×</span>;
+    case "EM_MANUTENCAO":
+      return <span aria-hidden="true">⚒</span>;
+    default:
+      return <span aria-hidden="true">◷</span>;
+  }
+}
+
+function eImagem(url: string): boolean {
+  return /\.(png|jpe?g|gif|webp|bmp|svg)(\?.*)?$/i.test(url);
+}
+
 export default function MinhasSolicitacoesPage() {
   const [solicitacoes, setSolicitacoes] = useState<Solicitacao[]>([]);
   const [carregando, setCarregando] = useState(true);
@@ -131,6 +169,14 @@ export default function MinhasSolicitacoesPage() {
   const [tipoSelecionado, setTipoSelecionado] = useState("");
   const [pagina, setPagina] = useState(1);
 
+  const [solicitacaoAberta, setSolicitacaoAberta] = useState<Solicitacao | null>(null);
+  const [anexosCard, setAnexosCard] = useState<AnexoSolicitacao[]>([]);
+  const [carregandoAnexos, setCarregandoAnexos] = useState(false);
+  const [erroAnexos, setErroAnexos] = useState<string | null>(null);
+  const [montado, setMontado] = useState(false);
+
+  const cardRef = useRef<HTMLElement | null>(null);
+
   const carregarSolicitacoes = useCallback(async (signal?: AbortSignal) => {
     setCarregando(true);
     setErro(null);
@@ -140,7 +186,7 @@ export default function MinhasSolicitacoesPage() {
       const ordenadas = [...dados].sort(
         (a, b) => new Date(b.criadoEm).getTime() - new Date(a.criadoEm).getTime()
       );
-      setSolicitacoes(ordenadas);
+      if (!signal?.aborted) setSolicitacoes(ordenadas);
     } catch (erroBusca) {
       if (erroBusca instanceof Error && erroBusca.name === "AbortError") return;
       setErro(mensagemErro(erroBusca));
@@ -151,9 +197,9 @@ export default function MinhasSolicitacoesPage() {
   }, []);
 
   useEffect(() => {
+    setMontado(true);
     const controller = new AbortController();
     void carregarSolicitacoes(controller.signal);
-
     return () => controller.abort();
   }, [carregarSolicitacoes]);
 
@@ -166,6 +212,7 @@ export default function MinhasSolicitacoesPage() {
         item.numero,
         item.descricao,
         responsavel,
+        item.nomeMaquina,
         String(item.maquinaId),
         formatarTipo(item.tipo),
       ];
@@ -176,7 +223,7 @@ export default function MinhasSolicitacoesPage() {
           String(campo ?? "").toLocaleLowerCase("pt-BR").includes(termo)
         );
 
-      const correspondeTipo = !tipoSelecionado || item.tipo === tipoSelecionado;
+      const correspondeTipo = !tipoSelecionado || normalizar(item.tipo) === tipoSelecionado;
       const correspondeData = estaNoPeriodo(item.criadoEm, dataInicio, dataFinal);
 
       return correspondeBusca && correspondeTipo && correspondeData;
@@ -189,28 +236,196 @@ export default function MinhasSolicitacoesPage() {
   const exibidas = filtradas.slice(inicioLista, inicioLista + ITENS_POR_PAGINA);
   const paginasVisiveis = gerarPaginas(totalPaginas, paginaAtual);
 
+  const idSolicitacaoAberta = solicitacaoAberta?.id ?? null;
+
+  useEffect(() => {
+    if (idSolicitacaoAberta === null) {
+      setAnexosCard([]);
+      setErroAnexos(null);
+      setCarregandoAnexos(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    setAnexosCard([]);
+    setErroAnexos(null);
+    setCarregandoAnexos(true);
+
+    listarAnexosSolicitacao(idSolicitacaoAberta, controller.signal)
+      .then((dados) => {
+        if (!controller.signal.aborted) setAnexosCard(dados);
+      })
+      .catch((erroAnexo: unknown) => {
+        if (erroAnexo instanceof Error && erroAnexo.name === "AbortError") return;
+        if (!controller.signal.aborted) {
+          setErroAnexos("Não foi possível carregar as evidências desta solicitação.");
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setCarregandoAnexos(false);
+      });
+
+    return () => controller.abort();
+  }, [idSolicitacaoAberta]);
+
+  useEffect(() => {
+    if (idSolicitacaoAberta === null) return;
+
+    function fecharComEsc(evento: KeyboardEvent) {
+      if (evento.key === "Escape") setSolicitacaoAberta(null);
+    }
+
+    const overflowAnterior = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", fecharComEsc);
+
+    return () => {
+      document.body.style.overflow = overflowAnterior;
+      document.removeEventListener("keydown", fecharComEsc);
+    };
+  }, [idSolicitacaoAberta]);
+
+  function fecharCard() {
+    setSolicitacaoAberta(null);
+  }
+
+  function abrirCard(item: Solicitacao) {
+    if (String(solicitacaoAberta?.id ?? "") === String(item.id)) {
+      fecharCard();
+      return;
+    }
+
+    setSolicitacaoAberta(item);
+  }
+
   function atualizarFiltro(acao: () => void) {
     acao();
     setPagina(1);
+    fecharCard();
   }
 
   const primeiroRegistro = filtradas.length === 0 ? 0 : inicioLista + 1;
   const ultimoRegistro = Math.min(inicioLista + ITENS_POR_PAGINA, filtradas.length);
 
+  function renderizarCardFlutuante() {
+    if (!solicitacaoAberta) return null;
+
+    const status = obterStatus(solicitacaoAberta.status);
+    const numero = solicitacaoAberta.numero?.trim() || String(solicitacaoAberta.id);
+    const nomeMaquina = solicitacaoAberta.nomeMaquina?.trim()
+      || `Máquina #${solicitacaoAberta.maquinaId}`;
+    const detalheCancelamento = solicitacaoAberta.motivoCancelamento?.trim();
+    const solucao = (
+      solicitacaoAberta.solucaoAplicada || solicitacaoAberta.parecerTecnico || ""
+    ).trim();
+    const statusNormalizado = normalizar(solicitacaoAberta.status);
+    const mostrarMotivo = statusNormalizado === "CANCELADA" || statusNormalizado === "CANCELADO";
+    const mostrarSolucao = statusNormalizado === "CONCLUIDA" || statusNormalizado === "CONCLUIDO";
+
+    return createPortal(
+      <div
+        className={styles.overlayCard}
+        onClick={fecharCard}
+        role="presentation"
+      >
+        <section
+          id="card-solicitacao-flutuante"
+          className={styles.cardFlutuante}
+          ref={cardRef}
+          onClick={(evento) => evento.stopPropagation()}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="titulo-card-solicitacao"
+          aria-describedby="descricao-card-solicitacao"
+        >
+          <header className={styles.cardCabecalho}>
+            <div className={styles.tituloCard}>
+              <span className={styles.iconeCard}><IconeDocumento /></span>
+              <h2 id="titulo-card-solicitacao">Solicitação #{numero}</h2>
+            </div>
+            <div className={styles.acoesCabecalhoCard}>
+              <span className={`${styles.badgeCard} ${status.classe}`}>
+                <IconeStatus status={solicitacaoAberta.status} />
+                {status.rotulo}
+              </span>
+            </div>
+          </header>
+
+          <div className={styles.corpoCard}>
+            <div className={styles.informacoesCard}>
+              <div className={styles.metadadosCard}>
+                <div className={styles.metadado}>
+                  <span className={styles.rotuloMeta}>Máquina</span>
+                  <strong>{nomeMaquina}</strong>
+                </div>
+                <div className={styles.metadado}>
+                  <span className={styles.rotuloMeta}>Data da solicitação</span>
+                  <strong>{formatarData(solicitacaoAberta.criadoEm, true)}</strong>
+                </div>
+              </div>
+
+              <div className={styles.blocoTexto}>
+                <h3>Descrição</h3>
+                <p id="descricao-card-solicitacao">{solicitacaoAberta.descricao || "Descrição não informada."}</p>
+              </div>
+
+              {mostrarMotivo && detalheCancelamento && (
+                <div className={styles.blocoTexto}>
+                  <h3>Motivo do cancelamento</h3>
+                  <p>{detalheCancelamento}</p>
+                </div>
+              )}
+
+              {mostrarSolucao && solucao && (
+                <div className={styles.blocoTexto}>
+                  <h3>Solução aplicada</h3>
+                  <p>{solucao}</p>
+                </div>
+              )}
+            </div>
+
+            <aside className={styles.evidencias} aria-label={`Evidências da solicitação ${numero}`}>
+              <h3>Evidências</h3>
+              {carregandoAnexos ? (
+                <div className={styles.semEvidencias}>Carregando evidências...</div>
+              ) : erroAnexos ? (
+                <div className={styles.semEvidencias}>{erroAnexos}</div>
+              ) : anexosCard.length > 0 ? (
+                <div className={styles.gradeEvidencias}>
+                  {anexosCard.map((anexo) => (
+                    <a
+                      className={styles.linkEvidencia}
+                      href={anexo.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      key={String(anexo.id)}
+                      title="Abrir evidência em uma nova aba"
+                    >
+                      {eImagem(anexo.url) ? (
+                        <img src={anexo.url} alt={`Evidência da solicitação ${numero}`} />
+                      ) : (
+                        <span className={styles.arquivoEvidencia}>Abrir arquivo</span>
+                      )}
+                    </a>
+                  ))}
+                </div>
+              ) : (
+                <div className={styles.semEvidencias}>Nenhuma evidência anexada.</div>
+              )}
+            </aside>
+          </div>
+        </section>
+      </div>,
+      document.body
+    );
+  }
+
   return (
     <section className={styles.painel} aria-labelledby="titulo-minhas-solicitacoes">
       <header className={styles.cabecalho}>
-        <svg
-          className={styles.iconeCabecalho}
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          aria-hidden="true"
-        >
-          <rect x="5" y="3" width="14" height="18" rx="2" />
-          <path d="M9 3.5h6v3H9zM8 11h8M8 15h8" />
-        </svg>
+        <IconeSolicitacoes 
+          color="#000000" size={30}
+        />
         <div>
           <h1 id="titulo-minhas-solicitacoes">Minhas solicitações</h1>
           <p>Visualize todas as solicitações do sistema realizadas por você</p>
@@ -262,9 +477,7 @@ export default function MinhasSolicitacoesPage() {
           >
             <option value="">Todos os tipos de manutenção</option>
             {TIPOS_SOLICITACAO.map((tipo) => (
-              <option key={tipo} value={tipo}>
-                {formatarTipo(tipo)}
-              </option>
+              <option key={tipo} value={tipo}>{formatarTipo(tipo)}</option>
             ))}
           </select>
         </label>
@@ -273,9 +486,7 @@ export default function MinhasSolicitacoesPage() {
       {erro ? (
         <div className={styles.mensagemErro} role="alert">
           <p>{erro}</p>
-          <button type="button" onClick={() => void carregarSolicitacoes()}>
-            Tentar novamente
-          </button>
+          <button type="button" onClick={() => void carregarSolicitacoes()}>Tentar novamente</button>
         </div>
       ) : carregando ? (
         <div className={styles.estadoCarregamento} role="status">
@@ -299,9 +510,11 @@ export default function MinhasSolicitacoesPage() {
                 {exibidas.map((item) => {
                   const status = obterStatus(item.status);
                   const responsavel = item.nomeResponsavel?.trim() || "Aguardando definição";
+                  const id = String(item.id);
+                  const aberto = String(solicitacaoAberta?.id ?? "") === id;
 
                   return (
-                    <tr key={String(item.id)}>
+                    <tr key={id}>
                       <td data-label="Tipo">{formatarTipo(item.tipo)}</td>
                       <td className={styles.descricao} data-label="Descrição" title={item.descricao}>
                         {item.descricao || "Sem descrição"}
@@ -309,10 +522,19 @@ export default function MinhasSolicitacoesPage() {
                       <td data-label="Data">{formatarData(item.criadoEm)}</td>
                       <td data-label="Responsável">{responsavel}</td>
                       <td data-label="Status">
-                        <span className={`${styles.status} ${status.classe}`}>
+                        <button
+                          className={`${styles.status} ${status.classe} ${aberto ? styles.statusAberto : ""}`}
+                          type="button"
+                          onClick={() => abrirCard(item)}
+                          aria-expanded={aberto}
+                          aria-haspopup="dialog"
+                          aria-controls={aberto ? "card-solicitacao-flutuante" : undefined}
+                          aria-label={`Abrir detalhes da solicitação ${item.numero || item.id}, status ${status.rotulo}`}
+                          title="Clique para visualizar os detalhes desta solicitação"
+                        >
                           {status.rotulo}
-                          <span className={styles.setaStatus} aria-hidden="true">›</span>
-                        </span>
+                          <span className={styles.setaStatus} aria-hidden="true"><IconeSetaDireita color="#000000" width={15}></IconeSetaDireita></span>
+                        </button>
                       </td>
                     </tr>
                   );
@@ -330,50 +552,41 @@ export default function MinhasSolicitacoesPage() {
 
           {filtradas.length > 0 && (
             <footer className={styles.rodapeTabela}>
-              <span>
-                Mostrando {primeiroRegistro} a {ultimoRegistro} de {filtradas.length} registros
-              </span>
-
+              <span>Mostrando {primeiroRegistro} a {ultimoRegistro} de {filtradas.length} registros</span>
               <nav className={styles.paginacao} aria-label="Paginação das solicitações">
                 <button
                   type="button"
-                  onClick={() => setPagina((atual) => Math.max(1, atual - 1))}
+                  onClick={() => { setPagina((atual) => Math.max(1, atual - 1)); fecharCard(); }}
                   disabled={paginaAtual === 1}
                   aria-label="Página anterior"
-                >
-                  ‹
-                </button>
+                ><IconeSetaEsquerda color="#555555" width={15}></IconeSetaEsquerda></button>
 
                 {paginasVisiveis.map((numero, indice) =>
                   numero === "..." ? (
-                    <span className={styles.reticencias} key={`reticencias-${indice}`} aria-hidden="true">
-                      ...
-                    </span>
+                    <span className={styles.reticencias} key={`reticencias-${indice}`} aria-hidden="true">...</span>
                   ) : (
                     <button
                       type="button"
                       key={numero}
-                      onClick={() => setPagina(numero)}
+                      onClick={() => { setPagina(numero); fecharCard(); }}
                       aria-current={numero === paginaAtual ? "page" : undefined}
-                    >
-                      {numero}
-                    </button>
+                    >{numero}</button>
                   )
                 )}
 
                 <button
                   type="button"
-                  onClick={() => setPagina((atual) => Math.min(totalPaginas, atual + 1))}
+                  onClick={() => { setPagina((atual) => Math.min(totalPaginas, atual + 1)); fecharCard(); }}
                   disabled={paginaAtual === totalPaginas}
                   aria-label="Próxima página"
-                >
-                  ›
-                </button>
+                ><IconeSetaDireita color="#555555" width={15}></IconeSetaDireita></button>
               </nav>
             </footer>
           )}
         </div>
       )}
+
+      {montado && solicitacaoAberta && renderizarCardFlutuante()}
     </section>
   );
 }

@@ -1,14 +1,12 @@
 
 import { authService } from "@/features/auth";
-import type { Solicitacao } from "./types";
+import type { AnexoSolicitacao, Solicitacao } from "./types";
 
 const API_BASE = "/api/backend";
 
-<<<<<<< HEAD
 /**
  * Lista todas as solicitações. Este endpoint é utilizado pelas telas de professor.
  */
-=======
 export type RegistrarSolicitacaoInput = {
   maquinaId: number;
   tipo: string;
@@ -47,7 +45,6 @@ export async function registrarSolicitacao(
  */
 const SEM_ENDPOINT = new Set([404, 405, 501]);
 
->>>>>>> 517ee7bea77be7960c49e6178732f90520cab24b
 export async function listarSolicitacoes(): Promise<Solicitacao[]> {
   const token = authService.getToken();
 
@@ -124,3 +121,44 @@ export async function listarMinhasSolicitacoes(
 
   return dados as Solicitacao[];
 }
+
+/**
+ * Lista os anexos (evidências) de uma solicitação.
+ * O back-end permite que o aluno consulte anexos apenas das próprias solicitações.
+ */
+export async function listarAnexosSolicitacao(
+  solicitacaoId: number | string,
+  signal?: AbortSignal
+): Promise<AnexoSolicitacao[]> {
+  const token = authService.getToken();
+
+  if (!token) {
+    throw new Error("Sua sessão não foi encontrada. Entre novamente no sistema.");
+  }
+
+  const resposta = await fetch(`${API_BASE}/solicitacoes/${solicitacaoId}/anexos`, {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    cache: "no-store",
+    signal,
+  });
+
+  if (!resposta.ok) {
+    const detalhe = (await resposta.text().catch(() => "")).trim();
+    throw new Error(
+      `Não foi possível carregar as evidências da solicitação ${solicitacaoId}${detalhe ? `: ${detalhe}` : "."}`
+    );
+  }
+
+  const dados: unknown = await resposta.json();
+
+  if (!Array.isArray(dados)) {
+    throw new Error("A API retornou um formato inesperado para as evidências.");
+  }
+
+  return dados as AnexoSolicitacao[];
+}
+

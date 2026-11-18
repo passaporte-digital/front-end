@@ -1,4 +1,7 @@
 {
+  "/(aluno)/aluno/minhas-solicitacoes/page": "app/(aluno)/aluno/minhas-solicitacoes/page.js",
   "/(aluno)/aluno/principal/page": "app/(aluno)/aluno/principal/page.js",
+  "/(public)/login/page": "app/(public)/login/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
   "/page": "app/page.js"
 }
