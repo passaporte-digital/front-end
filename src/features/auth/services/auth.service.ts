@@ -1,6 +1,6 @@
 import type { LoginCredentials, AuthResponse, UsuarioAtual } from "../types/auth.types";
 
-const API_BASE = "/api/backend";
+const API_BASE = "http://localhost:8080";
 
 export const authService = {
     async login(credentials: LoginCredentials): Promise<string> {
