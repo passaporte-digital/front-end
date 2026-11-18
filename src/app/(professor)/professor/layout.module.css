@@ -38,6 +38,12 @@
   padding: 10px 12px 8px;
 }
 
+/* A listagem de solicitações usa melhor o espaço interno do cartão. */
+.main:has(:global(.solicitacoes-page)) {
+  padding: 12px;
+  overflow: hidden;
+}
+
 @media (max-width: 760px) {
   .shell {
     height: auto;
