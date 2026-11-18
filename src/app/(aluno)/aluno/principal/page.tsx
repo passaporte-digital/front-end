@@ -12,6 +12,7 @@ import IconeSelecionarMaquina from "@/components/layout/IconeSelecionarMaquina";
 import IconeMapaMaquinas from "@/components/layout/IconeMapaMaquinas";
 import { maquinaService } from "@/features/maquinas/services/maquina-service";
 import type { MaquinaApi } from "@/features/maquinas/services/maquina-service";
+import { listarMinhasSolicitacoes } from "@/features/solicitacoes/solicitacao.service";
 
 // Os status da API são convertidos para os nomes usados pela interface.
 type StatusMaquina = "ATIVA" | "MANUTENCAO" | "PARADA" | "DESCONHECIDO";
@@ -169,6 +170,9 @@ export default function AlunoPrincipalPage() {
     const [detalhesAbertos, setDetalhesAbertos] = useState(false);
     const [carregando, setCarregando] = useState(true);
     const [erro, setErro] = useState<string | null>(null);
+    const [solicitacoesPendentes, setSolicitacoesPendentes] = useState<number | null>(null);
+    const [carregandoSolicitacoes, setCarregandoSolicitacoes] = useState(true);
+    const [erroSolicitacoes, setErroSolicitacoes] = useState<string | null>(null);
 
     const carregarMaquinas = useCallback(async () => {
         setCarregando(true);
@@ -198,6 +202,44 @@ export default function AlunoPrincipalPage() {
     useEffect(() => {
         void carregarMaquinas();
     }, [carregarMaquinas]);
+
+    // Busca somente as solicitações do aluno autenticado e conta as que aguardam análise.
+    useEffect(() => {
+        const controller = new AbortController();
+
+        async function carregarSolicitacoesPendentes() {
+            try {
+                setCarregandoSolicitacoes(true);
+                setErroSolicitacoes(null);
+
+                const solicitacoes = await listarMinhasSolicitacoes(controller.signal);
+                const quantidadePendentes = solicitacoes.filter(
+                    (solicitacao) =>
+                        String(solicitacao.status).trim().toUpperCase() === "EM_ANALISE"
+                ).length;
+
+                setSolicitacoesPendentes(quantidadePendentes);
+            } catch (erroBusca) {
+                if (controller.signal.aborted) return;
+
+                console.error("Erro ao carregar solicitações pendentes:", erroBusca);
+                setSolicitacoesPendentes(null);
+                setErroSolicitacoes(
+                    erroBusca instanceof Error
+                        ? erroBusca.message
+                        : "Não foi possível carregar as solicitações pendentes."
+                );
+            } finally {
+                if (!controller.signal.aborted) {
+                    setCarregandoSolicitacoes(false);
+                }
+            }
+        }
+
+        void carregarSolicitacoesPendentes();
+
+        return () => controller.abort();
+    }, []);
 
     // Fecha o card ampliado com Esc e bloqueia a rolagem do fundo enquanto aberto.
     useEffect(() => {
@@ -233,9 +275,15 @@ export default function AlunoPrincipalPage() {
         },
         {
             titulo: "Solicitações pendentes",
-            // O endpoint /dashboard atual é restrito a PROFESSOR; não usar aqui no perfil ALUNO.
-            valor: "6",
-            descricao: "Aguardando análise",
+            // Conta apenas as solicitações EM_ANALISE do aluno autenticado.
+            valor: carregandoSolicitacoes
+                ? "—"
+                : erroSolicitacoes
+                    ? "—"
+                    : String(solicitacoesPendentes ?? 0),
+            descricao: erroSolicitacoes
+                ? "Indisponível"
+                : "Aguardando análise",
             cor: "blue",
             icone: <IconeSolicitacoesPendentes />,
         },
