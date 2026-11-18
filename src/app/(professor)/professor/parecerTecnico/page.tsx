@@ -17,6 +17,108 @@ export interface SolicitacaoItem {
   status: string;
   prioridade?: string;
   tipoOriginal?: string;
+  atendimentoId?: number | string;
+}
+
+const CATEGORIAS_VALIDAS = new Set([
+  "CORRETIVA",
+  "PREVENTIVA",
+  "PNEUMATICA",
+  "HIDRAULICA",
+  "ELETRICA",
+  "MECANICA",
+  "OUTROS",
+]);
+
+function normalizarCategoria(cat?: string): string {
+  if (!cat) return "OUTROS";
+  const maiusculo = cat.trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  if (CATEGORIAS_VALIDAS.has(maiusculo)) return maiusculo;
+  if (maiusculo.includes("ELETRIC")) return "ELETRICA";
+  if (maiusculo.includes("MECANIC")) return "MECANICA";
+  if (maiusculo.includes("HIDRAULIC")) return "HIDRAULICA";
+  if (maiusculo.includes("PNEUMATIC")) return "PNEUMATICA";
+  if (maiusculo.includes("PREVENTIV")) return "PREVENTIVA";
+  if (maiusculo.includes("CORRETIV")) return "CORRETIVA";
+  return "OUTROS";
+}
+
+function simplificarErroResposta(status: number, corpoTexto: string): string {
+  if (corpoTexto) {
+    try {
+      const json = JSON.parse(corpoTexto);
+      // Erro de campo específico (@Valid)
+      if (json.errors && typeof json.errors === "object") {
+        const primeiroErro = Object.values(json.errors)[0];
+        if (typeof primeiroErro === "string" && primeiroErro.length < 90) {
+          return primeiroErro;
+        }
+      }
+      // Detalhe de negócio curto
+      if (typeof json.detail === "string" && json.detail.trim()) {
+        const det = json.detail.trim();
+        if (
+          !det.includes("JSON parse") &&
+          !det.includes("Cannot deserialize") &&
+          !det.includes("Exception") &&
+          det.length < 100
+        ) {
+          return det;
+        }
+      }
+      if (typeof json.message === "string" && json.message.trim()) {
+        const msg = json.message.trim();
+        if (!msg.includes("Exception") && msg.length < 100) {
+          return msg;
+        }
+      }
+    } catch {
+      if (corpoTexto.length < 90 && !corpoTexto.includes("<html") && !corpoTexto.includes("{")) {
+        return corpoTexto;
+      }
+    }
+  }
+
+  switch (status) {
+    case 400:
+      return "Dados inválidos ou campos obrigatórios não preenchidos.";
+    case 401:
+      return "Sessão expirada. Faça login novamente.";
+    case 403:
+      return "Acesso negado. Apenas professores podem registrar parecer.";
+    case 404:
+      return "Solicitação não encontrada no sistema.";
+    case 409:
+      return "Conflito: A solicitação já foi finalizada ou alterada.";
+    case 500:
+    case 502:
+    case 503:
+      return "Instabilidade temporária no servidor.";
+    default:
+      return `Não foi possível registrar o parecer (Erro ${status}).`;
+  }
+}
+
+function simplificarErroCatch(err: unknown, fallback: string): string {
+  if (err instanceof Error) {
+    const msg = err.message.toLowerCase();
+    if (msg.includes("failed to fetch") || msg.includes("networkerror")) {
+      return "Não foi possível conectar ao servidor. Verifique sua conexão.";
+    }
+    if (msg.includes("401") || msg.includes("sessão") || msg.includes("token")) {
+      return "Sessão expirada. Faça login novamente.";
+    }
+    if (msg.includes("403")) {
+      return "Acesso negado. Apenas professores têm acesso.";
+    }
+    if (msg.includes("500") || msg.includes("502") || msg.includes("503")) {
+      return "Instabilidade temporária no servidor.";
+    }
+    if (err.message.length < 70 && !err.message.includes("{") && !err.message.includes("at ")) {
+      return err.message;
+    }
+  }
+  return fallback;
 }
 
 type TipoFeedback = "feedbackVerde" | "feedbackLaranja" | "feedbackVermelho";
@@ -169,30 +271,37 @@ export default function ParecerTecnicoPage() {
         );
       }
 
-      const mapaResponsaveis = new Map<string, string>();
+      const mapaAtendimentos = new Map<string, { id: number | string; nomeResponsavel: string }>();
       if (resultadoAtendimentos.status === "fulfilled" && Array.isArray(resultadoAtendimentos.value)) {
         for (const a of resultadoAtendimentos.value) {
-          if (a.solicitacaoId) {
-            mapaResponsaveis.set(String(a.solicitacaoId), a.nomeResponsavel);
+          if (a.solicitacaoId && !mapaAtendimentos.has(String(a.solicitacaoId))) {
+            mapaAtendimentos.set(String(a.solicitacaoId), {
+              id: a.id,
+              nomeResponsavel: a.nomeResponsavel,
+            });
           }
         }
       }
 
       const listaApi = resultadoSolicitacoes.value || [];
-      const mapeadas: SolicitacaoItem[] = listaApi.map((s, idx) => ({
-        id: s.id,
-        tipo: s.numero || (s.tipo ? formatarTipo(s.tipo) : `Solicitação ${idx + 1}`),
-        descricao: s.descricao || formatarTipo(s.tipo) || "Sem descrição",
-        data: formatarData(s.criadoEm),
-        responsavel: mapaResponsaveis.get(String(s.id)) || "Não atribuído",
-        status: s.status || "EM_ANALISE",
-        prioridade: s.prioridade || "MEDIA",
-        tipoOriginal: s.tipo || "Geral",
-      }));
+      const mapeadas: SolicitacaoItem[] = listaApi.map((s, idx) => {
+        const atend = mapaAtendimentos.get(String(s.id));
+        return {
+          id: s.id,
+          tipo: s.numero || (s.tipo ? formatarTipo(s.tipo) : `Solicitação ${idx + 1}`),
+          descricao: s.descricao || formatarTipo(s.tipo) || "Sem descrição",
+          data: formatarData(s.criadoEm),
+          responsavel: atend?.nomeResponsavel || "Não atribuído",
+          status: s.status || "EM_ANALISE",
+          prioridade: s.prioridade || "MEDIA",
+          tipoOriginal: s.tipo || "OUTROS",
+          atendimentoId: atend?.id,
+        };
+      });
 
       setSolicitacoes(mapeadas);
     } catch (err) {
-      setErro(err instanceof Error ? err.message : "Erro ao carregar solicitações.");
+      setErro(simplificarErroCatch(err, "Não foi possível carregar as solicitações no momento."));
       setSolicitacoes([]);
     } finally {
       setCarregando(false);
@@ -261,25 +370,32 @@ export default function ParecerTecnicoPage() {
     try {
       const token = authService.getToken();
       const solicitacaoIdNumerico = Number(solicitacaoSelecionada.id);
+      const isOperando = statusMaquina === "OPERANDO";
 
       const payload = {
         solicitacaoId: solicitacaoIdNumerico,
-        dataFim: new Date().toISOString(),
+        dataFim: isOperando ? new Date(Date.now() + 60000).toISOString() : null,
         nomeResponsavel:
           solicitacaoSelecionada.responsavel && solicitacaoSelecionada.responsavel !== "Não atribuído"
             ? solicitacaoSelecionada.responsavel
             : "Professor Responsável",
         prioridade: solicitacaoSelecionada.prioridade || "MEDIA",
-        categoriaTecnica: (solicitacaoSelecionada.tipoOriginal || solicitacaoSelecionada.tipo || "Geral").slice(0, 50),
-        status: "Concluído",
+        categoriaTecnica: normalizarCategoria(solicitacaoSelecionada.tipoOriginal || solicitacaoSelecionada.tipo),
+        status: isOperando ? "CONCLUIDO" : "EM_ANDAMENTO",
         parecerTecnico: parecer.trim(),
         acoesPreventivas: acoesPreventivas.trim(),
         acoesCorretivas: acoesCorretivas.trim(),
         statusMaquina,
       };
 
-      const resposta = await fetch("/api/backend/atendimentos", {
-        method: "POST",
+      const atendimentoId = solicitacaoSelecionada.atendimentoId;
+      const url = atendimentoId
+        ? `/api/backend/atendimentos/${atendimentoId}`
+        : "/api/backend/atendimentos";
+      const method = atendimentoId ? "PUT" : "POST";
+
+      let resposta = await fetch(url, {
+        method,
         headers: {
           "Content-Type": "application/json",
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -287,10 +403,23 @@ export default function ParecerTecnicoPage() {
         body: JSON.stringify(payload),
       });
 
+      if (resposta.status === 404 && method === "PUT") {
+        resposta = await fetch("/api/backend/atendimentos", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          },
+          body: JSON.stringify(payload),
+        });
+      }
+
       if (resposta.status === 201 || (resposta.ok && resposta.status < 300)) {
         setFeedback({
           tipo: "feedbackVerde",
-          texto: "Parecer técnico concluído e gravado com sucesso no banco!",
+          texto: isOperando
+            ? "Parecer técnico concluído com sucesso e máquina liberada!"
+            : "Parecer técnico gravado com sucesso (máquina mantida em andamento).",
         });
         setParecer("");
         setAcoesCorretivas("");
@@ -301,42 +430,18 @@ export default function ParecerTecnicoPage() {
       }
 
       const detalheTexto = (await resposta.text().catch(() => "")).trim();
+      const mensagemCurta = simplificarErroResposta(resposta.status, detalheTexto);
 
-      if (resposta.status === 401) {
-        setFeedback({
-          tipo: "feedbackVermelho",
-          texto: "Erro 401: Sessão expirada ou não autenticado. Faça login novamente.",
-        });
-        return;
-      }
-
-      if (resposta.status === 403) {
-        setFeedback({
-          tipo: "feedbackVermelho",
-          texto: "Erro 403: Acesso negado. Apenas professores podem registrar atendimento.",
-        });
-        return;
-      }
-
-      if (resposta.status >= 500) {
-        setFeedback({
-          tipo: "feedbackVermelho",
-          texto: `Erro ${resposta.status}: Falha interna no servidor do back-end.`,
-        });
-        return;
-      }
-
-      // Erros 400 ou outros avisos de validação
       setFeedback({
-        tipo: "feedbackLaranja",
-        texto: detalheTexto
-          ? `Erro ${resposta.status}: ${detalheTexto}`
-          : `Erro ${resposta.status}: Dados inválidos ao registrar atendimento.`,
+        tipo: resposta.status >= 500 || resposta.status === 401 || resposta.status === 403
+          ? "feedbackVermelho"
+          : "feedbackLaranja",
+        texto: mensagemCurta,
       });
     } catch (err) {
       setFeedback({
         tipo: "feedbackLaranja",
-        texto: err instanceof Error ? err.message : "Falha na comunicação com o servidor.",
+        texto: simplificarErroCatch(err, "Falha de conexão com o servidor."),
       });
     } finally {
       setEnviando(false);
@@ -470,6 +575,7 @@ export default function ParecerTecnicoPage() {
             placeholder="Diagnóstico técnico do problema identificado..."
             value={parecer}
             onChange={(e) => setParecer(e.target.value)}
+            maxLength={600}
           />
         </label>
 
@@ -484,6 +590,7 @@ export default function ParecerTecnicoPage() {
               placeholder="O que foi feito para corrigir..."
               value={acoesCorretivas}
               onChange={(e) => setAcoesCorretivas(e.target.value)}
+              maxLength={200}
             />
           </label>
           <label className={styles.campo}>
@@ -495,6 +602,7 @@ export default function ParecerTecnicoPage() {
               placeholder="Recomendações pra evitar recorrência..."
               value={acoesPreventivas}
               onChange={(e) => setAcoesPreventivas(e.target.value)}
+              maxLength={200}
             />
           </label>
         </div>
