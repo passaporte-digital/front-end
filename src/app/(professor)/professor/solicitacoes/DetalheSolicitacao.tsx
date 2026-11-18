@@ -24,7 +24,9 @@ export default function DetalheSolicitacao({ id }: { id: string }) {
   const router = useRouter();
   const [item, setItem] = useState<SolicitacaoListagem | null>(null);
   const [prioridade, setPrioridade] = useState("");
+  const [prioridadesAbertas, setPrioridadesAbertas] = useState(false);
   const [categoria, setCategoria] = useState("");
+  const [categoriasAbertas, setCategoriasAbertas] = useState(false);
   const [responsavel, setResponsavel] = useState("");
   const [erro, setErro] = useState("");
   const [salvando, setSalvando] = useState(false);
@@ -72,8 +74,58 @@ export default function DetalheSolicitacao({ id }: { id: string }) {
         <article className={styles.formCard}>
           <h2>Encaminhar para a manutenção</h2>
           <div className={styles.campos}>
-            <label>Prioridade<select value={prioridade} onChange={(event) => setPrioridade(event.target.value)}><option value="">Selecione</option>{prioridades.map((v) => <option key={v} value={v}>{rotulo(v)}</option>)}</select></label>
-            <label>Categoria Técnica<select value={categoria} onChange={(event) => setCategoria(event.target.value)}><option value="">Selecione</option>{categorias.map((v) => <option key={v} value={v}>{rotulo(v)}</option>)}</select></label>
+            <div className={styles.campoPrioridade} onBlur={(evento) => {
+              if (!evento.currentTarget.contains(evento.relatedTarget as Node | null)) {
+                setPrioridadesAbertas(false);
+              }
+            }}>
+              <span>Prioridade:</span>
+              <button
+                type="button"
+                className={styles.seletorPrioridade}
+                aria-haspopup="listbox"
+                aria-expanded={prioridadesAbertas}
+                onClick={() => { setPrioridadesAbertas((aberta) => !aberta); setCategoriasAbertas(false); }}
+              >
+                {prioridade ? rotulo(prioridade) : "Selecione"}
+                <span aria-hidden="true">⌄</span>
+              </button>
+              {prioridadesAbertas && <>
+                <button type="button" className={styles.prioridadeBackdrop} aria-label="Fechar opções" onClick={() => { setPrioridadesAbertas(false); setCategoriasAbertas(false); }} />
+                <div className={styles.prioridades} role="listbox" aria-label="Prioridade">
+                {prioridades.map((valor) => (
+                  <button
+                    key={valor}
+                    type="button"
+                    role="option"
+                    aria-selected={prioridade === valor}
+                    className={`${styles.opcaoPrioridade} ${classeDaPrioridade(valor)} ${prioridade === valor ? styles.prioridadeSelecionada : ""}`}
+                    onClick={() => { setPrioridade(valor); setPrioridadesAbertas(false); }}
+                  >
+                    {rotulo(valor)}
+                  </button>
+                ))}
+                </div>
+              </>}
+            </div>
+            <div className={styles.campoCategoria} onBlur={(evento) => {
+              if (!evento.currentTarget.contains(evento.relatedTarget as Node | null)) setCategoriasAbertas(false);
+            }}>
+              <span>Categoria Técnica:</span>
+              <button type="button" className={styles.seletorCategoria} aria-haspopup="listbox" aria-expanded={categoriasAbertas} onClick={() => { setCategoriasAbertas((aberta) => !aberta); setPrioridadesAbertas(false); }}>
+                {categoria ? rotulo(categoria) : "Selecione"}<span aria-hidden="true">⌄</span>
+              </button>
+              {categoriasAbertas && <>
+                <button type="button" className={styles.prioridadeBackdrop} aria-label="Fechar opções" onClick={() => { setCategoriasAbertas(false); setPrioridadesAbertas(false); }} />
+                <div className={styles.menuCategorias} role="listbox" aria-label="Categoria técnica">
+                  {categorias.map((valor) => (
+                    <button key={valor} type="button" role="option" aria-selected={categoria === valor} className={`${styles.opcaoCategoria} ${valor === "OUTROS" ? styles.outrasCategorias : ""} ${categoria === valor ? styles.categoriaSelecionada : ""}`} onClick={() => { setCategoria(valor); setCategoriasAbertas(false); }}>
+                      {rotulo(valor)}
+                    </button>
+                  ))}
+                </div>
+              </>}
+            </div>
             <label>Técnico<input value={responsavel} maxLength={50} onChange={(event) => setResponsavel(event.target.value)} placeholder="Ex.: Ricardo" /></label>
           </div>
           {erro && <p className={styles.erro} role="alert">{erro}</p>}
