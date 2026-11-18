@@ -94,7 +94,7 @@ export default function TelaCadastroMaquina() {
   }
 
   return (
-    <div className={styles.pagina}>
+    <div className={`${styles.pagina} maquinas-cadastro-page`}>
       {/* Cabeçalho */}
       <div className={styles.cabecalho}>
         <h1 className={styles.titulo}>
