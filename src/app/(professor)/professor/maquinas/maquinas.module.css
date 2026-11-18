@@ -8,11 +8,11 @@
 .pagina {
   display: flex;
   flex-direction: column;
-  margin: calc(-1 * clamp(16px, 1.9vw, 30px));
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
   box-sizing: border-box;
-  /* header 8.5dvh + padding do body + rodapé do layout do professor */
-  height: calc(100dvh - 8.5dvh - 108px - 15px);
-  max-height: calc(100dvh - 8.5dvh - 108px - 15px);
   overflow: hidden;
   animation: surgir 420ms cubic-bezier(0.22, 0.9, 0.3, 1) both;
 }
@@ -20,11 +20,14 @@
 /* ---------- faixa de título ---------- */
 
 .faixa {
+  width: 100%;
+  height: 78px;
+  flex: 0 0 78px;
   display: flex;
   align-items: center;
   gap: 0.29vw; /* 3px */
-  min-height: 5.03vw; /* 52px */
-  margin: 0.58vw 1.16vw 0 0.87vw; /* 6px 12px 0 9px */
+  min-height: 78px;
+  margin: 0;
   padding: 0 1.55vw; /* 16px */
   border-radius: 0.39vw; /* 4px */
   background: #c0d7ff;
@@ -49,7 +52,7 @@
 .titulo {
   margin: 0;
   color: #000;
-  font-size: 1.35vw; /* 14px */
+  font-size: clamp(19px, 1.7vw, 23px);
   font-weight: 700;
   line-height: 1.25;
   white-space: nowrap;
@@ -58,7 +61,7 @@
 .subtitulo {
   margin: 0.48vw 0 0; /* 5px */
   color: #181b20;
-  font-size: 0.87vw; /* 9px */
+  font-size: clamp(13px, 1.05vw, 15px);
   font-weight: 400;
   line-height: 1.2;
   white-space: nowrap;
@@ -73,7 +76,7 @@
   flex: 1 1 auto;
   min-height: 0;
   margin-top: 0.87vw; /* 9px */
-  padding: 0 3.58vw 2.9vw; /* 37px / 30px */
+  padding: 0 0 12px;
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -305,13 +308,6 @@
 
 /* ---------- telas menores: prioriza leitura ---------- */
 
-@media (min-width: 1100px) {
-  .pagina {
-    height: calc(100dvh - 8.5dvh - 128px - 22px);
-    max-height: calc(100dvh - 8.5dvh - 128px - 22px);
-  }
-}
-
 @container (max-width: 700px) {
   .pagina {
     height: auto;
@@ -321,8 +317,10 @@
 
   .faixa {
     gap: 8px;
-    min-height: 48px;
-    margin: 8px 8px 0;
+    height: 78px;
+    min-height: 78px;
+    flex-basis: 78px;
+    margin: 0;
     padding: 0 12px;
     border-radius: 6px;
     box-shadow: 0 2px 3px rgba(0, 0, 0, 0.18);
@@ -334,11 +332,11 @@
   }
 
   .titulo {
-    font-size: 16px;
+    font-size: clamp(19px, 1.7vw, 23px);
   }
 
   .subtitulo {
-    font-size: 11px;
+    font-size: clamp(13px, 1.05vw, 15px);
   }
 
   .grade {

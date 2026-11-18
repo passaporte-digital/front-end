@@ -7,14 +7,22 @@
   animation: surgirCadastro 420ms cubic-bezier(0.22, 0.9, 0.3, 1) both;
 }
 .cabecalho {
+  box-sizing: border-box;
+  width: 100%;
+  height: 78px;
+  min-height: 78px;
+  flex: 0 0 78px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   padding: 10px 15px;
   margin-bottom: 18px;
   border-radius: 14px;
   background: #c1d8fc;
   box-shadow: 0 3px 2px #00000040;
 }
-.titulo { margin: 0; font-size: clamp(16px, 1.8cqi, 22px); font-weight: 600; line-height: 1.4; }
-.subtitulo { margin: 2px 0 0 18px; font-size: clamp(10px, 1.1cqi, 13px); }
+.titulo { margin: 0; font-size: clamp(19px, 1.7vw, 23px); font-weight: 600; line-height: 1.4; }
+.subtitulo { margin: 2px 0 0 18px; font-size: clamp(13px, 1.05vw, 15px); }
 .formulario { display: flex; flex: 1; flex-direction: column; gap: clamp(18px, 3vh, 30px); padding: 0 8px; }
 .formulario > div:nth-child(2), .formulario > div:nth-child(3) { display: flex; flex: 1; flex-direction: column; }
 .formulario > div:nth-child(2) { flex-grow: 1.2; }

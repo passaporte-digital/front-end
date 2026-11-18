@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { maquinaService } from "./maquinaService";
 import type { Maquina } from "./maquina";
@@ -154,7 +155,7 @@ export default function MaquinasPage() {
   }, []);
 
   return (
-    <section className={styles.pagina}>
+    <section className={`${styles.pagina} maquinas-lista-page`}>
       <FaixaTitulo />
 
       {erro && (
@@ -200,23 +201,23 @@ export default function MaquinasPage() {
           ))}
         </div>
       )}
-      {maquinaSelecionada && (
+      {maquinaSelecionada && createPortal(
         <div
           className="fixed inset-0 z-[1000] flex items-center justify-center overflow-y-auto bg-black/60 p-4"
           role="presentation"
           onMouseDown={() => setMaquinaSelecionada(null)}
         >
           <section
-            className="relative my-auto max-h-[calc(100dvh-2rem)] w-full max-w-4xl overflow-y-auto rounded-2xl bg-white p-4 shadow-2xl sm:p-6"
+            className="relative my-auto max-h-[calc(100dvh-2rem)] w-full max-w-[860px] overflow-y-auto rounded-[20px] border border-[#d6e4f0] bg-white shadow-2xl"
             role="dialog"
             aria-modal="true"
             aria-label="Detalhes da máquina"
             onMouseDown={(evento) => evento.stopPropagation()}
           >
-            <button type="button" className="absolute right-4 top-3 z-10 text-3xl text-gray-600" aria-label="Fechar detalhes" onClick={() => setMaquinaSelecionada(null)}>×</button>
             <DetalhesMaquinaPage id={maquinaSelecionada} />
           </section>
-        </div>
+        </div>,
+        document.body
       )}
     </section>
   );
