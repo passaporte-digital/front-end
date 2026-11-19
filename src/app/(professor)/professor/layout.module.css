@@ -33,6 +33,29 @@
   container-type: inline-size;
 }
 
+.main:has(:global(.dashboard)) {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #9fc2e4 transparent;
+  scrollbar-gutter: stable;
+}
+
+.main:has(:global(.dashboard))::-webkit-scrollbar {
+  width: 10px;
+}
+
+.main:has(:global(.dashboard))::-webkit-scrollbar-track {
+  margin: 14px 2px;
+  border-radius: 10px;
+  background: transparent;
+}
+
+.main:has(:global(.dashboard))::-webkit-scrollbar-thumb {
+  border: 2px solid #fff;
+  border-radius: 10px;
+  background: #9fc2e4;
+}
+
 .main :global([class*="cabecalho"]),
 .main :global([class*="faixa"]) {
   box-sizing: border-box;

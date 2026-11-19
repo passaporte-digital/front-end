@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import styles from "./Header.module.css";
 import { usePathname } from "next/navigation";
 
-function HeaderConteudo() {
+function HeaderConteudo({ professor }: { professor: boolean }) {
   const pathname = usePathname();
   void pathname;
 
@@ -20,10 +20,10 @@ function HeaderConteudo() {
   );
 }
 
-export default function Header() {
+export default function Header({ professor = false }: { professor?: boolean }) {
   return (
     <Suspense fallback={<header className={styles.header} />}>
-      <HeaderConteudo />
+      <HeaderConteudo professor={professor} />
     </Suspense>
   );
 }

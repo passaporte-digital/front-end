@@ -54,7 +54,7 @@ export default function DashboardProfessor() {
 
       <div className={styles.kpis}>
         <KpiCard
-          titulo="Total de chamados"
+          titulo="Total de chamados em aberto"
           valor={kpis.total}
           fundo="#E3EDFF"
           indice={0}

@@ -5,17 +5,18 @@ import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { authService } from "@/features/auth";
-import styles from "./SidebarProfessor.module.css";
 import IconeSair from "./IconeSair";
+import styles from "./SidebarProfessor.module.css";
 
 const CAMINHOS_ICONE = {
   dashboard: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
   solicitacoes:
-    "M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1Zm-1 2H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2M9 11h6M9 15h6",
-  novaMaquina: "M4 4h16v16H4zM12 8.5v7M8.5 12h7",
-  equipamentos: "M4 5h16v10H4zM9 19h6M12 15v4",
-  historico: "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v5l3 2",
-  parecer: "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6",
+    "M6 3h8l4 4v14H6zM14 3v4h4M9 11h6M9 15h6M9 18h4",
+  novaMaquina: "M8 4h8v3h3v14H5V7h3zM12 10v7M8.5 13.5h7",
+  equipamentos: "M4 20h16M7 20v-5l4-2 1-4 4-3 3 2-2 3-3-1-1 4-4 2v4M15 10l3 4 2-1",
+  historico: "M3 12a9 9 0 1 0 2.64-6.36L3 8M3 3v5h5M12 7v5l3 2",
+  parecer:
+    "M12 3.5l1.4 1.1 1.8-.2.7 1.7 1.7.7-.2 1.8 1.1 1.4-1.1 1.4.2 1.8-1.7.7-.7 1.7-1.8-.2-1.4 1.1-1.4-1.1-1.8.2-.7-1.7-1.7-.7.2-1.8-1.1-1.4 1.1-1.4-.2-1.8 1.7-.7.7-1.7 1.8.2zM12 8.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM5 5l1 .8 1.1-.1.4 1.1 1.1.4-.1 1.1 1 .8-1 .8.1 1.1-1.1.4-.4 1.1-1.1-.1-1 .8-1-.8-1.1.1-.4-1.1-1.1-.4.1-1.1-1-.8 1-.8-.1-1.1 1.1-.4.4-1.1 1.1.1z",
 } as const;
 
 type ItemMenu = {
@@ -114,7 +115,7 @@ function SidebarProfessorConteudo() {
     <aside className={styles.sidebar}>
       <div className={styles.user}>
         <span className={styles.userIcon}>
-          <Icone caminho="M6 3h12v18H6zM9 3v8l3-2 3 2V3M9 17h6" />
+          <Icone caminho="M7 3h12v18H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM11 3v8l3-2 3 2V3M8 17h8" />
         </span>
 
         <div className={styles.userText}>
@@ -147,7 +148,7 @@ function SidebarProfessorConteudo() {
             <Link
               key={item.href}
               href={item.href}
-              className={`${styles.navLink} ${ativo ? styles.active : ""}`}
+              className={`${styles.navLink} ${item.href === "/professor" ? styles.dashboard : ""} ${ativo ? styles.active : ""}`}
               aria-current={ativo ? "page" : undefined}
             >
               <Icone caminho={CAMINHOS_ICONE[item.icone]} />
@@ -161,8 +162,8 @@ function SidebarProfessorConteudo() {
           onClick={() => authService.logout()}
           className={styles.logout}
         >
-          <IconeSair />
-          Sair
+          <IconeSair size={23} />
+          <span>Sair</span>
         </Link>
       </nav>
     </aside>

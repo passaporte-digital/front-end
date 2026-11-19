@@ -24,7 +24,7 @@ export default function ProfessorLayout({ children }: ProfessorLayoutProps) {
         <main className={styles.main}>{children}</main>
       </div>
 
-      <Footer />
+      <Footer professor />
     </div>
   );
 }
