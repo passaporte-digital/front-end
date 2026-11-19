@@ -18,6 +18,10 @@
 .campoData.campoPreenchido input, .campoData:focus-within input { color: #535353; }
 
 .aviso { margin: -5px 4px 10px; color: #6f5600; font-size: 13px; }
+.estadoVazio { display: flex; flex: 1 1 auto; min-height: 260px; flex-direction: column; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; padding: 32px; border: 1px solid #c9dcf5; border-radius: 14px; background: #f5f9ff; text-align: center; }
+.iconeVazio { display: grid; width: 54px; height: 54px; place-items: center; border-radius: 50%; background: #e2f3e6; color: #16833a; font-size: 30px; font-weight: 700; }
+.estadoVazio h2 { margin: 4px 0 0; color: #005dac; font-size: clamp(18px, 1.6vw, 22px); }
+.estadoVazio p { max-width: 520px; margin: 0; color: #626262; font-size: clamp(14px, 1.1vw, 16px); line-height: 1.5; }
 .tabelaArea { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 270px; }
 .rolagem { overflow-x: auto; }
 .tabela { width: 100%; min-width: 650px; border-collapse: separate; border-spacing: 0; table-layout: fixed; }

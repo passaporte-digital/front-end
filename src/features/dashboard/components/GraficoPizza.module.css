@@ -19,7 +19,7 @@
 
 .pizza {
   height: 100%;
-  max-height: 160px;
+  max-height: 190px;
   aspect-ratio: 1;
   border-radius: 50%;
   animation: girar 900ms cubic-bezier(0.22, 0.9, 0.3, 1) both;
@@ -40,7 +40,9 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: clamp(8px, 0.95cqi, 10.5px);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.7;
   color: #111827;
   white-space: nowrap;
   animation: entrar 380ms ease-out both;

@@ -41,10 +41,12 @@ function normalizarStatusSolicitacao(status: string): StatusSolicitacao | string
 
 export function resumirKpis(solicitacoes: readonly Solicitacao[]): ResumoKpis {
   return {
-    total: solicitacoes.length,
+    total: solicitacoes.filter(
+      (solicitacao) => normalizarStatusSolicitacao(solicitacao.status) !== "CANCELADO"
+    ).length,
     emAnalise: contarPorStatus(solicitacoes, "EM_ANALISE"),
     emAtendimento: contarPorStatus(solicitacoes, "EM_MANUTENCAO"),
-    concluidas: contarPorStatus(solicitacoes, "CONCLUIDO"),
+    concluidas: contarPorStatus(solicitacoes, "CONCLUIDA"),
   };
 }
 

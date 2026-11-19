@@ -76,6 +76,9 @@ export default function SolicitacoesPage() {
   const filtradas = useMemo(() => {
     const termo = busca.trim().toLocaleLowerCase("pt-BR");
     return solicitacoes.filter((item) => {
+      const statusNormalizado = normalizar(item.status).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      if (["CONCLUIDO", "CONCLUIDA"].includes(statusNormalizado)) return false;
+
       const responsavel = responsavelPorSolicitacao.get(String(item.id)) ?? "";
       const encontrada = !termo || [item.numero, item.descricao, responsavel].some((valor) => valor.toLocaleLowerCase("pt-BR").includes(termo));
       return encontrada && (!tipo || item.tipo === tipo) && noPeriodo(item.criadoEm, dataInicio, dataFim);
@@ -87,6 +90,16 @@ export default function SolicitacoesPage() {
   const redefinirPagina = (acao: () => void) => { acao(); setPagina(1); };
 
   if (carregando) return <Loading />;
+  if (!erro && solicitacoes.length === 0) {
+    return <section className={`${styles.painel} solicitacoes-page`} aria-labelledby="titulo-solicitacoes">
+      <header className={styles.cabecalho}><svg className={styles.iconeCabecalho} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-4-6Z" /><path d="M14 2v6h4M8 12h8M8 16h8" /></svg><div><h1 id="titulo-solicitacoes">Solicitações</h1><p>Visualize todas as solicitações realizadas no sistema</p></div></header>
+      <div className={styles.estadoVazio} role="status">
+        <span className={styles.iconeVazio} aria-hidden="true">✓</span>
+        <h2>Nenhuma solicitação no momento</h2>
+        <p>Está tudo funcionando! Quando uma nova solicitação for criada, ela aparecerá aqui.</p>
+      </div>
+    </section>;
+  }
   return <section className={`${styles.painel} solicitacoes-page`} aria-labelledby="titulo-solicitacoes">
     <header className={styles.cabecalho}><svg className={styles.iconeCabecalho} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-4-6Z" /><path d="M14 2v6h4M8 12h8M8 16h8" /></svg><div><h1 id="titulo-solicitacoes">Solicitações</h1><p>Visualize todas as solicitações realizadas no sistema</p></div></header>
     {erro ? <div className={styles.mensagemErro} role="alert"><p>{erro}</p><button type="button" onClick={() => void carregar()}>Tentar novamente</button></div> : <>
