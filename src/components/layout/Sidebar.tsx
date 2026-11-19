@@ -7,7 +7,7 @@ import { authService } from "@/features/auth";
 import styles from "./Sidebar.module.css";
 import IconePrincipal from "./IconePrincipal";
 import IconeRegistrarSolicitacao from "./IconeRegistrarSolicitacao";
-import { IconeSolicitacoes } from "./IconeMinhasSolicitacoes";
+import IconeSolicitacoes from "./IconeMinhasSolicitacoes";
 import IconeOlaAluno from "./IconeOlaAluno";
 import IconeSair from "./IconeSair";
 

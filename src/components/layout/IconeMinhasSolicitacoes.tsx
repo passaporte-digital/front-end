@@ -5,7 +5,7 @@ interface IconeSolicitacoesProps {
   color?: string;
 }
 
-export function IconeSolicitacoes({
+export default function IconeSolicitacoes({
   width = 24,
   height = 24,
   color = "#808080",
