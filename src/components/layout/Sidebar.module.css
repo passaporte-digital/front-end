@@ -94,23 +94,23 @@
 .navLink {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 11px;
   min-height: 32px;
   padding: 5px 7px;
   border-radius: 20px;
   color: #929292;
   text-decoration: none;
   font-size: clamp(10px, 19px, 26px);
-  line-height: 1.25;
+  line-height: 1.75;
   box-sizing: border-box;
   font-weight: 600;
 }
 
 
 .navLink svg {
-  width: 40px;
-  height: 40px;
-  flex: 0 0 26px;
+  display: block;
+  flex: 0 0 auto;
+  margin-left: 6px;
 }
 
 
@@ -137,8 +137,9 @@
   border-top: 2px solid #080808;
   color: #075a9c;
   text-decoration: none;
-  font-size: clamp(10px, 19px, 26px);
+  font-size: clamp(10px, 17px, 26px);
   font-weight: 600;
+  justify-self: center;
 }
 
 

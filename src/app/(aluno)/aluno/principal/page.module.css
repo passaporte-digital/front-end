@@ -121,12 +121,12 @@
 
 .mapCard {
   align-self: center;
-  height: 90%;
+  height: 87%;
   padding: 12px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  width: 133%;
+  width: 136%;
 }
 
 .sectionHeader { flex: 0 0 auto; }
@@ -187,8 +187,8 @@
   align-items: center;
   text-align: center;
   position: relative;
-  left: 250px;
-  width: 60%;
+  left: 275px;
+  width: 57%;
 }
 .machineIcon { margin-bottom: 12px; font-size: clamp(30px, 3vw, 42px); line-height: 1; justify-items: center;}
 .detailsCard h2 { margin: 0 0 12px; font-size: clamp(14px, 30px, 32px); font-weight: 600; color: #000000;}
@@ -263,8 +263,8 @@
   grid-template-columns: minmax(0, 345px) minmax(0, 1fr);
   align-items: stretch;
   gap: 28px;
-  width: min(860px, calc(100vw - 48px));
-  min-height: 258px;
+  min-width: 950px;
+  min-height: 280px;
   padding: 14px;
   box-sizing: border-box;
   border: 1px solid #3c83c7;
@@ -298,7 +298,7 @@
   border-radius: 20px;
   background: #c7dcff;
   color: #075a9c;
-  font-size: 13px;
+  font-size: 18px;
   font-weight: 700;
   text-align: center;
 }
@@ -338,15 +338,15 @@
 
 .modalTitleGroup h2 {
   margin: 0;
-  font-size: clamp(16px, 1.35vw, 19px);
-  line-height: 1.2;
-  font-weight: 700;
+  font-size: clamp(16px, 26px, 30px);
+  line-height: 1.0;
+  font-weight: 600;
 }
 
 .modalTitleGroup p {
   margin: 3px 0 0;
   color: #777f89;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.4;
 }
 
@@ -361,8 +361,8 @@
   box-sizing: border-box;
   border: 2px solid currentColor;
   border-radius: 20px;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 17px;
+  font-weight: 600;
   line-height: 1.2;
 }
 
@@ -387,7 +387,7 @@
 .modalType {
   margin: 18px 0 0;
   color: #252525;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -401,8 +401,9 @@
 .modalDescription {
   margin: 0;
   color: #242424;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.65;
+  font-weight: 500;
 }
 
 .modalClose {
