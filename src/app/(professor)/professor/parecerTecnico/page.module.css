@@ -1,34 +1,36 @@
 .painel {
   width: 100%;
   height: 100%;
-  min-height: 100%;
+  min-height: 0;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 0;
+  padding: 15px 0 19px;
   color: #080808;
   font-family: inherit;
 }
 
 .cabecalho {
   box-sizing: border-box;
-  width: 100%;
-  height: 78px;
-  min-height: 78px;
-  flex: 0 0 78px;
+  width: calc(100% - 3px);
+  height: 99px;
+  min-height: 99px;
+  flex: 0 0 99px;
   display: flex;
   align-items: center;
   gap: 10px;
+  margin-left: 7px;
   padding: 8px 16px;
   border-radius: 13px;
-  background: #bfd5f7;
+  background: #c0d7ff;
   box-shadow: 0 2px 2px rgb(0 0 0 / 25%);
   animation: surgir 420ms cubic-bezier(0.22, 0.9, 0.3, 1) both;
 }
 
 .iconeCabecalho {
-  width: 22px;
-  height: 22px;
+  width: 32px;
+  height: 32px;
   flex: 0 0 auto;
 }
 
@@ -39,31 +41,35 @@
 
 .cabecalho h1 {
   margin: 0;
-  font-size: clamp(19px, 1.7vw, 23px);
+  font-size: clamp(20px, 1.7vw, 27px);
   line-height: 1.15;
   font-weight: 700;
 }
 
 .cabecalho p {
   margin: 2px 0 0;
-  font-size: clamp(13px, 1.05vw, 15px);
+  font-size: clamp(14px, 1.05vw, 18px);
   line-height: 1.3;
 }
 
 /* Bloco seletor de solicitação (substitui o antigo bloco fixo de solicitação) */
 .seletorSolicitacao {
-  min-height: 54px;
-  width: 100%;
+  box-sizing: border-box;
+  height: 83px;
+  min-height: 83px;
+  flex: 0 0 83px;
+  width: calc(100% - 77px);
+  margin: 33px 40px 0 37px;
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  padding: 14px 18px;
+  padding: 18px 24px;
   border: 1.5px solid #0068be;
   border-radius: 12px;
-  background: #dfeaff;
+  background: #e3edff;
   color: #6d7179;
   font-family: inherit;
-  font-size: 15px;
+  font-size: 20px;
   cursor: pointer;
   outline: none;
   transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
@@ -82,12 +88,12 @@
 
 .seletorPlaceholder {
   color: #6d7179;
-  font-size: 15px;
+  font-size: 20px;
 }
 
 .seletorSelecionado {
   color: #111;
-  font-size: 15px;
+  font-size: 20px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -96,12 +102,13 @@
 
 .seletorSelecionado strong {
   color: #0068be;
+  font-size: 24px;
   font-weight: 700;
   white-space: nowrap;
 }
 
 .seletorDescricao {
-  color: #333333;
+  color: #666;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -121,56 +128,63 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: clamp(13px, 1.1vw, 15px);
+  font-size: clamp(16px, 1.05vw, 20px);
   font-weight: 700;
 }
 
 .campo svg,
 .statusMaquina svg {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   flex: 0 0 auto;
 }
 
 .campo textarea {
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   width: 100%;
-  min-height: 0;
-  height: auto;
+  min-height: 143px;
+  height: 143px;
   resize: none;
-  padding: 14px 16px;
+  padding: 18px 16px;
   border: 1.5px solid #0068be;
   border-radius: 12px;
-  background: #dfeaff;
+  background: #e3edff;
   color: #222;
   font: inherit;
-  font-size: 15px;
+  font-size: 20px;
   line-height: 1.35;
   outline: none;
 }
 
 .campo textarea::placeholder {
-  color: #6d7179;
+  color: #6f6f6f;
   opacity: 1;
 }
 
 .parecer {
-  flex: 1.15 1 0;
+  flex: 0 0 auto;
+  margin: 28px 40px 0 37px;
   animation: surgir 460ms cubic-bezier(0.22, 0.9, 0.3, 1) 120ms both;
 }
 
 .dupla {
-  flex: 1 1 0;
+  flex: 0 0 auto;
   min-height: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 38px;
+  margin: 42px 40px 0 37px;
   align-items: stretch;
   animation: surgir 480ms cubic-bezier(0.22, 0.9, 0.3, 1) 180ms both;
 }
 
 .dupla .campo {
-  height: 100%;
+  height: auto;
+}
+
+.dupla .campo textarea {
+  min-height: 115px;
+  height: 115px;
 }
 
 .rodape {
@@ -179,26 +193,27 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  margin: 0;
+  margin: 40px 49px 0 37px;
   animation: surgir 500ms cubic-bezier(0.22, 0.9, 0.3, 1) 240ms both;
 }
 
 .statusMaquina {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 11px;
 }
 
 .statusMaquina select {
-  width: min(280px, 100%);
-  height: 56px;
+  box-sizing: border-box;
+  width: min(306px, 100%);
+  height: 74px;
   padding: 0 14px;
   border: 1.5px solid #0068be;
   border-radius: 10px;
-  background: #dfeaff;
+  background: #e3edff;
   color: #111;
   font: inherit;
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -210,11 +225,14 @@
   justify-content: flex-end;
   gap: 16px;
   flex-wrap: wrap;
+  transform: translateY(-13px);
 }
 
 .conclusao button {
-  min-width: 210px;
-  height: 56px;
+  box-sizing: border-box;
+  width: 346px;
+  min-width: 346px;
+  height: 50px;
   padding: 0 28px;
   border: 0;
   border-radius: 999px;
@@ -222,7 +240,7 @@
   box-shadow: 0 2px 2px rgb(0 0 0 / 25%);
   color: #fff;
   font: inherit;
-  font-size: 16px;
+  font-size: 22px;
   font-weight: 700;
   cursor: pointer;
   display: inline-flex;
@@ -407,10 +425,10 @@
   align-items: center;
   justify-content: center;
   margin-left: auto;
-  padding: 4px 12px;
-  border-radius: 6px;
+  padding: 10px 24px;
+  border-radius: 999px;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 20px;
   color: #ffffff !important;
   white-space: nowrap;
   flex-shrink: 0;
@@ -497,12 +515,106 @@
 }
 
 @media (max-width: 800px) {
+  .painel {
+    height: auto;
+    min-height: 100%;
+    gap: 14px;
+    padding: 0;
+  }
+
+  .cabecalho {
+    width: 100%;
+    height: 78px;
+    min-height: 78px;
+    flex-basis: 78px;
+    margin: 0;
+  }
+
+  .iconeCabecalho {
+    width: 22px;
+    height: 22px;
+  }
+
+  .cabecalho h1 {
+    font-size: clamp(19px, 1.7vw, 23px);
+  }
+
+  .cabecalho p {
+    font-size: clamp(13px, 1.05vw, 15px);
+  }
+
+  .seletorSolicitacao {
+    width: 100%;
+    height: auto;
+    min-height: 54px;
+    flex-basis: auto;
+    margin: 0;
+    padding: 14px 18px;
+    font-size: 15px;
+  }
+
+  .seletorPlaceholder,
+  .seletorSelecionado {
+    font-size: 15px;
+  }
+
+  .seletorSelecionado strong,
+  .badgeStatusPequeno {
+    font-size: 13px;
+  }
+
+  .campo > span,
+  .statusMaquina > span {
+    font-size: 15px;
+  }
+
+  .campo svg,
+  .statusMaquina svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .campo textarea,
+  .dupla .campo textarea {
+    height: 160px;
+    min-height: 140px;
+    font-size: 15px;
+  }
+
+  .parecer,
+  .dupla,
+  .rodape {
+    margin: 0;
+  }
+
   .dupla {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .rodape {
     flex-wrap: wrap;
+  }
+
+  .statusMaquina {
+    gap: 6px;
+  }
+
+  .statusMaquina select {
+    width: min(280px, 100%);
+    height: 56px;
+    font-size: 16px;
+  }
+
+  .conclusao {
+    transform: none;
+  }
+
+  .conclusao button {
+    width: auto;
+    min-width: 210px;
+    height: 56px;
+    font-size: 16px;
   }
 
   .modalTabelaCabecalho,
