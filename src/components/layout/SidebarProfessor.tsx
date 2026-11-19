@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { authService } from "@/features/auth";
 import styles from "./SidebarProfessor.module.css";
+import IconeSair from "./IconeSair";
 
 const CAMINHOS_ICONE = {
   dashboard: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
@@ -160,7 +161,8 @@ function SidebarProfessorConteudo() {
           onClick={() => authService.logout()}
           className={styles.logout}
         >
-          ↪ Sair
+          <IconeSair />
+          Sair
         </Link>
       </nav>
     </aside>

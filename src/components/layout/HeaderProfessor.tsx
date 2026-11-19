@@ -2,10 +2,10 @@
 import Link from "next/link";
 
 import { Suspense } from "react";
-import styles from "./Header.module.css";
+import styles from "./HeaderProfessor.module.css";
 import { usePathname } from "next/navigation";
 
-function HeaderConteudo() {
+function HeaderConteudoProfessor() {
   const pathname = usePathname();
   void pathname;
 
@@ -14,17 +14,16 @@ function HeaderConteudo() {
       <div className={styles.logo}></div>
 
       <div className={styles.headerActions}>
-        <button className={styles.settings} type="button" aria-label="Configurações"></button>
         <Link href="/professor/perfil" className={styles.profile} role="button" aria-label="Perfil"></Link>
       </div>
     </header>
   );
 }
 
-export default function Header() {
+export default function HeaderProfessor() {
   return (
     <Suspense fallback={<header className={styles.header} />}>
-      <HeaderConteudo />
+      <HeaderConteudoProfessor />
     </Suspense>
   );
 }

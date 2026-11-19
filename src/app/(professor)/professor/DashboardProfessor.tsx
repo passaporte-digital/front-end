@@ -60,6 +60,7 @@ export default function DashboardProfessor() {
           indice={0}
           icone="chamados"
           unidade="chamados"
+          imagem="/images/ok_document.png"
         />
         <KpiCard
           titulo="Solicitações em Análise"
@@ -68,6 +69,7 @@ export default function DashboardProfessor() {
           indice={1}
           icone="analise"
           unidade="solicitações"
+          imagem="/images/pending_document.png"
         />
         <KpiCard
           titulo="Solicitações em Atendimento"
@@ -76,6 +78,7 @@ export default function DashboardProfessor() {
           indice={2}
           icone="atendimento"
           unidade="solicitações"
+          imagem="/images/orange_clock.png"
         />
         <KpiCard
           titulo="Solicitações Concluídas"
@@ -84,6 +87,7 @@ export default function DashboardProfessor() {
           indice={3}
           icone="concluida"
           unidade="solicitações"
+          imagem="/images/green_ok.png"
         />
       </div>
 
