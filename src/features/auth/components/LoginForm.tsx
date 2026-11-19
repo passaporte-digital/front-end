@@ -137,14 +137,6 @@ export function LoginForm() {
                             Lembrar meu acesso
                         </span>
                     </label>
-
-
-                    <Link
-                        href="#"
-                        className="text-xs md:text-sm font-medium text-[#00579D] hover:underline"
-                    >
-                        Esqueci minha senha
-                    </Link>
                 </div>
 
 
