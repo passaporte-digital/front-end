@@ -1,13 +1,16 @@
 import type { MaquinaDetalhes } from "./maquina";
 import { getToken } from "./auth";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
+const API_BASE = "/api/backend";
 
 function authHeaders(): HeadersInit {
   const token = getToken();
+  if (!token) {
+    throw new Error("Sessão expirada. Faça login novamente.");
+  }
   return {
     "Content-Type": "application/json",
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    Authorization: `Bearer ${token}`,
   };
 }
 

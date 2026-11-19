@@ -1,19 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { maquinaService } from "./maquinaService";
-import { USAR_DADOS_DEMO, listarMaquinasDemo } from "./dadosDemo";
 import type { Maquina } from "./maquina";
 import { FaixaTitulo } from "./FaixaTitulo";
+import DetalhesMaquinaPage from "./[id]/page";
 import styles from "./maquinas.module.css";
 
 const IMAGEM_FALLBACK = "/images/maquinas/sem-imagem.svg";
 
-/** Fonte única da listagem: demo ou API, conforme a flag em `dadosDemo.ts`. */
+/** Carrega somente as máquinas cadastradas na API. */
 async function carregarMaquinas(): Promise<Maquina[]> {
-  if (USAR_DADOS_DEMO) return listarMaquinasDemo();
   return maquinaService.listarMaquinas();
 }
 
@@ -37,7 +36,7 @@ function obterStatus(status?: string | null): StatusCard {
   return { rotulo: "Operacional", classe: styles.seloOperacional };
 }
 
-function CardMaquina({ maquina }: { maquina: Maquina }) {
+function CardMaquina({ maquina, aoAbrir }: { maquina: Maquina; aoAbrir: (id: number | string) => void }) {
   const [imgSrc, setImgSrc] = useState(
     maquina.urlFoto || maquina.url_foto || IMAGEM_FALLBACK
   );
@@ -85,12 +84,13 @@ function CardMaquina({ maquina }: { maquina: Maquina }) {
           <span>{ultimaManutencao}</span>
         </div>
 
-        <Link
-          href={`/professor/maquinas/${maquina.id}`}
+        <button
+          type="button"
+          onClick={() => aoAbrir(maquina.id)}
           className={styles.botao}
         >
           Ver Detalhes
-        </Link>
+        </button>
       </div>
     </article>
   );
@@ -100,52 +100,62 @@ export default function MaquinasPage() {
   const [maquinas, setMaquinas] = useState<Maquina[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
+  const [maquinaSelecionada, setMaquinaSelecionada] = useState<string | null>(null);
 
-  async function buscarMaquinas() {
+  async function buscarMaquinas(sinal?: { cancelado: boolean }) {
     setCarregando(true);
     setErro(null);
-    try {
-      const dados = await carregarMaquinas();
-      setMaquinas(dados);
-    } catch (e) {
-      setErro(
-        e instanceof Error
-          ? e.message
-          : "Erro ao conectar à API (http://localhost:8080/maquinas)"
-      );
-      setMaquinas([]);
-    } finally {
-      setCarregando(false);
+
+    const maxTentativas = 3;
+
+    for (let tentativa = 1; tentativa <= maxTentativas; tentativa += 1) {
+      try {
+        const dados = await carregarMaquinas();
+        if (sinal?.cancelado) return;
+        setMaquinas(dados);
+        setErro(null);
+        setCarregando(false);
+        return;
+      } catch (e) {
+        const mensagem =
+          e instanceof Error
+            ? e.message
+            : "Erro ao conectar à API (http://localhost:8080/maquinas)";
+        const podeRepetir =
+          tentativa < maxTentativas &&
+          (mensagem.includes("401") || mensagem.includes("Sessão"));
+
+        if (podeRepetir) {
+          await new Promise((resolver) => {
+            window.setTimeout(resolver, 120 * tentativa);
+          });
+          continue;
+        }
+
+        if (sinal?.cancelado) return;
+        setErro(mensagem);
+        setMaquinas([]);
+        setCarregando(false);
+        return;
+      }
     }
   }
 
   useEffect(() => {
-    let cancelado = false;
+    const sinal = { cancelado: false };
 
-    carregarMaquinas()
-      .then((dados) => {
-        if (!cancelado) setMaquinas(dados);
-      })
-      .catch((e: unknown) => {
-        if (cancelado) return;
-        setErro(
-          e instanceof Error
-            ? e.message
-            : "Erro ao conectar à API (http://localhost:8080/maquinas)"
-        );
-        setMaquinas([]);
-      })
-      .finally(() => {
-        if (!cancelado) setCarregando(false);
-      });
+    async function carregar() {
+      await buscarMaquinas(sinal);
+    }
 
+    void carregar();
     return () => {
-      cancelado = true;
+      sinal.cancelado = true;
     };
   }, []);
 
   return (
-    <section className={styles.pagina}>
+    <section className={`${styles.pagina} maquinas-lista-page`}>
       <FaixaTitulo />
 
       {erro && (
@@ -156,7 +166,7 @@ export default function MaquinasPage() {
           <button
             type="button"
             className={styles.avisoBotao}
-            onClick={buscarMaquinas}
+            onClick={() => void buscarMaquinas()}
           >
             Tentar novamente
           </button>
@@ -187,9 +197,27 @@ export default function MaquinasPage() {
       ) : (
         <div className={styles.grade}>
           {maquinas.map((maquina) => (
-            <CardMaquina key={maquina.id} maquina={maquina} />
+            <CardMaquina key={maquina.id} maquina={maquina} aoAbrir={(id) => setMaquinaSelecionada(String(id))} />
           ))}
         </div>
+      )}
+      {maquinaSelecionada && createPortal(
+        <div
+          className="fixed inset-0 z-[1000] flex items-center justify-center overflow-y-auto bg-black/60 p-4"
+          role="presentation"
+          onMouseDown={() => setMaquinaSelecionada(null)}
+        >
+          <section
+            className="relative my-auto max-h-[calc(100dvh-2rem)] w-full max-w-[860px] overflow-y-auto rounded-[20px] border border-[#d6e4f0] bg-white shadow-2xl"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Detalhes da máquina"
+            onMouseDown={(evento) => evento.stopPropagation()}
+          >
+            <DetalhesMaquinaPage id={maquinaSelecionada} />
+          </section>
+        </div>,
+        document.body
       )}
     </section>
   );

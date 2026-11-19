@@ -1,6 +1,6 @@
 import type { LoginCredentials, AuthResponse, UsuarioAtual } from "../types/auth.types";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
+const API_BASE = "http://localhost:8080";
 
 export const authService = {
     async login(credentials: LoginCredentials): Promise<string> {
@@ -45,7 +45,7 @@ export const authService = {
                 (obj.data as Record<string, unknown> | undefined)?.token) as string | undefined;
         }
 
-        if (!token) {
+        if (typeof token !== "string" || !token.trim()) {
             throw new Error("A API respondeu com sucesso (200), mas não retornou o token esperado no corpo.");
         }
 
@@ -54,6 +54,8 @@ export const authService = {
 
     saveToken(token: string, persist: boolean): void {
         if (typeof window === "undefined") return;
+        localStorage.removeItem("token");
+        sessionStorage.removeItem("token");
         const storage = persist ? localStorage : sessionStorage;
         storage.setItem("token", token);
     },
@@ -75,7 +77,11 @@ export const authService = {
             throw new Error(`Erro ${response.status}: não foi possível carregar o usuário logado.`);
         }
 
-        return (await response.json()) as UsuarioAtual;
+        const usuario: UsuarioAtual = await response.json();
+        if (!usuario || (usuario.role !== "ALUNO" && usuario.role !== "PROFESSOR")) {
+            throw new Error("Não foi possível identificar seu perfil de acesso. Tente novamente.");
+        }
+        return usuario;
     },
 
     logout(): void {

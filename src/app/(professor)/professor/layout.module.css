@@ -1,23 +1,77 @@
 .shell {
-  width: 100%; height: 100dvh; min-height: 420px; display: flex;
-  flex-direction: column; overflow: hidden; background: #005eb8;
+  width: 100%;
+  height: 100dvh;
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #0860b8;
 }
-.body { flex: 1; min-height: 0; display: grid; grid-template-columns: 16.4% minmax(0, 1fr); gap: 2.3%; padding: 15px 2.1% 0 2.3%; }
-.main { min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: white; border-radius: 11px; padding: clamp(16px, 1.9vw, 30px); scrollbar-width: thin; scrollbar-color: #9fc2e4 transparent; container-type: inline-size; }
-.shell > header { flex: 0 0 8.5dvh; height: 8.5dvh; min-height: 38px; padding: 0 3.3% 0 2.3%; background: #c1d8fc; }
-.shell > header > div:first-child { width: 35px; height: 35px; }
-.shell > header > div:last-child { gap: 10px; }
-.shell > header button { width: 17px; height: 17px; background-color: transparent; }
-.shell > footer { position: relative; display: flex; align-items: flex-end; gap: 12px; flex: 0 0 58px; height: 58px; padding: 0 6px 7px; font-size: clamp(6px, .8vw, 10px); }
-.shell > footer > div:first-child { gap: 3px; }
-.shell > footer > div:first-child > span:first-child { width: 29px; height: 10px; }
-.shell > footer > div:first-child > span:last-child { width: 12px; height: 10px; }
-.shell > footer > div:nth-child(3) { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); gap: 22px; align-items: flex-start; }
-.shell > footer section { gap: 3px; }
-.shell > footer section > span { width: 54px; height: 20px; }
-.shell > footer section:last-child > span { width: 23px; height: 20px; }
-.shell > footer section > div { gap: 5px; }
-.shell > footer section > div > span { width: 8px; height: 8px; }
-.shell > footer > span:last-child { margin-left: auto; font-size: clamp(5px, .7vw, 9px); }
-@media (min-width: 1100px) { .body { padding-top: 22px; } .shell > header > div:first-child { width: 49px; height: 49px; } .shell > header button { width: 24px; height: 24px; } .shell > footer { flex-basis: 78px; height: 78px; } }
-@media (max-width: 600px) { .shell { height: auto; min-height: 100dvh; overflow: visible; } .body { display: flex; flex-direction: column; padding: 14px; gap: 14px; } .main { min-height: 360px; overflow: visible; } .shell > footer { flex-wrap: wrap; justify-content: center; align-content: flex-end; height: auto; min-height: 100px; padding: 55px 12px 12px; gap: 6px; } .shell > footer > span:last-child { width: 100%; margin-left: 0; text-align: center; font-size: 8px; } }
+
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: clamp(170px, 15.6vw, 300px) minmax(0, 1fr);
+  gap: clamp(24px, 2.2vw, 40px);
+  padding: clamp(20px, 1.8vw, 36px) clamp(24px, 2.2vw, 46px) 0 clamp(30px, 2.75vw, 50px);
+  box-sizing: border-box;
+}
+
+.main {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: clamp(18px, 25px, 26px);
+  padding: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #9fc2e4 transparent;
+  scrollbar-gutter: stable;
+  container-type: inline-size;
+}
+
+.main :global([class*="cabecalho"]),
+.main :global([class*="faixa"]) {
+  box-sizing: border-box;
+  width: 100%;
+  height: 78px;
+  min-height: 78px;
+  max-height: 78px;
+  flex: 0 0 78px;
+}
+
+@media (min-width: 761px) {
+  .main:has(:global(.maquinas-lista-page)) {
+    overflow: hidden;
+  }
+}
+
+/* A listagem de solicitações usa melhor o espaço interno do cartão. */
+.main:has(:global(.solicitacoes-page)) {
+  padding: 12px;
+  overflow: hidden;
+}
+
+@media (max-width: 760px) {
+  .shell {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+    gap: 18px;
+  }
+
+  .main {
+    min-height: 650px;
+    padding: 12px;
+    overflow: visible;
+  }
+}

@@ -3,7 +3,7 @@ import styles from "./maquinas.module.css";
 
 export default function Loading() {
   return (
-    <section className={styles.pagina}>
+    <section className={`${styles.pagina} maquinas-lista-page`}>
       <FaixaTitulo />
 
       <div

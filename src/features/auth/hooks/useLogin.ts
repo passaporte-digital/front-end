@@ -6,12 +6,8 @@ import { authService } from "../services/auth.service";
 
 // Define a tela inicial de acordo com o perfil do usuário autenticado
 async function obterRotaInicial(): Promise<string> {
-    try {
-        const usuario = await authService.obterUsuarioAtual();
-        return usuario.role === "PROFESSOR" ? "/professor" : "/aluno/principal";
-    } catch {
-        return "/aluno/principal";
-    }
+    const usuario = await authService.obterUsuarioAtual();
+    return usuario.role === "PROFESSOR" ? "/professor" : "/aluno/principal";
 }
 
 export function useLogin() {
@@ -31,10 +27,11 @@ export function useLogin() {
         try {
             const token = await authService.login({ email, senha });
             authService.saveToken(token, lembrarAcesso);
-            router.push(await obterRotaInicial());
+            router.replace(await obterRotaInicial());
         } catch (err: unknown) {
+            authService.logout();
             if (err instanceof TypeError && err.message.toLowerCase().includes("fetch")) {
-                setErro("Erro de conexão (Failed to fetch). Verificar se o backend está rodando na porta 8080 e se o CORS está liberado.");
+                setErro("Não foi possível conectar ao servidor. Tente novamente em alguns instantes.");
             } else if (err instanceof Error) {
                 setErro(err.message);
             } else {

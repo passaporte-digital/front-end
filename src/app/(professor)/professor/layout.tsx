@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Suspense } from "react";
 
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -13,7 +14,9 @@ type ProfessorLayoutProps = {
 export default function ProfessorLayout({ children }: ProfessorLayoutProps) {
   return (
     <div className={styles.shell}>
-      <Header />
+      <Suspense fallback={<div className="h-16" />}>
+        <Header />
+      </Suspense>
 
       <div className={styles.body}>
         <SidebarProfessor />

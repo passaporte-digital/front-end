@@ -1,0 +1,592 @@
+"use client";
+
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { createPortal } from "react-dom";
+import styles from "./page.module.css";
+import {
+  listarAnexosSolicitacao,
+  listarMinhasSolicitacoes,
+} from "@/features/solicitacoes";
+import type { AnexoSolicitacao, Solicitacao } from "@/features/solicitacoes";
+import IconeSolicitacoes from "@/components/layout/IconeMinhasSolicitacoes";
+import IconeSetaDireita from "@/components/layout/IconeSetaDireita";
+import { IconeSetaEsquerda } from "@/components/layout/IconeSetaEsquerda";
+
+const ITENS_POR_PAGINA = 4;
+
+const TIPOS_SOLICITACAO = [
+  "PREVENTIVA",
+  "CORRETIVA",
+  "PNEUMATICA",
+  "HIDRAULICA",
+  "ELETRICA",
+  "MECANICA",
+  "OUTROS",
+] as const;
+
+type StatusVisual = {
+  rotulo: string;
+  classe: string;
+};
+
+function normalizar(valor: string | null | undefined): string {
+  return (valor ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toLocaleUpperCase("pt-BR")
+    .replace(/[\s-]+/g, "_");
+}
+
+function formatarTipo(tipo: string | null | undefined): string {
+  const nomes: Record<string, string> = {
+    PREVENTIVA: "Manutenção preventiva",
+    CORRETIVA: "Manutenção corretiva",
+    PNEUMATICA: "Pneumática",
+    HIDRAULICA: "Hidráulica",
+    ELETRICA: "Elétrica",
+    MECANICA: "Mecânica",
+    OUTROS: "Outros",
+  };
+
+  return nomes[normalizar(tipo)] ?? tipo ?? "Não informado";
+}
+
+function obterStatus(status: string | null | undefined): StatusVisual {
+  switch (normalizar(status)) {
+    case "EM_ANALISE":
+      return { rotulo: "Em Análise", classe: styles.statusAnalise };
+    case "EM_MANUTENCAO":
+      return { rotulo: "Em Manutenção", classe: styles.statusManutencao };
+    case "CONCLUIDA":
+    case "CONCLUIDO":
+      return { rotulo: "Concluída", classe: styles.statusConcluido };
+    case "CANCELADO":
+    case "CANCELADA":
+      return { rotulo: "Cancelada", classe: styles.statusCancelado };
+    default:
+      return { rotulo: status || "Não informado", classe: styles.statusPadrao };
+  }
+}
+
+function formatarData(data: string | null | undefined, anoCompleto = false): string {
+  if (!data) return "Data não informada";
+
+  // O back-end envia LocalDateTime sem fuso; o navegador interpreta no horário local.
+  const valor = new Date(data);
+  if (Number.isNaN(valor.getTime())) return "Data não informada";
+
+  return valor.toLocaleString("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: anoCompleto ? "numeric" : "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+function estaNoPeriodo(data: string, inicio: string, fim: string): boolean {
+  if (!inicio && !fim) return true;
+
+  const valor = new Date(data);
+  if (Number.isNaN(valor.getTime())) return false;
+
+  const dataInicial = inicio ? new Date(`${inicio}T00:00:00`) : null;
+  const dataFinal = fim ? new Date(`${fim}T23:59:59.999`) : null;
+
+  return (!dataInicial || valor >= dataInicial) && (!dataFinal || valor <= dataFinal);
+}
+
+function gerarPaginas(total: number, atual: number): Array<number | "..."> {
+  if (total <= 4) {
+    return Array.from({ length: total }, (_, indice) => indice + 1);
+  }
+
+  const numeros = new Set<number>([1, total, atual]);
+  if (atual > 2) numeros.add(atual - 1);
+  if (atual < total - 1) numeros.add(atual + 1);
+
+  const ordenados = Array.from(numeros).sort((a, b) => a - b);
+  const resultado: Array<number | "..."> = [];
+
+  ordenados.forEach((numero, indice) => {
+    if (indice > 0 && numero - ordenados[indice - 1] > 1) {
+      resultado.push("...");
+    }
+    resultado.push(numero);
+  });
+
+  return resultado;
+}
+
+function mensagemErro(erro: unknown): string {
+  return erro instanceof Error
+    ? erro.message
+    : "Não foi possível carregar suas solicitações. Tente novamente.";
+}
+
+function IconeDocumento() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <path d="M6 2.8h9l4 4V21H6a1.5 1.5 0 0 1-1.5-1.5V4.3A1.5 1.5 0 0 1 6 2.8Z" />
+      <path d="M14.5 3v4.5H19M8 12h8M8 15.5h8M8 19h5" />
+    </svg>
+  );
+}
+
+function IconeStatus({ status }: { status: string | null | undefined }) {
+  switch (normalizar(status)) {
+    case "CONCLUIDA":
+    case "CONCLUIDO":
+      return <span aria-hidden="true">✓</span>;
+    case "CANCELADA":
+    case "CANCELADO":
+      return <span aria-hidden="true">×</span>;
+    case "EM_MANUTENCAO":
+      return <span aria-hidden="true">⚒</span>;
+    default:
+      return <span aria-hidden="true">◷</span>;
+  }
+}
+
+function eImagem(url: string): boolean {
+  return /\.(png|jpe?g|gif|webp|bmp|svg)(\?.*)?$/i.test(url);
+}
+
+export default function MinhasSolicitacoesPage() {
+  const [solicitacoes, setSolicitacoes] = useState<Solicitacao[]>([]);
+  const [carregando, setCarregando] = useState(true);
+  const [erro, setErro] = useState<string | null>(null);
+  const [busca, setBusca] = useState("");
+  const [dataInicio, setDataInicio] = useState("");
+  const [dataFinal, setDataFinal] = useState("");
+  const [tipoSelecionado, setTipoSelecionado] = useState("");
+  const [pagina, setPagina] = useState(1);
+
+  const [solicitacaoAberta, setSolicitacaoAberta] = useState<Solicitacao | null>(null);
+  const [anexosCard, setAnexosCard] = useState<AnexoSolicitacao[]>([]);
+  const [carregandoAnexos, setCarregandoAnexos] = useState(false);
+  const [erroAnexos, setErroAnexos] = useState<string | null>(null);
+  const [montado, setMontado] = useState(false);
+
+  const cardRef = useRef<HTMLElement | null>(null);
+
+  const carregarSolicitacoes = useCallback(async (signal?: AbortSignal) => {
+    setCarregando(true);
+    setErro(null);
+
+    try {
+      const dados = await listarMinhasSolicitacoes(signal);
+      const ordenadas = [...dados].sort(
+        (a, b) => new Date(b.criadoEm).getTime() - new Date(a.criadoEm).getTime()
+      );
+      if (!signal?.aborted) setSolicitacoes(ordenadas);
+    } catch (erroBusca) {
+      if (erroBusca instanceof Error && erroBusca.name === "AbortError") return;
+      setErro(mensagemErro(erroBusca));
+      setSolicitacoes([]);
+    } finally {
+      if (!signal?.aborted) setCarregando(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    setMontado(true);
+    const controller = new AbortController();
+    void carregarSolicitacoes(controller.signal);
+    return () => controller.abort();
+  }, [carregarSolicitacoes]);
+
+  const filtradas = useMemo(() => {
+    const termo = busca.trim().toLocaleLowerCase("pt-BR");
+
+    return solicitacoes.filter((item) => {
+      const responsavel = item.nomeResponsavel ?? "";
+      const camposBusca = [
+        item.numero,
+        item.descricao,
+        responsavel,
+        item.nomeMaquina,
+        String(item.maquinaId),
+        formatarTipo(item.tipo),
+      ];
+
+      const correspondeBusca =
+        !termo ||
+        camposBusca.some((campo) =>
+          String(campo ?? "").toLocaleLowerCase("pt-BR").includes(termo)
+        );
+
+      const correspondeTipo = !tipoSelecionado || normalizar(item.tipo) === tipoSelecionado;
+      const correspondeData = estaNoPeriodo(item.criadoEm, dataInicio, dataFinal);
+
+      return correspondeBusca && correspondeTipo && correspondeData;
+    });
+  }, [busca, dataFinal, dataInicio, solicitacoes, tipoSelecionado]);
+
+  const totalPaginas = Math.max(1, Math.ceil(filtradas.length / ITENS_POR_PAGINA));
+  const paginaAtual = Math.min(pagina, totalPaginas);
+  const inicioLista = (paginaAtual - 1) * ITENS_POR_PAGINA;
+  const exibidas = filtradas.slice(inicioLista, inicioLista + ITENS_POR_PAGINA);
+  const paginasVisiveis = gerarPaginas(totalPaginas, paginaAtual);
+
+  const idSolicitacaoAberta = solicitacaoAberta?.id ?? null;
+
+  useEffect(() => {
+    if (idSolicitacaoAberta === null) {
+      setAnexosCard([]);
+      setErroAnexos(null);
+      setCarregandoAnexos(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    setAnexosCard([]);
+    setErroAnexos(null);
+    setCarregandoAnexos(true);
+
+    listarAnexosSolicitacao(idSolicitacaoAberta, controller.signal)
+      .then((dados) => {
+        if (!controller.signal.aborted) setAnexosCard(dados);
+      })
+      .catch((erroAnexo: unknown) => {
+        if (erroAnexo instanceof Error && erroAnexo.name === "AbortError") return;
+        if (!controller.signal.aborted) {
+          setErroAnexos("Não foi possível carregar as evidências desta solicitação.");
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setCarregandoAnexos(false);
+      });
+
+    return () => controller.abort();
+  }, [idSolicitacaoAberta]);
+
+  useEffect(() => {
+    if (idSolicitacaoAberta === null) return;
+
+    function fecharComEsc(evento: KeyboardEvent) {
+      if (evento.key === "Escape") setSolicitacaoAberta(null);
+    }
+
+    const overflowAnterior = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", fecharComEsc);
+
+    return () => {
+      document.body.style.overflow = overflowAnterior;
+      document.removeEventListener("keydown", fecharComEsc);
+    };
+  }, [idSolicitacaoAberta]);
+
+  function fecharCard() {
+    setSolicitacaoAberta(null);
+  }
+
+  function abrirCard(item: Solicitacao) {
+    if (String(solicitacaoAberta?.id ?? "") === String(item.id)) {
+      fecharCard();
+      return;
+    }
+
+    setSolicitacaoAberta(item);
+  }
+
+  function atualizarFiltro(acao: () => void) {
+    acao();
+    setPagina(1);
+    fecharCard();
+  }
+
+  const primeiroRegistro = filtradas.length === 0 ? 0 : inicioLista + 1;
+  const ultimoRegistro = Math.min(inicioLista + ITENS_POR_PAGINA, filtradas.length);
+
+  function renderizarCardFlutuante() {
+    if (!solicitacaoAberta) return null;
+
+    const status = obterStatus(solicitacaoAberta.status);
+    const numero = solicitacaoAberta.numero?.trim() || String(solicitacaoAberta.id);
+    const nomeMaquina = solicitacaoAberta.nomeMaquina?.trim()
+      || `Máquina #${solicitacaoAberta.maquinaId}`;
+    const detalheCancelamento = solicitacaoAberta.motivoCancelamento?.trim();
+    const solucao = (
+      solicitacaoAberta.solucaoAplicada || solicitacaoAberta.parecerTecnico || ""
+    ).trim();
+    const statusNormalizado = normalizar(solicitacaoAberta.status);
+    const mostrarMotivo = statusNormalizado === "CANCELADA" || statusNormalizado === "CANCELADO";
+    const mostrarSolucao = statusNormalizado === "CONCLUIDA" || statusNormalizado === "CONCLUIDO";
+
+    return createPortal(
+      <div
+        className={styles.overlayCard}
+        onClick={fecharCard}
+        role="presentation"
+      >
+        <section
+          id="card-solicitacao-flutuante"
+          className={styles.cardFlutuante}
+          ref={cardRef}
+          onClick={(evento) => evento.stopPropagation()}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="titulo-card-solicitacao"
+          aria-describedby="descricao-card-solicitacao"
+        >
+          <header className={styles.cardCabecalho}>
+            <div className={styles.tituloCard}>
+              <span className={styles.iconeCard}><IconeDocumento /></span>
+              <h2 id="titulo-card-solicitacao">Solicitação #{numero}</h2>
+            </div>
+            <div className={styles.acoesCabecalhoCard}>
+              <span className={`${styles.badgeCard} ${status.classe}`}>
+                <IconeStatus status={solicitacaoAberta.status} />
+                {status.rotulo}
+              </span>
+            </div>
+          </header>
+
+          <div className={styles.corpoCard}>
+            <div className={styles.informacoesCard}>
+              <div className={styles.metadadosCard}>
+                <div className={styles.metadado}>
+                  <span className={styles.rotuloMeta}>Máquina</span>
+                  <strong>{nomeMaquina}</strong>
+                </div>
+                <div className={styles.metadado}>
+                  <span className={styles.rotuloMeta}>Data da solicitação</span>
+                  <strong>{formatarData(solicitacaoAberta.criadoEm, true)}</strong>
+                </div>
+              </div>
+
+              <div className={styles.blocoTexto}>
+                <h3>Descrição</h3>
+                <p id="descricao-card-solicitacao">{solicitacaoAberta.descricao || "Descrição não informada."}</p>
+              </div>
+
+              {mostrarMotivo && detalheCancelamento && (
+                <div className={styles.blocoTexto}>
+                  <h3>Motivo do cancelamento</h3>
+                  <p>{detalheCancelamento}</p>
+                </div>
+              )}
+
+              {mostrarSolucao && solucao && (
+                <div className={styles.blocoTexto}>
+                  <h3>Solução aplicada</h3>
+                  <p>{solucao}</p>
+                </div>
+              )}
+            </div>
+
+            <aside className={styles.evidencias} aria-label={`Evidências da solicitação ${numero}`}>
+              <h3>Evidências</h3>
+              {carregandoAnexos ? (
+                <div className={styles.semEvidencias}>Carregando evidências...</div>
+              ) : erroAnexos ? (
+                <div className={styles.semEvidencias}>{erroAnexos}</div>
+              ) : anexosCard.length > 0 ? (
+                <div className={styles.gradeEvidencias}>
+                  {anexosCard.map((anexo) => (
+                    <a
+                      className={styles.linkEvidencia}
+                      href={anexo.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      key={String(anexo.id)}
+                      title="Abrir evidência em uma nova aba"
+                    >
+                      {eImagem(anexo.url) ? (
+                        <img src={anexo.url} alt={`Evidência da solicitação ${numero}`} />
+                      ) : (
+                        <span className={styles.arquivoEvidencia}>Abrir arquivo</span>
+                      )}
+                    </a>
+                  ))}
+                </div>
+              ) : (
+                <div className={styles.semEvidencias}>Nenhuma evidência anexada.</div>
+              )}
+            </aside>
+          </div>
+        </section>
+      </div>,
+      document.body
+    );
+  }
+
+  return (
+    <section className={styles.painel} aria-labelledby="titulo-minhas-solicitacoes">
+      <header className={styles.cabecalho}>
+        <IconeSolicitacoes 
+          color="#000000" size={30}
+        />
+        <div>
+          <h1 id="titulo-minhas-solicitacoes">Minhas solicitações</h1>
+          <p>Visualize todas as solicitações do sistema realizadas por você</p>
+        </div>
+      </header>
+
+      <div className={styles.filtros} aria-label="Filtros de solicitações">
+        <label className={styles.busca}>
+          <span className={styles.somenteLeitor}>Buscar solicitação</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8" />
+            <path d="m16 16 5 5" />
+          </svg>
+          <input
+            type="search"
+            placeholder="Buscar solicitação..."
+            value={busca}
+            onChange={(evento) => atualizarFiltro(() => setBusca(evento.target.value))}
+          />
+        </label>
+
+        <label className={styles.campoData}>
+          <span>Data Início:</span>
+          <input
+            aria-label="Data inicial"
+            type="date"
+            value={dataInicio}
+            max={dataFinal || undefined}
+            onChange={(evento) => atualizarFiltro(() => setDataInicio(evento.target.value))}
+          />
+        </label>
+
+        <label className={styles.campoData}>
+          <span>Data Final:</span>
+          <input
+            aria-label="Data final"
+            type="date"
+            value={dataFinal}
+            min={dataInicio || undefined}
+            onChange={(evento) => atualizarFiltro(() => setDataFinal(evento.target.value))}
+          />
+        </label>
+
+        <label className={styles.campoTipo}>
+          <span className={styles.somenteLeitor}>Tipo de manutenção</span>
+          <select
+            value={tipoSelecionado}
+            onChange={(evento) => atualizarFiltro(() => setTipoSelecionado(evento.target.value))}
+          >
+            <option value="">Todos os tipos de manutenção</option>
+            {TIPOS_SOLICITACAO.map((tipo) => (
+              <option key={tipo} value={tipo}>{formatarTipo(tipo)}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      {erro ? (
+        <div className={styles.mensagemErro} role="alert">
+          <p>{erro}</p>
+          <button type="button" onClick={() => void carregarSolicitacoes()}>Tentar novamente</button>
+        </div>
+      ) : carregando ? (
+        <div className={styles.estadoCarregamento} role="status">
+          <span className={styles.spinner} aria-hidden="true" />
+          <span>Carregando suas solicitações...</span>
+        </div>
+      ) : (
+        <div className={styles.tabelaArea}>
+          <div className={styles.rolagem}>
+            <table className={styles.tabela}>
+              <thead>
+                <tr>
+                  <th scope="col">Tipo</th>
+                  <th scope="col">Descrição</th>
+                  <th scope="col">Data</th>
+                  <th scope="col">Responsável</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {exibidas.map((item) => {
+                  const status = obterStatus(item.status);
+                  const responsavel = item.nomeResponsavel?.trim() || "Aguardando definição";
+                  const id = String(item.id);
+                  const aberto = String(solicitacaoAberta?.id ?? "") === id;
+
+                  return (
+                    <tr key={id}>
+                      <td data-label="Tipo">{formatarTipo(item.tipo)}</td>
+                      <td className={styles.descricao} data-label="Descrição" title={item.descricao}>
+                        {item.descricao || "Sem descrição"}
+                      </td>
+                      <td data-label="Data">{formatarData(item.criadoEm)}</td>
+                      <td data-label="Responsável">{responsavel}</td>
+                      <td data-label="Status">
+                        <button
+                          className={`${styles.status} ${status.classe} ${aberto ? styles.statusAberto : ""}`}
+                          type="button"
+                          onClick={() => abrirCard(item)}
+                          aria-expanded={aberto}
+                          aria-haspopup="dialog"
+                          aria-controls={aberto ? "card-solicitacao-flutuante" : undefined}
+                          aria-label={`Abrir detalhes da solicitação ${item.numero || item.id}, status ${status.rotulo}`}
+                          title="Clique para visualizar os detalhes desta solicitação"
+                        >
+                          {status.rotulo}
+                          <span className={styles.setaStatus} aria-hidden="true"><IconeSetaDireita color="#000000" width={15}></IconeSetaDireita></span>
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+
+            {filtradas.length === 0 && (
+              <div className={styles.vazio}>
+                <strong>Nenhuma solicitação encontrada</strong>
+                <span>Altere os filtros ou registre uma nova solicitação.</span>
+              </div>
+            )}
+          </div>
+
+          {filtradas.length > 0 && (
+            <footer className={styles.rodapeTabela}>
+              <span>Mostrando {primeiroRegistro} a {ultimoRegistro} de {filtradas.length} registros</span>
+              <nav className={styles.paginacao} aria-label="Paginação das solicitações">
+                <button
+                  type="button"
+                  onClick={() => { setPagina((atual) => Math.max(1, atual - 1)); fecharCard(); }}
+                  disabled={paginaAtual === 1}
+                  aria-label="Página anterior"
+                ><IconeSetaEsquerda color="#555555" width={15}></IconeSetaEsquerda></button>
+
+                {paginasVisiveis.map((numero, indice) =>
+                  numero === "..." ? (
+                    <span className={styles.reticencias} key={`reticencias-${indice}`} aria-hidden="true">...</span>
+                  ) : (
+                    <button
+                      type="button"
+                      key={numero}
+                      onClick={() => { setPagina(numero); fecharCard(); }}
+                      aria-current={numero === paginaAtual ? "page" : undefined}
+                    >{numero}</button>
+                  )
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => { setPagina((atual) => Math.min(totalPaginas, atual + 1)); fecharCard(); }}
+                  disabled={paginaAtual === totalPaginas}
+                  aria-label="Próxima página"
+                ><IconeSetaDireita color="#555555" width={15}></IconeSetaDireita></button>
+              </nav>
+            </footer>
+          )}
+        </div>
+      )}
+
+      {montado && solicitacaoAberta && renderizarCardFlutuante()}
+    </section>
+  );
+}
