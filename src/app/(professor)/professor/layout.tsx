@@ -15,7 +15,7 @@ export default function ProfessorLayout({ children }: ProfessorLayoutProps) {
   return (
     <div className={styles.shell}>
       <Suspense fallback={<div className="h-16" />}>
-        <Header />
+        <Header professor />
       </Suspense>
 
       <div className={styles.body}>
@@ -24,7 +24,7 @@ export default function ProfessorLayout({ children }: ProfessorLayoutProps) {
         <main className={styles.main}>{children}</main>
       </div>
 
-      <Footer />
+      <Footer professor />
     </div>
   );
 }

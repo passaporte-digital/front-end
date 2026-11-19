@@ -40,7 +40,7 @@ type LinhaDemo = {
  * 3 em análise, 8 em atendimento e 1 concluído (mesmo retrato do mock).
  */
 const LINHAS_DEMO: LinhaDemo[] = [
-  { tipo: "MECANICA", status: "CONCLUIDO", prioridade: "ALTA", descricao: "Eixo da fresadora com folga excessiva.", maquinaId: 1, mesesAtras: 5, dia: 6 },
+  { tipo: "MECANICA", status: "CONCLUIDA", prioridade: "ALTA", descricao: "Eixo da fresadora com folga excessiva.", maquinaId: 1, mesesAtras: 5, dia: 6 },
   { tipo: "ELETRICA", status: "EM_MANUTENCAO", prioridade: "ALTA", descricao: "Painel elétrico desarmando durante o corte.", maquinaId: 2, mesesAtras: 4, dia: 4 },
   { tipo: "HIDRAULICA", status: "EM_MANUTENCAO", prioridade: "MEDIA", descricao: "Vazamento de óleo na prensa hidráulica.", maquinaId: 3, mesesAtras: 4, dia: 19 },
   { tipo: "MECANICA", status: "EM_ANALISE", prioridade: "MEDIA", descricao: "Rolamento do torno emitindo ruído.", maquinaId: 1, mesesAtras: 3, dia: 8 },
