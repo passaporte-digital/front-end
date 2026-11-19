@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
-import IconeKpi, { type TipoIconeKpi } from "./IconeKpi";
+import Image from "next/image";
+import type { TipoIconeKpi } from "./IconeKpi";
 import styles from "./KpiCard.module.css";
 
 type KpiCardProps = {
@@ -11,9 +12,16 @@ type KpiCardProps = {
   fundo: string;
   /** Posição na fila de entrada, usada para escalonar a animação. */
   indice: number;
+  imagem: string;
+};
+const imagensKpi: Record<TipoIconeKpi, string> = {
+  chamados: "/images/kpi_chamados.png",
+  analise: "/images/kpi_analise.png",
+  atendimento: "/images/kpi_atendimento.png",
+  concluida: "/images/kpi_concluida.png",
 };
 
-export default function KpiCard({ titulo, valor, fundo, indice, icone, unidade }: KpiCardProps) {
+export default function KpiCard({ titulo, valor, fundo, indice, icone, unidade, imagem, }: KpiCardProps) {
   const estilo = {
     "--fundo": fundo,
     "--atraso": `${indice * 70}ms`,
@@ -23,7 +31,15 @@ export default function KpiCard({ titulo, valor, fundo, indice, icone, unidade }
     <article className={styles.card} style={estilo}>
       <h3 className={styles.titulo}>{titulo}</h3>
       <div className={styles.indicador}>
-        <span className={`${styles.icone} ${styles[icone]}`}><IconeKpi tipo={icone} /></span>
+        <span className={`${styles.icone} ${styles[icone]}`}>
+          <Image
+            src={imagem}
+            width={32}
+            height={32}
+            alt={titulo}
+            className="object-contain"
+          />
+        </span>
         <strong className={styles.valor}>{valor}</strong>
         <span className={styles.unidade}>{unidade}</span>
       </div>
