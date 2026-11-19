@@ -424,7 +424,7 @@ export default function MinhasSolicitacoesPage() {
     <section className={styles.painel} aria-labelledby="titulo-minhas-solicitacoes">
       <header className={styles.cabecalho}>
         <IconeSolicitacoes 
-          color="#000000" size={30}
+          color="#000000"
         />
         <div>
           <h1 id="titulo-minhas-solicitacoes">Minhas solicitações</h1>
