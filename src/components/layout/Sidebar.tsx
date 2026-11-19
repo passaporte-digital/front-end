@@ -7,7 +7,7 @@ import { authService } from "@/features/auth";
 import styles from "./Sidebar.module.css";
 import IconePrincipal from "./IconePrincipal";
 import IconeRegistrarSolicitacao from "./IconeRegistrarSolicitacao";
-import IconeMinhasSolicitacoes from "./IconeMinhasSolicitacoes";
+import IconeSolicitacoes from "./IconeMinhasSolicitacoes";
 import IconeOlaAluno from "./IconeOlaAluno";
 import IconeSair from "./IconeSair";
 
@@ -68,7 +68,7 @@ export default function SidebarConteudo() {
           aria-current={principalAtivo ? "page" : undefined}
         >
           <IconePrincipal
-            size={30}
+            size={25}
             color={principalAtivo ? "#000000" : "#999999"}
           />
           <span>Principal</span>
@@ -80,7 +80,7 @@ export default function SidebarConteudo() {
           aria-current={registrarAtivo ? "page" : undefined}
         >
           <IconeRegistrarSolicitacao
-            size={30}
+            size={20}
             color={registrarAtivo ? "#000000" : "#929292"}
           />
           <span>Registrar solicitação</span>
@@ -91,10 +91,7 @@ export default function SidebarConteudo() {
           className={`${styles.navLink} ${solicitacoesAtivo ? styles.active : ""}`}
           aria-current={solicitacoesAtivo ? "page" : undefined}
         >
-          <IconeMinhasSolicitacoes
-            size={30}
-            color={solicitacoesAtivo ? "#000000" : "#929292"}
-          />
+          <IconeSolicitacoes color={solicitacoesAtivo ? "#000000" : "#929292"} width={24} height={24}/>
           <span>Minhas solicitações</span>
         </Link>
 
@@ -103,7 +100,7 @@ export default function SidebarConteudo() {
           onClick={() => authService.logout()}
           className={styles.logout}
         >
-          <IconeSair />
+          <IconeSair size={24}/>
           Sair
         </Link>
       </nav>

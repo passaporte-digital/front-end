@@ -13,6 +13,7 @@ import IconeMapaMaquinas from "@/components/layout/IconeMapaMaquinas";
 import { maquinaService } from "@/features/maquinas/services/maquina-service";
 import type { MaquinaApi } from "@/features/maquinas/services/maquina-service";
 import { listarMinhasSolicitacoes } from "@/features/solicitacoes/solicitacao.service";
+import { IconeListaSolicitacoes } from "@/components/layout/IconeListaSolicitacoes";
 
 // Os status da API são convertidos para os nomes usados pela interface.
 type StatusMaquina = "ATIVA" | "MANUTENCAO" | "PARADA" | "DESCONHECIDO";
@@ -48,24 +49,26 @@ type Indicador = {
  * posição física de cada equipamento no desenho do mapa.
  */
 const POSICOES_MAPA: Record<string, PosicaoMapa> = {
-    "MOT-001": { x: "15%", y: "72%" },
-    "INV-001": { x: "16%", y: "22%" },
-    "MAQ-011": { x: "43%", y: "18%" },
-    "MAQ-012": { x: "75%", y: "22%" },
-    "MAQ-013": { x: "27%", y: "69%" },
-    "MAQ-014": { x: "47%", y: "70%" },
-    "MAQ-015": { x: "77%", y: "70%" },
+    "MOT-001": { x: "5.5%", y: "68%" },
+    "MOT-002": { x: "10%", y: "68%" },
+    "INV-001": { x: "18%", y: "21%" },
+    "MAQ-011": { x: "31.5%", y: "12%" },
+    "MAQ-012": { x: "43%", y: "12%" },
+    "MAQ-013": { x: "31.5%", y: "36%" },
+    "MAQ-014": { x: "44.5%", y: "36%" },
+    "MAQ-015": { x: "63.5%", y: "12%" },
+    "MAQ-024":{ x: "74.5%", y: "92%" }
 };
 
 const POSICOES_RESERVA: PosicaoMapa[] = [
-    { x: "18%", y: "25%" },
-    { x: "44%", y: "34%" },
-    { x: "35%", y: "69%" },
-    { x: "78%", y: "28%" },
-    { x: "20%", y: "52%" },
-    { x: "60%", y: "53%" },
-    { x: "84%", y: "78%" },
-    { x: "50%", y: "86%" },
+    { x: "81.8%", y: "20%" },
+    { x: "91.2%", y: "20%" },
+    { x: "91.2%", y: "49.3%" },
+    { x: "6.5%", y: "85%" },
+    { x: "15%", y: "87%" },
+    { x: "24%", y: "85.5%" },
+    { x: "67.5%", y: "92%" },
+    { x: "73.5%", y: "12%" },
 ];
 
 function normalizarStatus(statusApi: string | null | undefined): StatusMaquina {
@@ -271,7 +274,7 @@ export default function AlunoPrincipalPage() {
             valor: carregando ? "—" : String(totais.ativas),
             descricao: "Disponíveis",
             cor: "green",
-            icone: <IconeMaquinasAtivas />,
+            icone: <IconeMaquinasAtivas backgroundColor="#ADE5A6"/>,
         },
         {
             titulo: "Solicitações pendentes",
@@ -285,21 +288,21 @@ export default function AlunoPrincipalPage() {
                 ? "Indisponível"
                 : "Aguardando análise",
             cor: "blue",
-            icone: <IconeSolicitacoesPendentes />,
+            icone: <IconeSolicitacoesPendentes backgroundColor="#D8E6FA"/>,
         },
         {
             titulo: "Máquinas paradas",
             valor: carregando ? "—" : String(totais.paradas),
             descricao: "Indisponíveis",
             cor: "red",
-            icone: <IconeMaquinasParadas />,
+            icone: <IconeMaquinasParadas backgroundColor="#FFCACA"/>,
         },
         {
             titulo: "Em manutenção",
             valor: carregando ? "—" : String(totais.manutencao),
             descricao: "Em atendimento",
             cor: "yellow",
-            icone: <IconeMaquinaManutencao />,
+            icone: <IconeMaquinaManutencao backgroundColor="#FAF4C0"/>,
         },
     ];
 
@@ -329,7 +332,7 @@ export default function AlunoPrincipalPage() {
                             <IconeMapaMaquinas />
                             <h2>Mapa de Máquinas</h2>
                         </div>
-                        <p>Visualize o status das máquinas por aqui.</p>
+                        <p>Visualize o status das máquinas por aqui</p>
                     </div>
 
                     <div
@@ -459,24 +462,12 @@ export default function AlunoPrincipalPage() {
                             </span>
                         </div>
 
-                        <div className={styles.modalContent}>-
+                        <div className={styles.modalContent}>
 
                             <div className={styles.modalHeader}>
                                 <div className={styles.modalTitleGroup}>
                                     <span className={styles.modalDocumentIcon} aria-hidden="true">
-                                        <svg
-                                            viewBox="0 0 24 24"
-                                            width="24"
-                                            height="24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            strokeWidth="1.8"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        >
-                                            <path d="M6 3.75h9l3 3V20.25H6z" />
-                                            <path d="M15 3.75v3h3M9 11h6M9 14.5h6M9 18h4" />
-                                        </svg>
+                                        <IconeListaSolicitacoes color="#000000" width={35}/>
                                     </span>
                                     <div>
                                         <h2 id="machine-details-title">Detalhes da Máquina</h2>
