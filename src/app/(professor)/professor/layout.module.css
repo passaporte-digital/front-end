@@ -50,6 +50,11 @@
   padding: 3px 12px 12px;
 }
 
+.main:has(:global(.perfil-professor-page)) {
+  overflow: hidden;
+  border-radius: clamp(18px, 1.5vw, 25px);
+}
+
 .main:has(:global(.dashboard))::-webkit-scrollbar {
   width: 10px;
 }
@@ -116,5 +121,9 @@
   .main:has(:global(.maquinas-cadastro-page)) {
     overflow: visible;
     padding: 20px;
+  }
+
+  .main:has(:global(.perfil-professor-page)) {
+    overflow: visible;
   }
 }
