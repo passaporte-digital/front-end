@@ -86,12 +86,14 @@
   margin: 0;
   padding: 5px 7px;
   border-radius: 20px;
-  background: #e2edff;
+  background: transparent;
 }
 
 .navLink svg { width: 40px; height: 40px; flex: 0 0 26px; }
 .navLink:hover { background: #edf3ff; color: #000; }
-.dashboard:hover { background: #e2edff; }
+.dashboard:hover { background: #edf3ff; }
+.dashboard.active { background: transparent; }
+.dashboard.active:hover { background: #edf3ff; }
 .active { background: #e2edff; color: #000; }
 .disabled { cursor: not-allowed; }
 .disabled:hover { background: transparent; color: #929292; }
