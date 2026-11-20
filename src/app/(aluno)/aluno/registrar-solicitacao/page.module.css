@@ -3,16 +3,19 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 0.93vh;
     color: #111827;
 }
 
 .titleCard {
     flex: 0 0 auto;
-    padding: 10px 14px;
+    width: min(75.52vw, 100%);
+    height: 9.17vh;
+    box-sizing: border-box;
+    padding: 0.93vh 0.73vw;
     background: #c6d9fb;
     border-radius: 11px;
-    box-shadow: 0 2px 3px #0004;
+    box-shadow: 0 4px 4px #0004;
 }
 
 .titleCard h1 {
@@ -41,18 +44,18 @@
 
 .fields {
     display: grid;
-    width: min(1414px, 100%);
-    grid-template-columns: minmax(0, 718fr) minmax(0, 651fr);
+    width: min(72.35vw, 100%);
+    grid-template-columns: minmax(0, 37.4vw) minmax(0, 33.9vw);
     align-content: start;
-    column-gap: 45px;
-    row-gap: 45px;
+    column-gap: 1.04vw;
+    row-gap: 0.74vh;
 }
 
 .field {
     display: flex;
     min-width: 0;
     flex-direction: column;
-    gap: 3px;
+    gap: 0.28vh;
 }
 
 .label {
@@ -65,7 +68,7 @@
 .field select,
 .field textarea {
     width: 100%;
-    border: 1px solid #0870c9;
+    border: 2px solid #0870c9;
     border-radius: 9px;
     background: #e4edfc;
     color: #283548;
@@ -76,12 +79,12 @@
 }
 
 .field select {
-    height: 74px;
-    padding: 0 18px;
+    height: 6.85vh;
+    padding: 0 0.94vw;
 }
 
 .field textarea {
-    height: 203px;
+    height: 18.8vh;
     resize: vertical;
     padding: 12px 14px;
 }
@@ -107,25 +110,25 @@
 }
 
 .evidence {
-    width: min(1401px, 100%);
+    width: min(72.97vw, 100%);
     flex: 0 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 3px;
-    margin-top: 44px;
+    gap: 0.28vh;
+    margin-top: 1.48vh;
 }
 
 .dropzone {
-    flex: 0 0 179px;
-    height: 179px;
-    min-height: 179px;
+    flex: 0 0 auto;
+    height: 16.57vh;
+    min-height: 16.57vh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 3px;
-    padding: 8px;
-    border: 1px solid #0870c9;
+    padding: 0.74vh;
+    border: 2px solid #0870c9;
     border-radius: 9px;
     background: #e4edfc;
     color: #687386;
@@ -196,17 +199,20 @@
 .actions {
     display: flex;
     justify-content: flex-end;
-    margin-top: 12px;
+    margin-top: 0.93vh;
 }
 
 .submit {
+    width: min(17.97vw, 100%);
+    height: 4.26vh;
+    box-sizing: border-box;
     border: 0;
     border-radius: 18px;
-    padding: 7px 16px;
+    padding: 0 0.83vw;
     background: #0066be;
     color: #fff;
     font: inherit;
-    font-size: 12px;
+    font-size: clamp(12px, 1.3vw, 16px);
     font-weight: 600;
     cursor: pointer;
 }
