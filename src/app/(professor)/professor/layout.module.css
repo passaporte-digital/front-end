@@ -12,9 +12,9 @@
   flex: 1 1 auto;
   min-height: 0;
   display: grid;
-  grid-template-columns: clamp(170px, 15.6vw, 300px) minmax(0, 1fr);
-  gap: clamp(24px, 2.2vw, 40px);
-  padding: clamp(20px, 1.8vw, 36px) clamp(24px, 2.2vw, 46px) 0 clamp(30px, 2.75vw, 50px);
+  grid-template-columns: 16.4% minmax(0, 1fr);
+  gap: 2.3%;
+  padding: 15px 2.1% 0 2.3%;
   box-sizing: border-box;
 }
 
@@ -26,7 +26,7 @@
   box-sizing: border-box;
   background: #fff;
   border-radius: clamp(18px, 25px, 26px);
-  padding: 12px;
+  padding: clamp(16px, 2vw, 30px) clamp(20px, 2.5vw, 40px) clamp(12px, 1.5vw, 24px);
   scrollbar-width: thin;
   scrollbar-color: #9fc2e4 transparent;
   scrollbar-gutter: stable;
@@ -38,6 +38,21 @@
   scrollbar-width: thin;
   scrollbar-color: #9fc2e4 transparent;
   scrollbar-gutter: stable;
+}
+
+.main:has(:global(.parecer-tecnico-page)) {
+  overflow: hidden;
+  padding: 12px;
+}
+
+.main:has(:global(.maquinas-cadastro-page)) {
+  overflow: hidden;
+  padding: 3px 12px 12px;
+}
+
+.main:has(:global(.perfil-professor-page)) {
+  overflow: hidden;
+  border-radius: clamp(18px, 1.5vw, 25px);
 }
 
 .main:has(:global(.dashboard))::-webkit-scrollbar {
@@ -94,7 +109,21 @@
 
   .main {
     min-height: 650px;
-    padding: 12px;
+    padding: 20px;
+    overflow: visible;
+  }
+
+  .main:has(:global(.parecer-tecnico-page)) {
+    overflow: visible;
+    padding: 20px;
+  }
+
+  .main:has(:global(.maquinas-cadastro-page)) {
+    overflow: visible;
+    padding: 20px;
+  }
+
+  .main:has(:global(.perfil-professor-page)) {
     overflow: visible;
   }
 }

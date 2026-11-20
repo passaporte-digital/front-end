@@ -528,7 +528,7 @@ export default function ParecerTecnicoPage() {
 
   return (
     <>
-      <form className={styles.painel} onSubmit={concluir}>
+      <form className={`${styles.painel} parecer-tecnico-page`} onSubmit={concluir}>
         {/* Cabeçalho */}
         <header className={styles.cabecalho}>
           <span className={styles.iconeCabecalho}>

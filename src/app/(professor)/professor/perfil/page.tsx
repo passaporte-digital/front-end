@@ -28,7 +28,7 @@ export default function PerfilAlunoPage(){
     }, []);
     
     return(
-        <main className="relative isolate min-h-screen">
+        <main className="relative isolate min-h-screen perfil-professor-page">
             <div className="
                 absolute
                 top-0
