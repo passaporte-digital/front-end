@@ -6,7 +6,7 @@
   display: flex;
   flex-direction: column;
   gap: 0;
-  padding: 15px 0 19px;
+  padding: 8px 0 10px;
   color: #080808;
   font-family: inherit;
 }
@@ -14,9 +14,9 @@
 .cabecalho {
   box-sizing: border-box;
   width: calc(100% - 3px);
-  height: 99px;
-  min-height: 99px;
-  flex: 0 0 99px;
+  height: 78px;
+  min-height: 78px;
+  flex: 0 0 78px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -55,11 +55,11 @@
 /* Bloco seletor de solicitação (substitui o antigo bloco fixo de solicitação) */
 .seletorSolicitacao {
   box-sizing: border-box;
-  height: 83px;
-  min-height: 83px;
-  flex: 0 0 83px;
+  height: 64px;
+  min-height: 64px;
+  flex: 0 0 64px;
   width: calc(100% - 77px);
-  margin: 33px 40px 0 37px;
+  margin: 20px 40px 0 37px;
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -142,8 +142,8 @@
 .campo textarea {
   flex: 0 0 auto;
   width: 100%;
-  min-height: 143px;
-  height: 143px;
+  min-height: 120px;
+  height: 120px;
   resize: none;
   padding: 18px 16px;
   border: 1.5px solid #0068be;
@@ -162,18 +162,25 @@
 }
 
 .parecer {
-  flex: 0 0 auto;
-  margin: 28px 40px 0 37px;
+  display: flex;
+  flex: 1 1 160px;
+  min-height: 0;
+  margin: 18px 40px 0 37px;
   animation: surgir 460ms cubic-bezier(0.22, 0.9, 0.3, 1) 120ms both;
 }
 
+.parecer textarea {
+  flex: 1 1 auto;
+  height: auto;
+}
+
 .dupla {
-  flex: 0 0 auto;
+  flex: 1 1 130px;
   min-height: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 38px;
-  margin: 42px 40px 0 37px;
+  gap: 32px;
+  margin: 24px 40px 0 37px;
   align-items: stretch;
   animation: surgir 480ms cubic-bezier(0.22, 0.9, 0.3, 1) 180ms both;
 }
@@ -183,8 +190,9 @@
 }
 
 .dupla .campo textarea {
-  min-height: 115px;
-  height: 115px;
+  flex: 1 1 auto;
+  min-height: 100px;
+  height: auto;
 }
 
 .rodape {
@@ -193,7 +201,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  margin: 40px 49px 0 37px;
+  margin: 22px 49px 0 37px;
   animation: surgir 500ms cubic-bezier(0.22, 0.9, 0.3, 1) 240ms both;
 }
 
@@ -206,7 +214,7 @@
 .statusMaquina select {
   box-sizing: border-box;
   width: min(306px, 100%);
-  height: 74px;
+  height: 60px;
   padding: 0 14px;
   border: 1.5px solid #0068be;
   border-radius: 10px;
@@ -232,7 +240,7 @@
   box-sizing: border-box;
   width: 346px;
   min-width: 346px;
-  height: 50px;
+  height: 46px;
   padding: 0 28px;
   border: 0;
   border-radius: 999px;
@@ -585,6 +593,16 @@
   .dupla,
   .rodape {
     margin: 0;
+  }
+
+  .parecer,
+  .dupla {
+    flex: 0 0 auto;
+  }
+
+  .parecer textarea,
+  .dupla .campo textarea {
+    flex: 0 0 auto;
   }
 
   .dupla {
