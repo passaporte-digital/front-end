@@ -112,22 +112,22 @@ export default function PerfilAlunoPage(){
                     <div className="p-5 flex-1">
                         <p className="text-[#005594] text-3xl font-extrabold mb-5">Informações Pessoais</p>
 
-                        <p className="text-black text-base">Nome completo</p>
+                        <p className="text-black text-base font-medium">Nome completo</p>
                         <div className="border border-[#005594] rounded-xl pl-5 pr-3 pt-3 pb-3 mx-auto mb-6.5">
                             <p className="text-black text-base">{usuario?.nome ?? "Carregando..."}</p>
                         </div>
 
-                        <p className="text-black text-base">E-mail institucional</p>
+                        <p className="text-black text-base font-medium">E-mail institucional</p>
                         <div className="border border-[#005594] rounded-xl pl-5 pr-3 pt-3 pb-3 mx-auto mb-6.5">
                             <p className="text-black text-base">{usuario?.email ?? "Carregando..."}</p>
                         </div>
                         
-                        <p className="text-black text-base">Cargo / Função</p>
+                        <p className="text-black text-base font-medium">Cargo / Função</p>
                         <div className="border border-[#005594] rounded-xl pl-5 pr-3 pt-3 pb-3 mx-auto mb-6.5">
                             <p className="text-black text-base">{!usuario ? "Carregando..." : usuario.role === "ALUNO" ? "Aluno(a)" : "Professor(a)"}</p>
                         </div>
 
-                        <p className="text-black text-base">Unidade</p>
+                        <p className="text-black text-base font-medium">Unidade</p>
                         <div className="border border-[#005594] rounded-xl pl-5 pr-3 pt-3 pb-3 mx-auto mb-6.5">
                             <p className="text-black text-base">SENAI - CentroWeg</p>
                         </div>
