@@ -40,6 +40,11 @@
   scrollbar-gutter: stable;
 }
 
+.main:has(:global(.parecer-tecnico-page)) {
+  overflow: hidden;
+  padding: 12px;
+}
+
 .main:has(:global(.dashboard))::-webkit-scrollbar {
   width: 10px;
 }
@@ -96,5 +101,10 @@
     min-height: 650px;
     padding: 20px;
     overflow: visible;
+  }
+
+  .main:has(:global(.parecer-tecnico-page)) {
+    overflow: visible;
+    padding: 20px;
   }
 }
