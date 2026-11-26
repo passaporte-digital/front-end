@@ -8,18 +8,12 @@ import styles from "./maquinas.module.css";
 export function FaixaTitulo() {
   return (
     <header className={styles.faixa}>
-      <svg
+      <img
+        src="/images/machine-arm.svg"
+        alt=""
         className={styles.faixaIcone}
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={1.7}
-        strokeLinecap="round"
-        strokeLinejoin="round"
         aria-hidden="true"
-      >
-        <path d="M4 5h16v10H4zM9 19h6M12 15v4" />
-      </svg>
+      />
 
       <div className={styles.titulos}>
         <h1 className={styles.titulo}>Equipamentos</h1>

@@ -69,8 +69,17 @@ export default function HistoricoMaquinaPage() {
 
   return <main className={`${styles.pagina} historico-pagina`}>
     <header className={styles.cabecalho}>
-      <svg className={styles.icone} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      <div><h1>Histórico de Equipamento</h1><p>Visualize aqui seus históricos</p></div>
+      <img
+        src="/images/history-icon.svg"
+        alt=""
+        className={styles.icone}
+        aria-hidden="true"
+      />
+
+      <div>
+        <h1>Histórico de Equipamento</h1>
+        <p>Visualize aqui seus históricos</p>
+      </div>
     </header>
 
     <div className={styles.seletor}><label htmlFor="equipamento">Selecionar Equipamento:</label>
@@ -82,7 +91,12 @@ export default function HistoricoMaquinaPage() {
     {erroMaquinas && <p className={styles.mensagem} role="alert">{erroMaquinas}</p>}
 
     {maquina && <section className={styles.maquina} aria-label="Máquina selecionada">
-      <span className={styles.maquinaIcone} aria-hidden="true">▣</span>
+      <img
+        src="/images/chip-icon.svg"
+        alt=""
+        className={styles.maquinaIcone}
+        aria-hidden="true"
+      />
       <div className={styles.codigoNome}><strong>{maquina.codigo}</strong><strong>{maquina.nome}</strong></div>
       <span className={styles.statusMaquina}>{rotulo(maquina.status)}</span>
     </section>}

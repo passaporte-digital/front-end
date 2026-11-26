@@ -112,7 +112,12 @@ export default function TelaCadastroMaquina() {
             htmlFor="nome"
             className={styles.rotulo}
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9h7v11M3 20h12M7 9V4h5l4 5M14 3l6 6M16 3l5 5M7 13h1" /></svg>
+            <img
+              src="/images/machine-arm.svg"
+              alt=""
+              aria-hidden="true"
+              className={styles.icone}
+            />
             Máquina
           </label>
           <input
@@ -132,7 +137,12 @@ export default function TelaCadastroMaquina() {
             htmlFor="descricao"
             className={styles.rotulo}
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v15l-4 3H5zM8 7h8M8 11h8M8 15h5" /></svg>
+            <img
+              src="/images/document.svg"
+              alt=""
+              aria-hidden="true"
+              className={styles.icone}
+            />
             Descrição
           </label>
           <textarea
@@ -149,13 +159,21 @@ export default function TelaCadastroMaquina() {
         {/* Anexar imagem */}
         <div>
           <label className={styles.rotulo}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H4v16h16V10M4 16l5-5 6 6 3-3 2 2M18 2v6M15 5h6" /><circle cx="9" cy="7" r="1" /></svg>
+            <img
+              src="/images/add-image.svg"
+              alt=""
+              aria-hidden="true"
+              className={styles.icone}
+            />
             Anexar imagem
           </label>
           <div className={styles.upload}>
-            <div className={styles.adicionar}>
-              <span className={styles.mais}>+</span>
-            </div>
+            <img
+              src="/images/add-circle.svg"
+              alt=""
+              aria-hidden="true"
+              className={styles.icone}
+            />
             <p className={styles.instrucao}>
               Arraste e solte a imagem aqui ou{" "}
               <button
