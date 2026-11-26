@@ -34,10 +34,7 @@
 }
 
 .main:has(:global(.dashboard)) {
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #9fc2e4 transparent;
-  scrollbar-gutter: stable;
+  overflow: hidden;
 }
 
 .main:has(:global(.parecer-tecnico-page)) {
@@ -53,22 +50,6 @@
 .main:has(:global(.perfil-professor-page)) {
   overflow: hidden;
   border-radius: clamp(18px, 1.5vw, 25px);
-}
-
-.main:has(:global(.dashboard))::-webkit-scrollbar {
-  width: 10px;
-}
-
-.main:has(:global(.dashboard))::-webkit-scrollbar-track {
-  margin: 14px 2px;
-  border-radius: 10px;
-  background: transparent;
-}
-
-.main:has(:global(.dashboard))::-webkit-scrollbar-thumb {
-  border: 2px solid #fff;
-  border-radius: 10px;
-  background: #9fc2e4;
 }
 
 .main :global([class*="cabecalho"]),
@@ -110,6 +91,10 @@
   .main {
     min-height: 650px;
     padding: 20px;
+    overflow: visible;
+  }
+
+  .main:has(:global(.dashboard)) {
     overflow: visible;
   }
 
