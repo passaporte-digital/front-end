@@ -46,7 +46,9 @@
   box-sizing: border-box;
   background: #fff;
   border-radius: clamp(18px, 1.5vw, 25px);
-  padding: clamp(16px, 2vw, 30px) clamp(20px, 2.5vw, 40px) clamp(12px, 1.5vw, 24px);
+  padding: clamp(16px, 1.5vw, 28px)
+           clamp(14px, 1.5vw, 28px)
+           clamp(12px, 1.2vw, 24px);
 }
 
 @media (max-height: 600px) and (min-width: 761px) {
