@@ -12,10 +12,10 @@
 .cabecalho {
   display: flex;
   flex: 0 0 auto;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
   min-height: clamp(54px, 90px, 100px);
-  padding: 10px clamp(14px, 1.5vw, 22px);
+  padding: 10px clamp(14px, 14px, 22px);
   border: 1px solid #b6d0fa;
   border-radius: 15px;
   background: #c6dcff;
@@ -61,7 +61,7 @@
   min-width: 0;
   height: clamp(35px, 4.2vh, 44px);
   align-items: center;
-  border: 1px solid #a7a7a7;
+  border: 2px solid #a7a7a7;
   border-radius: 8px;
   background: #fff;
   box-sizing: border-box;
@@ -96,6 +96,7 @@
 .busca input::placeholder,
 .campoData span {
   color: #858585;
+  font-weight: 600;
 }
 
 .campoData {
@@ -131,10 +132,11 @@
   border: 0;
   outline: 0;
   border-radius: inherit;
-  color: #555;
+  color: #858585;
   background: #fff;
   font: inherit;
   font-size: clamp(9px, 15px, 20px);
+  font-weight: 600;
   cursor: pointer;
 }
 
