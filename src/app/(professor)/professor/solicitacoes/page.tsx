@@ -92,7 +92,19 @@ export default function SolicitacoesPage() {
   if (carregando) return <Loading />;
   if (!erro && solicitacoes.length === 0) {
     return <section className={`${styles.painel} solicitacoes-page`} aria-labelledby="titulo-solicitacoes">
-      <header className={styles.cabecalho}><svg className={styles.iconeCabecalho} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-4-6Z" /><path d="M14 2v6h4M8 12h8M8 16h8" /></svg><div><h1 id="titulo-solicitacoes">Solicitações</h1><p>Visualize todas as solicitações realizadas no sistema</p></div></header>
+      <header className={styles.cabecalho}>
+        <img
+          src="/images/persona-document.svg"
+          alt=""
+          aria-hidden="true"
+          className={styles.iconeCabecalho}
+        />
+        <div>
+          <h1 id="titulo-solicitacoes">Solicitações TESTE</h1>
+          <p>Visualize todas as solicitações realizadas no sistema</p>
+        </div>
+      </header>
+        
       <div className={styles.estadoVazio} role="status">
         <span className={styles.iconeVazio} aria-hidden="true">✓</span>
         <h2>Nenhuma solicitação no momento</h2>
@@ -101,7 +113,18 @@ export default function SolicitacoesPage() {
     </section>;
   }
   return <section className={`${styles.painel} solicitacoes-page`} aria-labelledby="titulo-solicitacoes">
-    <header className={styles.cabecalho}><svg className={styles.iconeCabecalho} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-4-6Z" /><path d="M14 2v6h4M8 12h8M8 16h8" /></svg><div><h1 id="titulo-solicitacoes">Solicitações</h1><p>Visualize todas as solicitações realizadas no sistema</p></div></header>
+    <header className={styles.cabecalho}>
+      <img
+        src="/images/persona-document.svg"
+        alt=""
+        className={styles.iconeCabecalho}
+      />
+    
+      <div>
+        <h1 id="titulo-solicitacoes">Solicitações</h1>
+        <p>Visualize todas as solicitações realizadas no sistema</p>
+      </div>
+    </header>
     {erro ? <div className={styles.mensagemErro} role="alert"><p>{erro}</p><button type="button" onClick={() => void carregar()}>Tentar novamente</button></div> : <>
       <div className={styles.filtros} aria-label="Filtros de solicitações">
         <input type="search" placeholder="Buscar por nome ou solicitação..." value={busca} onChange={(e) => redefinirPagina(() => setBusca(e.target.value))} />

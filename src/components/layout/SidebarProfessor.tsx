@@ -9,14 +9,14 @@ import IconeSair from "./IconeSair";
 import styles from "./SidebarProfessor.module.css";
 
 const CAMINHOS_ICONE = {
-  dashboard: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+  dashboard: "/images/icone-principal.svg",
   solicitacoes:
-    "M6 3h8l4 4v14H6zM14 3v4h4M9 11h6M9 15h6M9 18h4",
-  novaMaquina: "M8 4h8v3h3v14H5V7h3zM12 10v7M8.5 13.5h7",
-  equipamentos: "M4 20h16M7 20v-5l4-2 1-4 4-3 3 2-2 3-3-1-1 4-4 2v4M15 10l3 4 2-1",
-  historico: "M3 12a9 9 0 1 0 2.64-6.36L3 8M3 3v5h5M12 7v5l3 2",
+    "/images/document_icon.svg",
+  novaMaquina: "/images/add_machine.svg",
+  equipamentos: "/images/machine_icon.svg",
+  historico: "/images/history_icon.svg",
   parecer:
-    "M12 3.5l1.4 1.1 1.8-.2.7 1.7 1.7.7-.2 1.8 1.1 1.4-1.1 1.4.2 1.8-1.7.7-.7 1.7-1.8-.2-1.4 1.1-1.4-1.1-1.8.2-.7-1.7-1.7-.7.2-1.8-1.1-1.4 1.1-1.4-.2-1.8 1.7-.7.7-1.7 1.8.2zM12 8.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM5 5l1 .8 1.1-.1.4 1.1 1.1.4-.1 1.1 1 .8-1 .8.1 1.1-1.1.4-.4 1.1-1.1-.1-1 .8-1-.8-1.1.1-.4-1.1-1.1-.4.1-1.1-1-.8 1-.8-.1-1.1 1.1-.4.4-1.1 1.1.1z",
+    "/images/settings_icon.svg",
 } as const;
 
 type ItemMenu = {
@@ -56,19 +56,16 @@ const ITENS: ItemMenu[] = [
   },
 ];
 
-function Icone({ caminho }: { caminho: string }) {
+function IconeArquivo({ caminho }: { caminho: string }) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.7}
-      strokeLinecap="round"
-      strokeLinejoin="round"
+    <span
       aria-hidden="true"
-    >
-      <path d={caminho} />
-    </svg>
+      className={styles.iconeArquivo}
+      style={{
+        maskImage: `url("${caminho}")`,
+        WebkitMaskImage: `url("${caminho}")`,
+      }}
+    />
   );
 }
 
@@ -115,7 +112,7 @@ function SidebarProfessorConteudo() {
     <aside className={styles.sidebar}>
       <div className={styles.user}>
         <span className={styles.userIcon}>
-          <Icone caminho="M7 3h12v18H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM11 3v8l3-2 3 2V3M8 17h8" />
+          <IconeArquivo caminho="/images/IconeOlaAluno.svg" />
         </span>
 
         <div className={styles.userText}>
@@ -138,7 +135,7 @@ function SidebarProfessorConteudo() {
                 aria-disabled="true"
                 title="Disponível em breve"
               >
-                <Icone caminho={CAMINHOS_ICONE[item.icone]} />
+                <IconeArquivo caminho={CAMINHOS_ICONE[item.icone]} />
                 <span>{item.label}</span>
               </span>
             );
@@ -151,7 +148,7 @@ function SidebarProfessorConteudo() {
               className={`${styles.navLink} ${item.href === "/professor" ? styles.dashboard : ""} ${ativo ? styles.active : ""}`}
               aria-current={ativo ? "page" : undefined}
             >
-              <Icone caminho={CAMINHOS_ICONE[item.icone]} />
+              <IconeArquivo caminho={CAMINHOS_ICONE[item.icone]} />
               <span>{item.label}</span>
             </Link>
           );

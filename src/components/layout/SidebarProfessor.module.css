@@ -119,3 +119,20 @@
   .menu { gap: 10px; }
   .navLink { font-size: 14px; min-height: 40px; }
 }
+
+.iconeArquivo {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+
+  background-color: currentColor;
+
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
