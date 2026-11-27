@@ -10,6 +10,7 @@ import {
 import { createPortal } from "react-dom";
 import styles from "./page.module.css";
 import {
+  cancelarSolicitacao as cancelarSolicitacaoApi,
   listarAnexosSolicitacao,
   listarMinhasSolicitacoes,
 } from "@/features/solicitacoes";
@@ -169,6 +170,8 @@ export default function MinhasSolicitacoesPage() {
   const [anexosCard, setAnexosCard] = useState<AnexoSolicitacao[]>([]);
   const [carregandoAnexos, setCarregandoAnexos] = useState(false);
   const [erroAnexos, setErroAnexos] = useState<string | null>(null);
+  const [cancelandoSolicitacao, setCancelandoSolicitacao] = useState(false);
+  const [erroCancelamento, setErroCancelamento] = useState<string | null>(null);
   const [montado, setMontado] = useState(false);
 
   const cardRef = useRef<HTMLElement | null>(null);
@@ -291,7 +294,58 @@ export default function MinhasSolicitacoesPage() {
       return;
     }
 
+    setErroCancelamento(null);
     setSolicitacaoAberta(item);
+  }
+
+  async function cancelarSolicitacaoAberta() {
+    const solicitacao = solicitacaoAberta;
+
+    if (
+      !solicitacao ||
+      normalizar(solicitacao.status) !== "EM_ANALISE" ||
+      cancelandoSolicitacao
+    ) {
+      return;
+    }
+
+    const numero = solicitacao.numero?.trim() || String(solicitacao.id);
+    const confirmou = window.confirm(
+      `Tem certeza de que deseja cancelar a solicitação #${numero}? Esta ação não poderá ser desfeita.`
+    );
+
+    if (!confirmou) return;
+
+    setCancelandoSolicitacao(true);
+    setErroCancelamento(null);
+
+    try {
+      const solicitacaoAtualizada = await cancelarSolicitacaoApi(solicitacao.id);
+
+      // Atualiza o status na tabela sem precisar recarregar a página.
+      setSolicitacoes((anteriores) =>
+        anteriores.map((item) =>
+          String(item.id) === String(solicitacaoAtualizada.id)
+            ? { ...item, ...solicitacaoAtualizada }
+            : item
+        )
+      );
+
+      // Atualiza também o card que está aberto, fazendo o botão desaparecer.
+      setSolicitacaoAberta((atual) =>
+        atual && String(atual.id) === String(solicitacaoAtualizada.id)
+          ? { ...atual, ...solicitacaoAtualizada }
+          : atual
+      );
+    } catch (erro) {
+      setErroCancelamento(
+        erro instanceof Error
+          ? erro.message
+          : "Não foi possível cancelar a solicitação. Tente novamente."
+      );
+    } finally {
+      setCancelandoSolicitacao(false);
+    }
   }
 
   function atualizarFiltro(acao: () => void) {
@@ -413,6 +467,25 @@ export default function MinhasSolicitacoesPage() {
                 </div>
               ) : (
                 <div className={styles.semEvidencias}>Nenhuma evidência anexada.</div>
+              )}
+
+              {statusNormalizado === "EM_ANALISE" && (
+                <div className={styles.acoesSolicitacao}>
+                  <button
+                    type="button"
+                    className={styles.botaoCancelarSolicitacao}
+                    onClick={() => void cancelarSolicitacaoAberta()}
+                    disabled={cancelandoSolicitacao}
+                  >
+                    {cancelandoSolicitacao ? "Cancelando..." : "Cancelar Solicitação"}
+                  </button>
+
+                  {erroCancelamento && (
+                    <p className={styles.erroCancelamento} role="alert">
+                      {erroCancelamento}
+                    </p>
+                  )}
+                </div>
               )}
             </aside>
           </div>
