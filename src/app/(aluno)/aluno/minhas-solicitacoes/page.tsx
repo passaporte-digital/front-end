@@ -23,6 +23,8 @@ import IconeMaquinasAtivas from "@/components/layout/IconeMaquinasAtivas";
 import IconeSolicitacoesPendentes from "@/components/layout/IconeSolicitacoesPendentes";
 import IconeCancelado from "@/components/layout/IconeCancelado";
 import IconeMaquinaManutencao from "@/components/layout/IconeMaquinaManutencao";
+import IconeCalendarioCard from "@/components/layout/IconeCalendarioCard";
+import IconeMaquinaCard from "@/components/layout/IconeMaquinaCard";
 
 const ITENS_POR_PAGINA = 6;
 
@@ -309,12 +311,6 @@ export default function MinhasSolicitacoesPage() {
       return;
     }
 
-    const numero = solicitacao.numero?.trim() || String(solicitacao.id);
-    const confirmou = window.confirm(
-      `Tem certeza de que deseja cancelar a solicitação #${numero}? Esta ação não poderá ser desfeita.`
-    );
-
-    if (!confirmou) return;
 
     setCancelandoSolicitacao(true);
     setErroCancelamento(null);
@@ -411,11 +407,17 @@ export default function MinhasSolicitacoesPage() {
             <div className={styles.informacoesCard}>
               <div className={styles.metadadosCard}>
                 <div className={styles.metadado}>
-                  <span className={styles.rotuloMeta}>Máquina</span>
+                  <div className="flex gap-1.5 items-center">
+                    <IconeMaquinaCard width={20} height={20}/>
+                    <span className={styles.rotuloMeta}>Máquina</span>
+                  </div>
                   <strong>{nomeMaquina}</strong>
                 </div>
                 <div className={styles.metadado}>
-                  <span className={styles.rotuloMeta}>Data da solicitação</span>
+                  <div className="flex gap-1.5 items-center">
+                    <IconeCalendarioCard width={20} height={20}/>
+                    <span className={styles.rotuloMeta}>Data da solicitação</span>
+                  </div>
                   <strong>{formatarData(solicitacaoAberta.criadoEm, true)}</strong>
                 </div>
               </div>
