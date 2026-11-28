@@ -311,12 +311,6 @@ export default function MinhasSolicitacoesPage() {
       return;
     }
 
-    const numero = solicitacao.numero?.trim() || String(solicitacao.id);
-    const confirmou = window.confirm(
-      `Tem certeza de que deseja cancelar a solicitação #${numero}? Esta ação não poderá ser desfeita.`
-    );
-
-    if (!confirmou) return;
 
     setCancelandoSolicitacao(true);
     setErroCancelamento(null);
