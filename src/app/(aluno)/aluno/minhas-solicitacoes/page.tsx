@@ -10,6 +10,7 @@ import {
 import { createPortal } from "react-dom";
 import styles from "./page.module.css";
 import {
+  cancelarSolicitacao as cancelarSolicitacaoApi,
   listarAnexosSolicitacao,
   listarMinhasSolicitacoes,
 } from "@/features/solicitacoes";
@@ -17,8 +18,13 @@ import type { AnexoSolicitacao, Solicitacao } from "@/features/solicitacoes";
 import IconeSolicitacoes from "@/components/layout/IconeMinhasSolicitacoes";
 import IconeSetaDireita from "@/components/layout/IconeSetaDireita";
 import { IconeSetaEsquerda } from "@/components/layout/IconeSetaEsquerda";
+import IconeDocumento from "@/components/layout/IconeDocumento";
+import IconeMaquinasAtivas from "@/components/layout/IconeMaquinasAtivas";
+import IconeSolicitacoesPendentes from "@/components/layout/IconeSolicitacoesPendentes";
+import IconeCancelado from "@/components/layout/IconeCancelado";
+import IconeMaquinaManutencao from "@/components/layout/IconeMaquinaManutencao";
 
-const ITENS_POR_PAGINA = 4;
+const ITENS_POR_PAGINA = 6;
 
 const TIPOS_SOLICITACAO = [
   "PREVENTIVA",
@@ -131,27 +137,18 @@ function mensagemErro(erro: unknown): string {
     : "Não foi possível carregar suas solicitações. Tente novamente.";
 }
 
-function IconeDocumento() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      <path d="M6 2.8h9l4 4V21H6a1.5 1.5 0 0 1-1.5-1.5V4.3A1.5 1.5 0 0 1 6 2.8Z" />
-      <path d="M14.5 3v4.5H19M8 12h8M8 15.5h8M8 19h5" />
-    </svg>
-  );
-}
-
 function IconeStatus({ status }: { status: string | null | undefined }) {
   switch (normalizar(status)) {
     case "CONCLUIDA":
     case "CONCLUIDO":
-      return <span aria-hidden="true">✓</span>;
+      return <span aria-hidden="true"><IconeMaquinasAtivas color="#000000" width={20} height={20}/></span>;
     case "CANCELADA":
     case "CANCELADO":
-      return <span aria-hidden="true">×</span>;
+      return <span aria-hidden="true"><IconeCancelado color="#000000" width={18} height={18}/></span>;
     case "EM_MANUTENCAO":
-      return <span aria-hidden="true">⚒</span>;
+      return <span aria-hidden="true"><IconeMaquinaManutencao color="#000000" size={23}/></span>;
     default:
-      return <span aria-hidden="true">◷</span>;
+      return <span aria-hidden="true"><IconeSolicitacoesPendentes color="#000000" width={20} height={20}/></span>;
   }
 }
 
@@ -173,6 +170,8 @@ export default function MinhasSolicitacoesPage() {
   const [anexosCard, setAnexosCard] = useState<AnexoSolicitacao[]>([]);
   const [carregandoAnexos, setCarregandoAnexos] = useState(false);
   const [erroAnexos, setErroAnexos] = useState<string | null>(null);
+  const [cancelandoSolicitacao, setCancelandoSolicitacao] = useState(false);
+  const [erroCancelamento, setErroCancelamento] = useState<string | null>(null);
   const [montado, setMontado] = useState(false);
 
   const cardRef = useRef<HTMLElement | null>(null);
@@ -295,7 +294,58 @@ export default function MinhasSolicitacoesPage() {
       return;
     }
 
+    setErroCancelamento(null);
     setSolicitacaoAberta(item);
+  }
+
+  async function cancelarSolicitacaoAberta() {
+    const solicitacao = solicitacaoAberta;
+
+    if (
+      !solicitacao ||
+      normalizar(solicitacao.status) !== "EM_ANALISE" ||
+      cancelandoSolicitacao
+    ) {
+      return;
+    }
+
+    const numero = solicitacao.numero?.trim() || String(solicitacao.id);
+    const confirmou = window.confirm(
+      `Tem certeza de que deseja cancelar a solicitação #${numero}? Esta ação não poderá ser desfeita.`
+    );
+
+    if (!confirmou) return;
+
+    setCancelandoSolicitacao(true);
+    setErroCancelamento(null);
+
+    try {
+      const solicitacaoAtualizada = await cancelarSolicitacaoApi(solicitacao.id);
+
+      // Atualiza o status na tabela sem precisar recarregar a página.
+      setSolicitacoes((anteriores) =>
+        anteriores.map((item) =>
+          String(item.id) === String(solicitacaoAtualizada.id)
+            ? { ...item, ...solicitacaoAtualizada }
+            : item
+        )
+      );
+
+      // Atualiza também o card que está aberto, fazendo o botão desaparecer.
+      setSolicitacaoAberta((atual) =>
+        atual && String(atual.id) === String(solicitacaoAtualizada.id)
+          ? { ...atual, ...solicitacaoAtualizada }
+          : atual
+      );
+    } catch (erro) {
+      setErroCancelamento(
+        erro instanceof Error
+          ? erro.message
+          : "Não foi possível cancelar a solicitação. Tente novamente."
+      );
+    } finally {
+      setCancelandoSolicitacao(false);
+    }
   }
 
   function atualizarFiltro(acao: () => void) {
@@ -340,7 +390,13 @@ export default function MinhasSolicitacoesPage() {
         >
           <header className={styles.cardCabecalho}>
             <div className={styles.tituloCard}>
-              <span className={styles.iconeCard}><IconeDocumento /></span>
+              <span className={styles.iconeCard}>
+                <IconeDocumento 
+                  width={40}
+                  height={40}
+                  strokeWidth={35}
+                />
+              </span>
               <h2 id="titulo-card-solicitacao">Solicitação #{numero}</h2>
             </div>
             <div className={styles.acoesCabecalhoCard}>
@@ -412,6 +468,25 @@ export default function MinhasSolicitacoesPage() {
               ) : (
                 <div className={styles.semEvidencias}>Nenhuma evidência anexada.</div>
               )}
+
+              {statusNormalizado === "EM_ANALISE" && (
+                <div className={styles.acoesSolicitacao}>
+                  <button
+                    type="button"
+                    className={styles.botaoCancelarSolicitacao}
+                    onClick={() => void cancelarSolicitacaoAberta()}
+                    disabled={cancelandoSolicitacao}
+                  >
+                    {cancelandoSolicitacao ? "Cancelando..." : "Cancelar Solicitação"}
+                  </button>
+
+                  {erroCancelamento && (
+                    <p className={styles.erroCancelamento} role="alert">
+                      {erroCancelamento}
+                    </p>
+                  )}
+                </div>
+              )}
             </aside>
           </div>
         </section>
@@ -423,10 +498,14 @@ export default function MinhasSolicitacoesPage() {
   return (
     <section className={styles.painel} aria-labelledby="titulo-minhas-solicitacoes">
       <header className={styles.cabecalho}>
-        <IconeSolicitacoes 
-          color="#000000"
-        />
-        <div>
+        <div className="pt-2">
+          <IconeSolicitacoes 
+            color="#000000"
+            width={25}
+            height={30}
+          />
+        </div>
+        <div className="self-center">
           <h1 id="titulo-minhas-solicitacoes">Minhas solicitações</h1>
           <p>Visualize todas as solicitações do sistema realizadas por você</p>
         </div>

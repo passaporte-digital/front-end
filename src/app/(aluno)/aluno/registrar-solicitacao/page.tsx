@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Cog, FileText, ShieldAlert, ArrowUpNarrowWide, ImagePlus, CirclePlus, Plus } from "lucide-react";
 import { authService } from "@/features/auth";
 import { registrarSolicitacao } from "@/features/solicitacoes";
 import styles from "./page.module.css";
@@ -89,61 +90,139 @@ export default function RegistrarSolicitacaoPage() {
   return (
     <section className={styles.page}>
       <header className={styles.titleCard}>
-        <h1><span aria-hidden="true">＋</span> Registrar solicitação</h1>
+        <h1>
+          <Plus aria-hidden="true" strokeWidth={2.5} /> Registrar solicitação
+        </h1>
         <p>Registre aqui a sua solicitação de manutenção</p>
       </header>
 
       <form className={styles.form} onSubmit={enviar}>
         <div className={styles.fields}>
           <label className={styles.field}>
-            <span className={styles.label}>⚙ Máquina</span>
+            <span className={styles.label}>
+              <Cog aria-hidden="true" /> Máquina
+            </span>
             <select required value={maquinaId} onChange={(event) => setMaquinaId(event.target.value)}>
               <option value="">{carregandoMaquinas ? "Carregando máquinas..." : "Selecione a máquina..."}</option>
               {maquinas.map((maquina) => (
-                <option key={maquina.id} value={maquina.id}>{maquina.codigo ? `${maquina.codigo} — ` : ""}{maquina.nome}</option>
+                <option key={maquina.id} value={maquina.id}>
+                  {maquina.codigo ? `${maquina.codigo} — ` : ""}
+                  {maquina.nome}
+                </option>
               ))}
             </select>
           </label>
 
           <label className={styles.field}>
-            <span className={styles.label}>▣ Categoria Técnica</span>
+            <span className={styles.label}>
+              <ShieldAlert aria-hidden="true" /> Categoria Técnica
+            </span>
             <select required value={tipo} onChange={(event) => setTipo(event.target.value)}>
               <option value="">Selecione o tipo do problema...</option>
-              {CATEGORIAS.map((categoria) => <option key={categoria} value={categoria}>{categoria}</option>)}
+              {CATEGORIAS.map((categoria) => (
+                <option key={categoria} value={categoria}>
+                  {categoria}
+                </option>
+              ))}
             </select>
           </label>
 
           <label className={`${styles.field} ${styles.descriptionField}`}>
-            <span className={styles.label}>▤ Descrição</span>
-            <textarea required maxLength={200} value={descricao} onChange={(event) => setDescricao(event.target.value)} placeholder="Descreva detalhadamente o que ocorreu..." />
+            <span className={styles.label}>
+              <FileText aria-hidden="true" /> Descrição
+            </span>
+            <textarea
+              required
+              maxLength={200}
+              value={descricao}
+              onChange={(event) => setDescricao(event.target.value)}
+              placeholder="Descreva detalhadamente o que ocorreu..."
+            />
             <small className={styles.counter}>{descricao.length}/200</small>
           </label>
 
           <label className={styles.field}>
-            <span className={styles.label}>⚑ Prioridade</span>
+            <span className={styles.label}>
+              <ArrowUpNarrowWide aria-hidden="true" /> Prioridade
+            </span>
             <select required value={prioridade} onChange={(event) => setPrioridade(event.target.value)}>
               <option value="">Escolha o nível de prioridade da sua solicitação...</option>
-              {PRIORIDADES.map((item) => <option key={item} value={item}>{item}</option>)}
+              {PRIORIDADES.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
             </select>
           </label>
         </div>
 
         <div className={styles.evidence}>
-          <span className={styles.label}>♧ Anexar evidências</span>
-          <button className={styles.dropzone} type="button" onClick={() => inputArquivo.current?.click()} onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); selecionarArquivos(event.dataTransfer.files); }}>
-            <span className={styles.plus}>⊕</span>
+          <span className={styles.label}>
+            <ImagePlus aria-hidden="true" /> Anexar evidências
+          </span>
+          <button
+            className={styles.dropzone}
+            type="button"
+            onClick={() => inputArquivo.current?.click()}
+            onDragOver={(event) => event.preventDefault()}
+            onDrop={(event) => {
+              event.preventDefault();
+              selecionarArquivos(event.dataTransfer.files);
+            }}
+          >
+            <CirclePlus className={styles.plus} aria-hidden="true" strokeWidth={1.75} />
             <span>Arraste e solte arquivos aqui ou clique para selecionar.</span>
             <small>Aceitamos JPG, PNG e PDF (Máx. 10MB por arquivo, opcional).</small>
           </button>
-          <input ref={inputArquivo} className={styles.fileInput} type="file" accept="image/jpeg,image/png,application/pdf" multiple onChange={(event) => selecionarArquivos(event.target.files)} />
-          {arquivos.length > 0 && <ul className={styles.fileList}>{arquivos.map((arquivo, indice) => <li key={`${arquivo.name}-${indice}`}>{arquivo.name}<button type="button" aria-label={`Remover ${arquivo.name}`} onClick={() => setArquivos((atuais) => atuais.filter((_, i) => i !== indice))}>×</button></li>)}</ul>}
+          <input
+            ref={inputArquivo}
+            className={styles.fileInput}
+            type="file"
+            accept="image/jpeg,image/png,application/pdf"
+            multiple
+            onChange={(event) => selecionarArquivos(event.target.files)}
+          />
+          {arquivos.length > 0 && (
+            <ul className={styles.fileList}>
+              {arquivos.map((arquivo, indice) => (
+                <li key={`${arquivo.name}-${indice}`}>
+                  {arquivo.name}
+                  <button
+                    type="button"
+                    aria-label={`Remover ${arquivo.name}`}
+                    onClick={() => setArquivos((atuais) => atuais.filter((_, i) => i !== indice))}
+                  >
+                    ×
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
-        {erro && <p className={styles.error} role="alert">{erro}</p>}
-        {sucesso && <p className={styles.success} role="status">{sucesso}</p>}
+        {erro && (
+          <p className={styles.error} role="alert">
+            {erro}
+          </p>
+        )}
+        {sucesso && (
+          <p className={styles.success} role="status">
+            {sucesso}
+          </p>
+        )}
         <div className={styles.actions}>
-          <button className={styles.submit} type="submit" disabled={enviando || carregandoMaquinas || maquinas.length === 0}>
-            {enviando ? "Registrando..." : "Registrar solicitação  ＋"}
+          <button
+            className={styles.submit}
+            type="submit"
+            disabled={enviando || carregandoMaquinas || maquinas.length === 0}
+          >
+            {enviando ? (
+              "Registrando..."
+            ) : (
+              <>
+                Registrar solicitação <Plus aria-hidden="true" strokeWidth={2.25} />
+              </>
+            )}
           </button>
         </div>
       </form>

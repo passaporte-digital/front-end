@@ -8,13 +8,15 @@
 .relato { display: flex; flex-direction: column; gap: 8px; }
 .badges { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
 .status, .prioridade { border-radius: 22px; padding: 9px 28px; font-size: 16px; font-weight: 600; text-decoration: none; color: #111; }
-.status { background: #e5cf00; }
+.statusAnalise { background: #e8d95e; }
+.statusManutencao { background: #ff9500; }
+.statusConcluido { background: #15b000; color: #fff; }
+.statusCancelado { background: #ff4040; color: #fff; }
 .prioridadeBaixa { background: #15b000; }
 .prioridadeMedia { background: #d5bc00; }
 .prioridadeAlta { background: #ff9500; }
 .prioridadeUrgente { background: #ff4040; }
 .prioridadePadrao { background: #aeb8c5; }
-.statusConcluido { background: #15b000; color: #fff; }
 .relato strong { font-size: 18px; }
 .relato p { margin: 0; color: #909090; font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
 .relato small { margin-top: 32px; font-size: 14px; }

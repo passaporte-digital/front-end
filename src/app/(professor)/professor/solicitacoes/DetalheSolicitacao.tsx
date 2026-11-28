@@ -20,6 +20,15 @@ function classeDaPrioridade(valor: string) {
   }
 }
 
+function classeDoStatus(valor: string) {
+  const normalizado = valor.trim().toLocaleUpperCase("pt-BR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replaceAll("_", " ");
+  if (normalizado === "EM ANALISE") return styles.statusAnalise;
+  if (normalizado === "EM MANUTENCAO") return styles.statusManutencao;
+  if (["CONCLUIDO", "CONCLUIDA"].includes(normalizado)) return styles.statusConcluido;
+  if (["CANCELADO", "CANCELADA"].includes(normalizado)) return styles.statusCancelado;
+  return styles.statusAnalise;
+}
+
 export default function DetalheSolicitacao({ id }: { id: string }) {
   const router = useRouter();
   const [item, setItem] = useState<SolicitacaoListagem | null>(null);
@@ -65,7 +74,7 @@ export default function DetalheSolicitacao({ id }: { id: string }) {
       {!item ? <p>{erro || "Carregando solicitação..."}</p> : <>
         <article className={styles.relato}>
           <div className={styles.badges}>
-            <span className={styles.status}>{rotulo(item.status)}</span>
+            <span className={`${styles.status} ${classeDoStatus(item.status)}`}>{rotulo(item.status)}</span>
             <span className={`${styles.prioridade} ${classeDaPrioridade(item.prioridade)}`}>{rotulo(item.prioridade)}</span>
           </div>
           <strong>Relato do aluno:</strong><p>{item.descricao}</p>
