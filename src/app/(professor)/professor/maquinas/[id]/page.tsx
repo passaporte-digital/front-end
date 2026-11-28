@@ -108,7 +108,8 @@ export default function DetalhesMaquinaPage({ id: idInformado }: { id?: string }
   // Dados reais retornados pela API (localhost:8080)
   const codigoOuId = maquina.codigo || (maquina.id ? String(maquina.id).padStart(2, "0") : String(id).padStart(2, "0"));
   const nome = maquina.nome ?? "";
-  const statusTexto = maquina.status || "Status não informado";
+  const statusOriginal = maquina.status || "Status não informado";
+  const statusTexto = statusOriginal.replaceAll("_", " ");
   const descricao = maquina.descricao || "Nenhuma descrição cadastrada no sistema.";
   
   // Datas vindas do banco

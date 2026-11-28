@@ -27,6 +27,15 @@ export interface DetalhesMaquinaProps {
 const IMAGEM_FALLBACK =
   "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80";
 
+function formatarStatus(valor: string) {
+  return valor
+    .replaceAll("_", " ")
+    .toLocaleLowerCase("pt-BR")
+    .replace(/(^| )\p{L}/gu, (letra) =>
+      letra.toLocaleUpperCase("pt-BR")
+    );
+}
+
 export function DetalhesMaquina({
   id = "01",
   nome = "Torno CNC",
@@ -44,7 +53,7 @@ export function DetalhesMaquina({
     : String(finalId);
 
   const finalNome = maquina?.nome || nome;
-  const finalStatus = maquina?.status || status;
+  const finalStatus = formatarStatus(maquina?.status || status);
   const finalData = maquina?.ultimaManutencaoData || ultimaManutencaoData;
   const finalHora = maquina?.ultimaManutencaoHora || ultimaManutencaoHora;
   const finalDescricao = maquina?.descricao || descricao;
