@@ -45,7 +45,7 @@
 .status, .paginacao button, .mensagemErro button { transition: filter 140ms ease, transform 140ms ease, box-shadow 140ms ease; cursor: pointer; }
 .status:hover, .paginacao button:not(:disabled):hover, .mensagemErro button:hover { filter: brightness(.94); transform: translateY(-1px); box-shadow: 0 2px 5px rgb(0 0 0 / 16%); }
 .status:active, .paginacao button:not(:disabled):active, .mensagemErro button:active { transform: translateY(0); }
-.status span { font-size: 18px; line-height: 0; }.statusAnalise { background: #e8d95e; }.statusManutencao { background: #ffb956; }.statusConcluido { background: #15b000; color: #fff; }.statusCancelado { background: #f5aaaa; }.statusPadrao { background: #e5e7eb; }
+.status span { font-size: 18px; line-height: 0; }.statusAnalise { background: #e8d95e; }.statusManutencao { background: #ff9500; }.statusConcluido { background: #15b000; color: #fff; }.statusCancelado { background: #ff4040; color: #fff; }.statusPadrao { background: #e5e7eb; }
 .vazio { margin: 34px 0; text-align: center; color: #666; font-size: 15px; }
 .rodapeTabela { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding: 12px 4px 2px; color: #656565; font-size: 12px; }
 .paginacao { display: flex; gap: 6px; }.paginacao button { width: 30px; height: 30px; border: 1px solid #a9a9a9; border-radius: 6px; background: #fff; color: #454545; font-size: 14px; cursor: pointer; }.paginacao button[aria-current="page"] { background: #dce9fc; color: #1c4d7a; }.paginacao button:disabled { opacity: .45; cursor: default; }
