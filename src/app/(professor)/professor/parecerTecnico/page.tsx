@@ -253,6 +253,7 @@ export default function ParecerTecnicoPage() {
   const [statusMaquina, setStatusMaquina] = useState("EM_MANUTENCAO");
   const [enviando, setEnviando] = useState(false);
   const [feedback, setFeedback] = useState<MensagemFeedback | null>(null);
+  const [sucessoAberto, setSucessoAberto] = useState(false);
 
   const montado = useSyncExternalStore(noopSubscribe, () => true, () => false);
 
@@ -418,12 +419,8 @@ export default function ParecerTecnicoPage() {
       }
 
       if (resposta.status === 201 || (resposta.ok && resposta.status < 300)) {
-        setFeedback({
-          tipo: "feedbackVerde",
-          texto: isOperando
-            ? "Parecer técnico concluído com sucesso e máquina liberada!"
-            : "Parecer técnico gravado com sucesso (máquina mantida em andamento).",
-        });
+        setFeedback(null);
+        setSucessoAberto(true);
         setParecer("");
         setAcoesCorretivas("");
         setAcoesPreventivas("");
@@ -647,6 +644,32 @@ export default function ParecerTecnicoPage() {
 
       {/* Modal no meio da tela com fundo embaçado e escuro */}
       {montado && modalElemento ? createPortal(modalElemento, document.body) : null}
+      {montado && sucessoAberto ? createPortal(
+        <div className={styles.sucessoOverlay} role="presentation">
+          <section
+            className={styles.sucessoCard}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titulo-sucesso-parecer"
+            aria-describedby="descricao-sucesso-parecer"
+          >
+            <div className={styles.iconeSucesso} aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="20" />
+                <path d="m13 24 7 7 15-16" />
+              </svg>
+            </div>
+            <h2 id="titulo-sucesso-parecer">Parecer enviado com sucesso!</h2>
+            <p id="descricao-sucesso-parecer">
+              O parecer foi enviado com sucesso, com todos os detalhes prontos.
+            </p>
+            <button type="button" onClick={() => setSucessoAberto(false)}>
+              Voltar
+            </button>
+          </section>
+        </div>,
+        document.body
+      ) : null}
     </>
   );
 }
