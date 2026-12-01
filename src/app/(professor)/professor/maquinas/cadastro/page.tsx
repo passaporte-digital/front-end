@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import styles from "./cadastro.module.css";
 import { maquinaService } from "./maquinaService";
 import type { MaquinaRequest } from "./maquina";
@@ -237,7 +238,7 @@ export default function TelaCadastroMaquina() {
         </div>
       </form>
 
-      {sucesso && (
+      {sucesso && createPortal(
         <div className={styles.sucessoOverlay}>
           <section
             className={styles.sucessoCard}
@@ -264,7 +265,8 @@ export default function TelaCadastroMaquina() {
               Voltar
             </button>
           </section>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
