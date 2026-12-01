@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { createPortal } from "react-dom";
 import styles from "./cadastro.module.css";
 import { maquinaService } from "./maquinaService";
@@ -26,13 +26,6 @@ export default function TelaCadastroMaquina() {
   const [erro, setErro] = useState<string | null>(null);
   const [sucesso, setSucesso] = useState<string | null>(null);
   const [fazendoUpload, setFazendoUpload] = useState(false);
-
-  useEffect(() => {
-    if (!sucesso) return;
-
-    const temporizador = window.setTimeout(() => setSucesso(null), 2000);
-    return () => window.clearTimeout(temporizador);
-  }, [sucesso]);
 
   function atualizarCampo<T extends keyof MaquinaForm>(campo: T, valor: MaquinaForm[T]) {
     setForm((prev) => ({ ...prev, [campo]: valor }));

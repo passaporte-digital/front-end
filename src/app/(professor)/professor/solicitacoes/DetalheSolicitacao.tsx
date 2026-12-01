@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { solicitacoesService, type SolicitacaoListagem } from "./solicitacoesService";
 import styles from "./[id]/page.module.css";
@@ -48,12 +49,6 @@ export default function DetalheSolicitacao({ id }: { id: string }) {
     }).catch(() => { if (ativo) setErro("Não foi possível carregar a solicitação."); });
     return () => { ativo = false; };
   }, [id]);
-
-  useEffect(() => {
-    if (!sucesso) return;
-    const timer = window.setTimeout(() => setSucesso(false), 2000);
-    return () => window.clearTimeout(timer);
-  }, [sucesso]);
 
   async function encaminhar() {
     if (!prioridade || !categoria || !responsavel.trim()) {
@@ -141,6 +136,16 @@ export default function DetalheSolicitacao({ id }: { id: string }) {
           <button className={styles.enviar} onClick={() => void encaminhar()} disabled={salvando}>{salvando ? "Encaminhando..." : "Encaminhar para Manutenção"}</button>
         </article>
       </>}
-      {sucesso && <div className={styles.sucessoOverlay}><div className={styles.sucesso}><span>✓</span><strong>Solicitação encaminhada com sucesso!</strong><p>A solicitação foi encaminhada e está em aguardo para aprovação do responsável.</p></div></div>}
+      {sucesso && createPortal(
+        <div className={styles.sucessoOverlay}>
+          <section className={styles.sucesso} role="dialog" aria-modal="true" aria-labelledby="sucesso-encaminhamento-titulo">
+            <span aria-hidden="true">✓</span>
+            <strong id="sucesso-encaminhamento-titulo">Solicitação encaminhada com sucesso!</strong>
+            <p>A solicitação foi encaminhada e está em aguardo para aprovação do responsável.</p>
+            <button type="button" onClick={() => setSucesso(false)}>Voltar</button>
+          </section>
+        </div>,
+        document.body
+      )}
   </>;
 }
