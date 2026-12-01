@@ -20,4 +20,7 @@ export type Maquina = {
   ultimaManutencaoData?: string | null;
   ultimaManutencaoHora?: string | null;
   ultimaManutencao?: string | null;
+  criadoEm?: string | null;
+  dataCadastro?: string | null;
+  createdAt?: string | null;
 };
