@@ -311,8 +311,9 @@
 
 .modalConteudo {
   width: 100%;
-  max-width: 860px;
+  max-width: 900px;
   background: #ffffff;
+  border: 1px solid #0068be;
   border-radius: 16px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
   overflow: hidden;
@@ -322,19 +323,21 @@
 }
 
 .modalTabelaCabecalho {
-  background: #e9f2ff;
+  background: #e3edff;
   display: grid;
-  grid-template-columns: 1.2fr 1.3fr 1fr 1.2fr 1fr;
-  padding: 16px 28px;
+  grid-template-columns:
+    minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 0.9fr) minmax(0, 1.1fr) minmax(0, 1fr);
+  padding: 16px 0;
   align-items: center;
-  border-radius: 16px 16px 0 0;
+  border-radius: 0 0 14px 14px;
 }
 
 .modalColunaCabecalho {
   color: #0068be;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 17px;
-  text-align: left;
+  text-align: center;
+  padding: 0 12px;
 }
 
 .modalTabelaLinhas {
@@ -345,66 +348,74 @@
 }
 
 .modalLinha {
+  position: relative;
   display: grid;
-  grid-template-columns: 1.2fr 1.3fr 1fr 1.2fr 1fr;
-  padding: 18px 28px;
+  grid-template-columns:
+    minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 0.9fr) minmax(0, 1.1fr) minmax(0, 1fr);
+  padding: 20px 0;
   align-items: center;
-  border-bottom: 1.5px solid #edf2f9;
   cursor: pointer;
   background: #ffffff;
-  border-left: none;
-  border-right: none;
-  border-top: none;
-  text-align: left;
+  border: none;
+  text-align: center;
   font-family: inherit;
   transition: background-color 0.15s ease;
   width: 100%;
 }
 
-.modalLinha:last-child {
-  border-bottom: none;
-}
-
-.modalLinha:hover {
-  background-color: #f1f6fe;
+.modalLinha::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  height: 1px;
+  background: #5b9bd5;
 }
 
 .colunaTipo {
   font-weight: 700;
   color: #111111;
   font-size: 16px;
-}
-
-.colunaTextoAzul {
-  font-weight: 700;
-  color: #0068be;
-  font-size: 16px;
+  text-align: center;
+  padding: 0 12px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  padding-right: 8px;
+}
+
+.colunaTextoAzul {
+  font-weight: 500;
+  color: #0068be;
+  font-size: 16px;
+  text-align: center;
+  padding: 0 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .colunaStatus {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
 }
 
 .badgeStatus {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 96px;
-  height: 32px;
-  padding: 4px 14px;
-  border-radius: 8px;
-  font-weight: 700;
-  font-size: 15px;
+  min-width: 120px;
+  height: 30px;
+  padding: 4px 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
   color: #ffffff !important;
   text-align: center;
   white-space: nowrap;
   box-sizing: border-box;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
 }
 
 .statusAmarelo {
