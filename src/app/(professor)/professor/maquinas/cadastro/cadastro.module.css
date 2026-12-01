@@ -26,7 +26,7 @@
 .formulario { box-sizing: border-box; display: flex; flex: 1; flex-direction: column; gap: clamp(18px, 3vh, 33px); padding: clamp(14px, 2.2vh, 24px) 17px 8px 22px; }
 .formulario > div:nth-child(2), .formulario > div:nth-child(3) { display: flex; flex: 0 0 auto; flex-direction: column; }
 .formulario > div:nth-child(2) > textarea, .formulario > div:nth-child(3) > div { flex: 0 0 auto; }
-.formulario > div:first-child .rotulo { margin-bottom: 0; }
+.formulario > div:first-child .rotulo { margin-bottom: 15px; }
 .formulario > div:nth-child(2) .rotulo { margin-bottom: 15px; }
 .formulario > div:nth-child(3) { margin-top: 2px; }
 .formulario > div:nth-child(3) .rotulo { margin-bottom: 12px; }
@@ -37,7 +37,9 @@
 .descricao { height: clamp(102px, 13vh, 145px); min-height: clamp(102px, 13vh, 145px); resize: vertical; }
 .campo::placeholder, .descricao::placeholder { color: #707070; opacity: 1; }
 .campo:focus, .descricao:focus { box-shadow: 0 0 0 2px #005eb833; }
-.upload { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; height: clamp(105px, 13.5vh, 150px); min-height: clamp(105px, 13.5vh, 150px); padding: 10px 12px; border: 1px solid #005eb8; border-radius: 11px; background: #e3edff; text-align: center; }
+.upload { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; height: clamp(105px, 13.5vh, 150px); min-height: clamp(105px, 13.5vh, 150px); padding: 10px 12px; border: 1px solid #005eb8; border-radius: 11px; background: #e3edff; text-align: center; cursor: pointer; transition: background .2s, border-color .2s;}
+.upload:hover { background: #d5e5ff; }
+.upload:focus-visible { outline: 2px solid #005eb8; outline-offset: 3px; }
 .adicionar { display: flex; align-items: center; justify-content: center; width: clamp(21px, 3vh, 32px); height: clamp(21px, 3vh, 32px); border: 2px solid currentColor; border-radius: 50%; }
 .mais { font-size: clamp(20px, 2.8vh, 30px); line-height: 1; }
 .instrucao, .ajuda { margin: 0; font-size: clamp(13px, 2.1vh, 21px); }
