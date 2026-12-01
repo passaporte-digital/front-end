@@ -142,22 +142,20 @@ export function obterInfoStatus(status: string) {
       rotulo: "Em manutenção",
     };
   }
-  if (norm.includes("CONCLUID") || norm.includes("CONCLUÍD")) {
-    return {
-      classe: styles.statusVerde,
-      rotulo: "Concluído",
-    };
-  }
-  if (norm.includes("CANCELAD")) {
-    return {
-      classe: styles.statusVermelho,
-      rotulo: "Cancelado",
-    };
-  }
   return {
     classe: styles.statusPadrao,
     rotulo: status || "Pendente",
   };
+}
+
+function estaEmManutencao(status?: string) {
+  const norm = (status || "")
+    .trim()
+    .toUpperCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, "_");
+  return norm.includes("MANUTENCAO");
 }
 
 function formatarTipo(tipo?: string) {
@@ -304,7 +302,7 @@ export default function ParecerTecnicoPage() {
         };
       });
 
-      setSolicitacoes(mapeadas);
+      setSolicitacoes(mapeadas.filter((item) => estaEmManutencao(item.status)));
     } catch (err) {
       setErro(simplificarErroCatch(err, "Não foi possível carregar as solicitações no momento."));
       setSolicitacoes([]);
@@ -495,7 +493,7 @@ export default function ParecerTecnicoPage() {
 
           {!carregando && !erro && solicitacoes.length === 0 && (
             <div className={styles.modalMensagem}>
-              Nenhuma solicitação encontrada no momento.
+              Nenhuma solicitação em manutençãono momento.
             </div>
           )}
 
@@ -511,9 +509,9 @@ export default function ParecerTecnicoPage() {
                   onClick={() => selecionarSolicitacao(item)}
                 >
                   <span className={styles.colunaTipo}>{item.tipo}</span>
-                  <span className={styles.colunaTextoAzul}>{item.descricao}</span>
+                  <span className={styles.colunaTextoAzul}title={item.descricao}>{item.descricao}</span>
                   <span className={styles.colunaTextoAzul}>{item.data}</span>
-                  <span className={styles.colunaTextoAzul}>{item.responsavel}</span>
+                  <span className={styles.colunaTextoAzul}title={item.responsavel}>{item.responsavel}</span>
                   <span className={styles.colunaStatus}>
                     <span className={`${styles.badgeStatus} ${infoStatus.classe}`}>
                       {infoStatus.rotulo}
