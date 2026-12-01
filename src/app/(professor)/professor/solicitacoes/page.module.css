@@ -41,7 +41,24 @@
 .tabela th:nth-child(1) { width: 22%; }.tabela th:nth-child(2) { width: 24%; }.tabela th:nth-child(3) { width: 17%; }.tabela th:nth-child(4) { width: 21%; }.tabela th:nth-child(5) { width: 16%; }
 .tabela td { height: 86px; padding: 6px 8px; border-bottom: 1px solid #83b4e4; font-size: clamp(14px, 1.12vw, 16px); font-weight: 500; text-align: center; vertical-align: middle; overflow-wrap: anywhere; }
 
-.status { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 136px; min-height: 40px; padding: 4px 12px; border-radius: 20px; font-size: clamp(14px, 1.12vw, 16px); font-weight: 500; white-space: nowrap; }
+.status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  width: 190px;
+  height: 40px;
+  box-sizing: border-box;
+
+  padding: 4px 12px;
+  border: none;
+  border-radius: 20px;
+
+  font-size: clamp(14px, 1.12vw, 16px);
+  font-weight: 500;
+  white-space: nowrap;
+}
 .status, .paginacao button, .mensagemErro button { transition: filter 140ms ease, transform 140ms ease, box-shadow 140ms ease; cursor: pointer; }
 .status:hover, .paginacao button:not(:disabled):hover, .mensagemErro button:hover { filter: brightness(.94); transform: translateY(-1px); box-shadow: 0 2px 5px rgb(0 0 0 / 16%); }
 .status:active, .paginacao button:not(:disabled):active, .mensagemErro button:active { transform: translateY(0); }

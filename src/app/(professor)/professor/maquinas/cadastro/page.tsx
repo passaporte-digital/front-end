@@ -167,46 +167,58 @@ export default function TelaCadastroMaquina() {
             />
             Anexar imagem
           </label>
-          <div className={styles.upload}>
+          <div
+            className={styles.upload}
+            onClick={() => document.getElementById("arquivo")?.click()}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                document.getElementById("arquivo")?.click();
+              }
+            }}
+          >
             <img
               src="/images/add-circle.svg"
               alt=""
               aria-hidden="true"
               className={styles.icone}
             />
+          
             <p className={styles.instrucao}>
               Arraste e solte a imagem aqui ou{" "}
-              <button
-                type="button"
-                onClick={() => document.getElementById("arquivo")?.click()}
-                className={styles.selecionar}
-              >
-                clique para selecionar
-              </button>
+              <strong>clique para selecionar</strong>
             </p>
+          
             <p className={styles.ajuda}>
               Aceitamos JPG e PNG (Máx. 10MB por arquivo, opcional)
             </p>
+          
             {fazendoUpload && (
               <p className="mt-2 text-xs font-semibold text-blue-600" role="status">
                 Enviando imagem...
               </p>
             )}
+          
             {!fazendoUpload && form.urlFoto && (
               <p className="mt-2 text-xs font-semibold text-green-600" role="status">
                 Imagem anexada com sucesso.
               </p>
             )}
+          
             <input
               id="arquivo"
               type="file"
               accept="image/jpeg,image/png"
               className="hidden"
+              onClick={(e) => e.stopPropagation()}
               onChange={(e) => {
                 const arquivo = e.target.files?.[0];
                 if (arquivo) {
                   void handleArquivoSelecionado(arquivo);
                 }
+                e.target.value = "";
               }}
             />
           </div>
