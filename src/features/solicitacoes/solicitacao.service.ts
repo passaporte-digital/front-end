@@ -1,6 +1,7 @@
 
 import { authService } from "@/features/auth";
 import type { AnexoSolicitacao, Solicitacao } from "./types";
+import { mensagemErroHttp } from "@/features/api/mensagemErroHttp";
 
 const API_BASE = "/api/backend";
 
@@ -29,21 +30,11 @@ export async function registrarSolicitacao(
   });
 
   if (!resposta.ok) {
-    const detalhe = (await resposta.text().catch(() => "")).trim();
-
-    throw new Error(
-      `Erro ${resposta.status} ao registrar solicitação${detalhe ? `: ${detalhe}` : ""}.`,
-    );
+    throw new Error(await mensagemErroHttp(resposta, "Não foi possível registrar a solicitação. Confira os dados e tente novamente."));
   }
 
   return (await resposta.json()) as Solicitacao;
 }
-
-/**
- * Enquanto o back-end não expõe GET /solicitacoes,
- * essas respostas são tratadas como lista vazia.
- */
-const SEM_ENDPOINT = new Set([404, 405, 501]);
 
 export async function listarSolicitacoes(): Promise<Solicitacao[]> {
   const token = authService.getToken();
@@ -57,16 +48,8 @@ export async function listarSolicitacoes(): Promise<Solicitacao[]> {
     cache: "no-store",
   });
 
-  if (SEM_ENDPOINT.has(resposta.status)) {
-    return [];
-  }
-
   if (!resposta.ok) {
-    const detalhe = (await resposta.text().catch(() => "")).trim();
-
-    throw new Error(
-      `Erro ${resposta.status} ao buscar solicitações${detalhe ? `: ${detalhe}` : ""}.`,
-    );
+    throw new Error(await mensagemErroHttp(resposta, "Não foi possível carregar as solicitações. Tente novamente."));
   }
 
   const dados: unknown = await resposta.json();
@@ -98,19 +81,7 @@ export async function listarMinhasSolicitacoes(
   });
 
   if (!resposta.ok) {
-    const detalhe = (await resposta.text().catch(() => "")).trim();
-
-    if (resposta.status === 401) {
-      throw new Error("Sua sessão expirou. Entre novamente para visualizar suas solicitações.");
-    }
-
-    if (resposta.status === 403) {
-      throw new Error("Seu usuário não possui permissão para consultar esta lista.");
-    }
-
-    throw new Error(
-      `Erro ${resposta.status} ao buscar suas solicitações${detalhe ? `: ${detalhe}` : "."}`
-    );
+    throw new Error(await mensagemErroHttp(resposta, "Não foi possível carregar suas solicitações. Tente novamente."));
   }
 
   const dados: unknown = await resposta.json();
@@ -147,10 +118,7 @@ export async function listarAnexosSolicitacao(
   });
 
   if (!resposta.ok) {
-    const detalhe = (await resposta.text().catch(() => "")).trim();
-    throw new Error(
-      `Não foi possível carregar as evidências da solicitação ${solicitacaoId}${detalhe ? `: ${detalhe}` : "."}`
-    );
+    throw new Error(await mensagemErroHttp(resposta, "Não foi possível carregar as evidências desta solicitação."));
   }
 
   const dados: unknown = await resposta.json();
@@ -223,9 +191,7 @@ export async function cancelarSolicitacao(
       );
     }
 
-    throw new Error(
-      `Erro ${resposta.status} ao cancelar a solicitação${detalhe ? `: ${detalhe}` : "."}`
-    );
+    throw new Error(await mensagemErroHttp(resposta, "Não foi possível cancelar a solicitação. Tente novamente."));
   }
 
   const dados: unknown = await resposta.json();
