@@ -166,6 +166,14 @@
     flex-direction: column;
     gap: 4px;
     margin-top: clamp(12px, 1.48vh, 18px);
+    position: relative;
+}
+
+.evidence .success {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 4px;
 }
 
 .dropzone {
