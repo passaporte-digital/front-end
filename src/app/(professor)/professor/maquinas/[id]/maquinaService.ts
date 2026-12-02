@@ -1,5 +1,6 @@
 import type { MaquinaDetalhes } from "./maquina";
 import { getToken } from "./auth";
+import { mensagemErroHttp } from "@/features/api/mensagemErroHttp";
 
 const API_BASE = "/api/backend";
 
@@ -22,8 +23,7 @@ async function obterMaquinaPorId(id: string | number): Promise<MaquinaDetalhes> 
   });
 
   if (!resposta.ok) {
-    const corpo = await resposta.text().catch(() => "");
-    throw new Error(`Erro ao buscar máquina #${id} (${resposta.status}): ${corpo || resposta.statusText}`);
+    throw new Error(await mensagemErroHttp(resposta, `Não foi possível carregar a máquina #${id}. Tente novamente.`));
   }
 
   return await resposta.json();

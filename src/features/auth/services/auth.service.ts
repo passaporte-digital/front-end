@@ -1,4 +1,5 @@
 import type { LoginCredentials, AuthResponse, UsuarioAtual } from "../types/auth.types";
+import { mensagemErroHttp } from "@/features/api/mensagemErroHttp";
 
 const API_BASE = "/api/backend";
 
@@ -16,11 +17,10 @@ export const authService = {
         });
 
         if (!response.ok) {
-            const errorDetails = await response.text().catch(() => "");
             if (response.status === 401 || response.status === 403) {
                 throw new Error("Email ou senha incorretos.");
             }
-            throw new Error(`Erro ${response.status}: ${errorDetails || "Falha na autenticação"}`);
+            throw new Error(await mensagemErroHttp(response, "Não foi possível entrar. Tente novamente."));
         }
 
         const rawText = await response.text();
@@ -74,7 +74,7 @@ export const authService = {
         });
 
         if (!response.ok) {
-            throw new Error(`Erro ${response.status}: não foi possível carregar o usuário logado.`);
+            throw new Error(await mensagemErroHttp(response, "Não foi possível carregar o usuário logado. Tente novamente."));
         }
 
         const usuario: UsuarioAtual = await response.json();

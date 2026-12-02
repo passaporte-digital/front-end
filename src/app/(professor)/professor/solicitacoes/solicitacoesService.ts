@@ -1,4 +1,5 @@
 import { authService } from "@/features/auth";
+import { mensagemErroHttp } from "@/features/api/mensagemErroHttp";
 
 export type SolicitacaoListagem = {
   id: number | string;
@@ -25,7 +26,7 @@ async function buscarLista<T>(recurso: string, signal?: AbortSignal): Promise<T[
     signal,
   });
   if (!resposta.ok) {
-    throw new Error(`Não foi possível carregar ${recurso} (HTTP ${resposta.status}).`);
+    throw new Error(await mensagemErroHttp(resposta, `Não foi possível carregar ${recurso}. Tente novamente.`));
   }
   const dados: unknown = await resposta.json();
   if (!Array.isArray(dados)) throw new Error(`A API retornou uma lista de ${recurso} inválida.`);
@@ -43,6 +44,6 @@ export const solicitacoesService = {
       body: JSON.stringify({ solicitacaoId: Number(id), prioridade, categoriaTecnica, nomeResponsavel }),
       cache: "no-store",
     });
-    if (!resposta.ok) throw new Error(`Não foi possível encaminhar a solicitação (HTTP ${resposta.status}).`);
+    if (!resposta.ok) throw new Error(await mensagemErroHttp(resposta, "Não foi possível encaminhar a solicitação. Tente novamente."));
   },
 };

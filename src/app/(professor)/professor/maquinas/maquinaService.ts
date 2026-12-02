@@ -1,5 +1,6 @@
 import type { Maquina } from "./maquina";
 import { getToken } from "./cadastro/auth";
+import { mensagemErroHttp } from "@/features/api/mensagemErroHttp";
 
 // Passa pelo proxy same-origin (`/api/backend` → `NEXT_PUBLIC_API_URL`), que
 // evita o bloqueio de CORS da API nas rotas protegidas por JWT.
@@ -45,10 +46,7 @@ export const maquinaService = {
     });
 
     if (!resposta.ok) {
-      const detalhe = (await resposta.text().catch(() => "")).trim();
-      throw new Error(
-        `Erro ${resposta.status} ao buscar máquinas${detalhe ? `: ${detalhe}` : ""}.`
-      );
+      throw new Error(await mensagemErroHttp(resposta, "Não foi possível carregar as máquinas. Tente novamente."));
     }
 
     const dados = await resposta.json();

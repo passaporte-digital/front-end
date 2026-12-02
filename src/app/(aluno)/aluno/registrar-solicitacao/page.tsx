@@ -4,12 +4,13 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Cog, FileText, ShieldAlert, ArrowUpNarrowWide, ImagePlus, CirclePlus, Plus } from "lucide-react";
 import { authService } from "@/features/auth";
 import { registrarSolicitacao } from "@/features/solicitacoes";
+import { mensagemErroHttp } from "@/features/api/mensagemErroHttp";
 import styles from "./page.module.css";
 
 type Maquina = { id: number; nome: string; codigo?: string };
 
 const API_BASE = "/api/backend";
-const CATEGORIAS = ["MECANICA", "ELETRICA", "HIDRAULICA", "PNEUMATICA", "AUTOMACAO"];
+const CATEGORIAS = ["CORRETIVA", "PREVENTIVA", "MECANICA", "ELETRICA", "HIDRAULICA", "PNEUMATICA", "OUTROS"];
 const PRIORIDADES = ["BAIXA", "MEDIA", "ALTA"];
 const MAX_ARQUIVO_BYTES = 10 * 1024 * 1024;
 const TIPOS_ARQUIVO = ["image/jpeg", "image/png", "application/pdf"];
@@ -34,7 +35,7 @@ export default function RegistrarSolicitacaoPage() {
       cache: "no-store",
     })
       .then(async (resposta) => {
-        if (!resposta.ok) throw new Error("Não foi possível carregar as máquinas.");
+        if (!resposta.ok) throw new Error(await mensagemErroHttp(resposta, "Não foi possível carregar as máquinas. Tente novamente."));
         const dados: unknown = await resposta.json();
         if (!Array.isArray(dados)) throw new Error("A API retornou uma lista inválida de máquinas.");
         setMaquinas(dados as Maquina[]);

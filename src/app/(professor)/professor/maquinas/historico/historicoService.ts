@@ -1,4 +1,5 @@
 import { authService } from "@/features/auth";
+import { mensagemErroHttp } from "@/features/api/mensagemErroHttp";
 
 export type MaquinaHistorico = {
   id: number | string;
@@ -41,10 +42,7 @@ async function listar<T>(recurso: string, signal: AbortSignal): Promise<T[]> {
   });
 
   if (!resposta.ok) {
-    if (recurso === "solicitacoes" && [404, 405, 501].includes(resposta.status)) {
-      throw new Error("A API ainda não disponibiliza a consulta de solicitações para montar o histórico por máquina.");
-    }
-    throw new Error(`Não foi possível carregar ${recurso} (HTTP ${resposta.status}).`);
+    throw new Error(await mensagemErroHttp(resposta, `Não foi possível carregar ${recurso}. Tente novamente.`));
   }
 
   const dados: unknown = await resposta.json();
