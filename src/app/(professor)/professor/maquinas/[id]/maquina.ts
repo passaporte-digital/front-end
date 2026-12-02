@@ -9,6 +9,7 @@ export type MaquinaDetalhes = {
   ultimaManutencaoData?: string | null;
   ultimaManutencaoHora?: string | null;
   ultimaManutencao?: string | null;
+  ultimaManutencaoEm?: string | null;
   dataAtualizacao?: string | null;
   criadoEm?: string | null;
 };

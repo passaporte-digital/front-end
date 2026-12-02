@@ -9,6 +9,13 @@ import type { MaquinaDetalhes } from "./maquina";
 
 const IMAGEM_FALLBACK = "/images/maquinas/sem-imagem.svg";
 
+function formatarDataHoraManutencao(valor?: string | null): string | null {
+  if (!valor) return null;
+  const data = new Date(valor);
+  if (Number.isNaN(data.getTime())) return null;
+  return new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" }).format(data);
+}
+
 export default function DetalhesMaquinaPage({ id: idInformado }: { id?: string } = {}) {
   const params = useParams<{ id: string }>();
   const id = idInformado ?? params?.id;
@@ -113,8 +120,9 @@ export default function DetalhesMaquinaPage({ id: idInformado }: { id?: string }
   const descricao = maquina.descricao || "Nenhuma descrição cadastrada no sistema.";
   
   // Datas vindas do banco
-  const dataManutencao = maquina.ultimaManutencaoData || maquina.ultimaManutencao || "Não foi registrada ainda";
-  const horaManutencao = maquina.ultimaManutencaoHora || "";
+  const dataHoraManutencao = formatarDataHoraManutencao(maquina.ultimaManutencaoEm);
+  const dataManutencao = dataHoraManutencao || maquina.ultimaManutencaoData || maquina.ultimaManutencao || "Não foi registrada ainda";
+  const horaManutencao = dataHoraManutencao ? "" : maquina.ultimaManutencaoHora || "";
 
   const foto = maquina.urlFoto || maquina.url_foto || IMAGEM_FALLBACK;
   const fotoExibida = fotoComErro ? IMAGEM_FALLBACK : foto;
