@@ -13,7 +13,25 @@ const IMAGEM_FALLBACK = "/images/maquinas/sem-imagem.svg";
 
 /** Carrega somente as máquinas cadastradas na API. */
 async function carregarMaquinas(): Promise<Maquina[]> {
-  return maquinaService.listarMaquinas();
+  const maquinas = await maquinaService.listarMaquinas();
+
+  // Prioriza a data de cadastro quando a API a fornece; IDs numéricos
+  // decrescentes mantêm as máquinas recém-criadas no topo como fallback.
+  return [...maquinas].sort((a, b) => {
+    const dataA = Date.parse(a.criadoEm || a.dataCadastro || a.createdAt || "");
+    const dataB = Date.parse(b.criadoEm || b.dataCadastro || b.createdAt || "");
+    if (Number.isFinite(dataA) && Number.isFinite(dataB) && dataA !== dataB) {
+      return dataB - dataA;
+    }
+
+    const idA = Number(a.id);
+    const idB = Number(b.id);
+    if (Number.isFinite(idA) && Number.isFinite(idB) && idA !== idB) {
+      return idB - idA;
+    }
+
+    return Number.isFinite(dataA) ? dataB - dataA : 0;
+  });
 }
 
 type StatusCard = {

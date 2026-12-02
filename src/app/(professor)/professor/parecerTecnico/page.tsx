@@ -142,22 +142,20 @@ export function obterInfoStatus(status: string) {
       rotulo: "Em manutenção",
     };
   }
-  if (norm.includes("CONCLUID") || norm.includes("CONCLUÍD")) {
-    return {
-      classe: styles.statusVerde,
-      rotulo: "Concluído",
-    };
-  }
-  if (norm.includes("CANCELAD")) {
-    return {
-      classe: styles.statusVermelho,
-      rotulo: "Cancelado",
-    };
-  }
   return {
     classe: styles.statusPadrao,
     rotulo: status || "Pendente",
   };
+}
+
+function estaEmManutencao(status?: string) {
+  const norm = (status || "")
+    .trim()
+    .toUpperCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, "_");
+  return norm.includes("MANUTENCAO");
 }
 
 function formatarTipo(tipo?: string) {
@@ -255,6 +253,7 @@ export default function ParecerTecnicoPage() {
   const [statusMaquina, setStatusMaquina] = useState("EM_MANUTENCAO");
   const [enviando, setEnviando] = useState(false);
   const [feedback, setFeedback] = useState<MensagemFeedback | null>(null);
+  const [sucessoAberto, setSucessoAberto] = useState(false);
 
   const montado = useSyncExternalStore(noopSubscribe, () => true, () => false);
 
@@ -304,7 +303,7 @@ export default function ParecerTecnicoPage() {
         };
       });
 
-      setSolicitacoes(mapeadas);
+      setSolicitacoes(mapeadas.filter((item) => estaEmManutencao(item.status)));
     } catch (err) {
       setErro(simplificarErroCatch(err, "Não foi possível carregar as solicitações no momento."));
       setSolicitacoes([]);
@@ -379,7 +378,7 @@ export default function ParecerTecnicoPage() {
 
       const payload = {
         solicitacaoId: solicitacaoIdNumerico,
-        dataFim: isOperando ? new Date(Date.now() + 60000).toISOString() : null,
+        dataFim: isOperando ? new Date().toISOString() : null,
         nomeResponsavel:
           solicitacaoSelecionada.responsavel && solicitacaoSelecionada.responsavel !== "Não atribuído"
             ? solicitacaoSelecionada.responsavel
@@ -420,12 +419,8 @@ export default function ParecerTecnicoPage() {
       }
 
       if (resposta.status === 201 || (resposta.ok && resposta.status < 300)) {
-        setFeedback({
-          tipo: "feedbackVerde",
-          texto: isOperando
-            ? "Parecer técnico concluído com sucesso e máquina liberada!"
-            : "Parecer técnico gravado com sucesso (máquina mantida em andamento).",
-        });
+        setFeedback(null);
+        setSucessoAberto(true);
         setParecer("");
         setAcoesCorretivas("");
         setAcoesPreventivas("");
@@ -495,7 +490,7 @@ export default function ParecerTecnicoPage() {
 
           {!carregando && !erro && solicitacoes.length === 0 && (
             <div className={styles.modalMensagem}>
-              Nenhuma solicitação encontrada no momento.
+              Nenhuma solicitação em manutençãono momento.
             </div>
           )}
 
@@ -511,9 +506,9 @@ export default function ParecerTecnicoPage() {
                   onClick={() => selecionarSolicitacao(item)}
                 >
                   <span className={styles.colunaTipo}>{item.tipo}</span>
-                  <span className={styles.colunaTextoAzul}>{item.descricao}</span>
+                  <span className={styles.colunaTextoAzul}title={item.descricao}>{item.descricao}</span>
                   <span className={styles.colunaTextoAzul}>{item.data}</span>
-                  <span className={styles.colunaTextoAzul}>{item.responsavel}</span>
+                  <span className={styles.colunaTextoAzul}title={item.responsavel}>{item.responsavel}</span>
                   <span className={styles.colunaStatus}>
                     <span className={`${styles.badgeStatus} ${infoStatus.classe}`}>
                       {infoStatus.rotulo}
@@ -649,6 +644,32 @@ export default function ParecerTecnicoPage() {
 
       {/* Modal no meio da tela com fundo embaçado e escuro */}
       {montado && modalElemento ? createPortal(modalElemento, document.body) : null}
+      {montado && sucessoAberto ? createPortal(
+        <div className={styles.sucessoOverlay} role="presentation">
+          <section
+            className={styles.sucessoCard}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titulo-sucesso-parecer"
+            aria-describedby="descricao-sucesso-parecer"
+          >
+            <div className={styles.iconeSucesso} aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="20" />
+                <path d="m13 24 7 7 15-16" />
+              </svg>
+            </div>
+            <h2 id="titulo-sucesso-parecer">Parecer enviado com sucesso!</h2>
+            <p id="descricao-sucesso-parecer">
+              O parecer foi enviado com sucesso, com todos os detalhes prontos.
+            </p>
+            <button type="button" onClick={() => setSucessoAberto(false)}>
+              Voltar
+            </button>
+          </section>
+        </div>,
+        document.body
+      ) : null}
     </>
   );
 }

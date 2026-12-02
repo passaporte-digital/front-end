@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { createPortal } from "react-dom";
 import styles from "./cadastro.module.css";
 import { maquinaService } from "./maquinaService";
 import type { MaquinaRequest } from "./maquina";
@@ -24,14 +25,8 @@ export default function TelaCadastroMaquina() {
   const [salvando, setSalvando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const [sucesso, setSucesso] = useState<string | null>(null);
+  const [arquivoInvalido, setArquivoInvalido] = useState(false);
   const [fazendoUpload, setFazendoUpload] = useState(false);
-
-  useEffect(() => {
-    if (!sucesso) return;
-
-    const temporizador = window.setTimeout(() => setSucesso(null), 2000);
-    return () => window.clearTimeout(temporizador);
-  }, [sucesso]);
 
   function atualizarCampo<T extends keyof MaquinaForm>(campo: T, valor: MaquinaForm[T]) {
     setForm((prev) => ({ ...prev, [campo]: valor }));
@@ -43,12 +38,14 @@ export default function TelaCadastroMaquina() {
     }
 
     if (!TIPOS_IMAGEM_ACEITOS.includes(arquivo.type)) {
-      setErro("Formato inválido. Envie uma imagem JPG ou PNG.");
+      setErro(null);
+      setArquivoInvalido(true);
       return;
     }
 
     if (arquivo.size > TAMANHO_MAXIMO_BYTES) {
-      setErro("Imagem muito grande. O tamanho máximo é 10MB.");
+      setErro(null);
+      setArquivoInvalido(true);
       return;
     }
 
@@ -237,7 +234,7 @@ export default function TelaCadastroMaquina() {
         </div>
       </form>
 
-      {sucesso && (
+      {sucesso && createPortal(
         <div className={styles.sucessoOverlay}>
           <section
             className={styles.sucessoCard}
@@ -264,7 +261,39 @@ export default function TelaCadastroMaquina() {
               Voltar
             </button>
           </section>
-        </div>
+        </div>,
+        document.body
+      )}
+      {arquivoInvalido && createPortal(
+        <div className={styles.sucessoOverlay}>
+          <section
+            className={styles.arquivoInvalidoCard}
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="titulo-arquivo-invalido"
+            aria-describedby="descricao-arquivo-invalido"
+          >
+            <div className={styles.iconeErroArquivo} aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M20.5 6.8a4 4 0 0 1 7 0l17 29.5a4 4 0 0 1-3.5 6H7a4 4 0 0 1-3.5-6l17-29.5Z" />
+                <path d="M24 17v12" />
+                <circle cx="24" cy="35" r="1" />
+              </svg>
+            </div>
+            <h2 id="titulo-arquivo-invalido">Arquivo inválido!</h2>
+            <p id="descricao-arquivo-invalido">
+              Verifique se o arquivo está no padrão aceito: JPG ou PNG de até 10 MB.
+            </p>
+            <button
+              type="button"
+              className={styles.voltarSucesso}
+              onClick={() => setArquivoInvalido(false)}
+            >
+              Voltar
+            </button>
+          </section>
+        </div>,
+        document.body
       )}
     </div>
   );

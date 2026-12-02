@@ -295,6 +295,48 @@
 }
 
 /* Modal no centro da tela com fundo embaçado e escuro */
+.sucessoOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(0 0 0 / 58%);
+}
+
+.sucessoCard {
+  display: flex;
+  width: min(100%, 320px);
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 20px 16px;
+  border: 1px solid #005eb8;
+  border-radius: 14px;
+  background: #fff;
+  color: #111;
+  text-align: center;
+  box-shadow: 0 8px 28px #00000035;
+}
+
+.iconeSucesso {
+  display: grid;
+  width: 72px;
+  height: 72px;
+  place-items: center;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: #e5f3e9;
+}
+
+.iconeSucesso svg { width: 60px; height: 60px; }
+.iconeSucesso circle { stroke: #5a9568; stroke-width: 4; }
+.iconeSucesso path { stroke: #379653; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.sucessoCard h2 { margin: 0 0 18px; font-size: 19px; font-weight: 700; line-height: 1.4; }
+.sucessoCard p { margin: 0 0 58px; font-size: 14px; line-height: 1.5; }
+.sucessoCard button { width: min(100%, 174px); min-height: 40px; border: 1px solid #005eb8; border-radius: 999px; background: #e3edff; color: #111; font: inherit; font-weight: 700; cursor: pointer; }
+.sucessoCard button:hover { background: #c1d8fc; }
+
 .modalOverlay {
   position: fixed;
   inset: 0;
@@ -311,8 +353,9 @@
 
 .modalConteudo {
   width: 100%;
-  max-width: 860px;
+  max-width: 900px;
   background: #ffffff;
+  border: 1px solid #0068be;
   border-radius: 16px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
   overflow: hidden;
@@ -322,19 +365,21 @@
 }
 
 .modalTabelaCabecalho {
-  background: #e9f2ff;
+  background: #e3edff;
   display: grid;
-  grid-template-columns: 1.2fr 1.3fr 1fr 1.2fr 1fr;
-  padding: 16px 28px;
+  grid-template-columns:
+    minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 0.9fr) minmax(0, 1.1fr) minmax(0, 1fr);
+  padding: 16px 0;
   align-items: center;
-  border-radius: 16px 16px 0 0;
+  border-radius: 0 0 14px 14px;
 }
 
 .modalColunaCabecalho {
   color: #0068be;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 17px;
-  text-align: left;
+  text-align: center;
+  padding: 0 12px;
 }
 
 .modalTabelaLinhas {
@@ -345,66 +390,74 @@
 }
 
 .modalLinha {
+  position: relative;
   display: grid;
-  grid-template-columns: 1.2fr 1.3fr 1fr 1.2fr 1fr;
-  padding: 18px 28px;
+  grid-template-columns:
+    minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 0.9fr) minmax(0, 1.1fr) minmax(0, 1fr);
+  padding: 20px 0;
   align-items: center;
-  border-bottom: 1.5px solid #edf2f9;
   cursor: pointer;
   background: #ffffff;
-  border-left: none;
-  border-right: none;
-  border-top: none;
-  text-align: left;
+  border: none;
+  text-align: center;
   font-family: inherit;
   transition: background-color 0.15s ease;
   width: 100%;
 }
 
-.modalLinha:last-child {
-  border-bottom: none;
-}
-
-.modalLinha:hover {
-  background-color: #f1f6fe;
+.modalLinha::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  height: 1px;
+  background: #5b9bd5;
 }
 
 .colunaTipo {
   font-weight: 700;
   color: #111111;
   font-size: 16px;
-}
-
-.colunaTextoAzul {
-  font-weight: 700;
-  color: #0068be;
-  font-size: 16px;
+  text-align: center;
+  padding: 0 12px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  padding-right: 8px;
+}
+
+.colunaTextoAzul {
+  font-weight: 500;
+  color: #0068be;
+  font-size: 16px;
+  text-align: center;
+  padding: 0 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .colunaStatus {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
 }
 
 .badgeStatus {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 96px;
-  height: 32px;
-  padding: 4px 14px;
-  border-radius: 8px;
-  font-weight: 700;
-  font-size: 15px;
+  min-width: 120px;
+  height: 30px;
+  padding: 4px 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
   color: #ffffff !important;
   text-align: center;
   white-space: nowrap;
   box-sizing: border-box;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
 }
 
 .statusAmarelo {
