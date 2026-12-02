@@ -6,6 +6,9 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { maquinaService } from "./maquinaService";
 import type { MaquinaDetalhes } from "./maquina";
+import IconeCalendarioCard from "@/components/layout/IconeCalendarioCard";
+import IconeMaquinaCard from "@/components/layout/IconeMaquinaCard";
+import IconeDocumento from "@/components/layout/IconeDocumento";
 
 const IMAGEM_FALLBACK = "/images/maquinas/sem-imagem.svg";
 
@@ -131,28 +134,18 @@ export default function DetalhesMaquinaPage({ id: idInformado }: { id?: string }
   return (
     <div className="flex justify-center font-sans">
       {/* Card Principal - Idêntico ao da foto, com dados reais da API */}
-      <div className="mx-auto w-full max-w-[860px] p-5 text-neutral-900 xl:p-8">
+      <div className="mx-auto w-full max-w-[860px] p-3 text-neutral-900 xl:p-5">
         
         {/* Cabeçalho */}
-        <div className="flex flex-col gap-4 border-b border-[#9fc2e4] pb-5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-4 border-b border-[#9fc2e4] pb-2 lg:flex-row lg:items-center lg:justify-between">
           {/* Esquerda: Ícone do documento + Título e Subtítulo */}
           <div className="flex items-center gap-3">
-            <div className="flex-shrink-0 text-[#005eb8]">
+            <div className="mb-5">
               {/* Ícone de documento com enrolamento na base igual ao da foto */}
-              <svg
-                className="w-11 h-11 md:w-12 md:h-12"
-                viewBox="0 0 44 48"
-                fill="none"
-                stroke="#005eb8"
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M11 5 C11 3.9 11.9 3 13 3 H34 C35.1 3 36 3.9 36 5 V35.5 C36 35.5 36 38.5 32 38.5 H10 C7 38.5 5 36.5 5 34 C5 31.5 7 29.5 10 29.5 H37" />
-                <line x1="14" y1="12" x2="28" y2="12" strokeWidth="2.8" />
-                <line x1="14" y1="18" x2="28" y2="18" strokeWidth="2.8" />
-                <line x1="14" y1="24" x2="22" y2="24" strokeWidth="2.8" />
-              </svg>
+              <IconeDocumento
+                width={40}
+                height={40}
+              />
             </div>
 
             <div>
@@ -182,72 +175,48 @@ export default function DetalhesMaquinaPage({ id: idInformado }: { id?: string }
         </div>
 
         {/* Seção Central Dividida */}
-        <div className="grid grid-cols-1 gap-5 xl:grid-cols-12 mt-5">
+        <div className="grid grid-cols-1 gap-5 xl:grid-cols-12 mt-2">
           {/* Lado Esquerdo: Informações Técnicas e Descrição (~58%) */}
           <div className="xl:col-span-7 flex flex-col gap-6 xl:pr-7 xl:border-r border-[#9fc2e4]">
             {/* Topo do Lado Esquerdo: Máquina e Última Manutenção */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-4 border-b border-[#9fc2e4]">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-2 border-b border-[#9fc2e4]">
               {/* Bloco Máquina */}
               <div className="md:pr-4 md:border-r border-[#9fc2e4]">
-                <div className="flex items-center gap-2 text-[#005eb8] font-bold text-sm md:text-[14px]">
+                <div className="flex items-center justify-center gap-2 text-[#005eb8] font-bold text-lg md:text-[20px]">
                   {/* Ícone de Máquina */}
-                  <svg
-                    className="w-4 h-4 flex-shrink-0"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    stroke="#005eb8"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <circle cx="5" cy="10" r="3" />
-                    <path d="M8 8h9v4H8" />
-                    <line x1="12" y1="5" x2="12" y2="8" />
-                    <line x1="15" y1="5" x2="15" y2="8" />
-                    <circle cx="5" cy="10" r="1" fill="#005eb8" />
-                  </svg>
+                  <IconeMaquinaCard
+                    width={22}
+                    height={22}
+                  />
                   <span>Máquina</span>
                 </div>
-                <p className="mt-2 min-w-0 break-words [overflow-wrap:anywhere] text-base md:text-[17px] font-extrabold text-black tracking-tight">
+                <p className="mt-0 min-w-0 items-center justify-self-center break-words [overflow-wrap:anywhere] text-base md:text-[15px] font-semibold text-black tracking-tight">
                   {nome}
                 </p>
               </div>
 
               {/* Bloco Última Manutenção */}
               <div className="md:pl-3">
-                <div className="flex items-center gap-2 text-[#005eb8] font-bold text-sm md:text-[14px]">
+                <div className="flex items-center justify-center gap-1 text-[#005eb8] font-bold text-sm md:text-[17px]">
                   {/* Ícone de Calendário */}
-                  <svg
-                    className="w-4 h-4 flex-shrink-0"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    stroke="#005eb8"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <rect x="2" y="4" width="16" height="14" rx="2" />
-                    <line x1="6" y1="2" x2="6" y2="5" />
-                    <line x1="14" y1="2" x2="14" y2="5" />
-                    <line x1="2" y1="8" x2="18" y2="8" />
-                    <rect x="5" y="11" width="2" height="2" fill="#005eb8" />
-                    <rect x="9" y="11" width="2" height="2" fill="#005eb8" />
-                    <rect x="13" y="11" width="2" height="2" fill="#005eb8" />
-                  </svg>
+                  <IconeCalendarioCard
+                    width={22}
+                    height={22}
+                  />
                   <span>Última Manutenção</span>
                 </div>
-                <p className="mt-2 text-base md:text-[17px] font-extrabold text-black tracking-tight whitespace-pre">
+                <p className="mt-2 items-center justify-self-center text-base md:text-[15px] font-semibold text-black tracking-tight whitespace-pre">
                   {dataManutencao} {horaManutencao}
                 </p>
               </div>
             </div>
 
             {/* Base do Lado Esquerdo: Descrição */}
-            <div className="pt-4">
-              <h2 className="text-[#005eb8] font-bold text-sm md:text-[15px] mb-2">
+            <div className="">
+              <h2 className="text-[#005eb8] font-bold text-sm md:text-[20px] mb-0">
                 Descrição
               </h2>
-              <p className="min-w-0 break-words [overflow-wrap:anywhere] text-xs md:text-[13px] text-[#2b2b2b] leading-[1.65] text-justify md:text-left">
+              <p className="min-w-0 break-words [overflow-wrap:anywhere] font-semibold text-xs md:text-[15px] text-[#2b2b2b] leading-[1.65] text-justify md:text-left">
                 {descricao}
               </p>
             </div>
@@ -255,10 +224,10 @@ export default function DetalhesMaquinaPage({ id: idInformado }: { id?: string }
 
           {/* Lado Direito: Evidências (~42%) */}
           <div className="xl:col-span-5 flex flex-col items-center justify-start xl:pl-7 pt-5 xl:pt-0">
-            <h2 className="text-[#005eb8] font-bold text-sm md:text-[15px] mb-2.5 text-center">
+            <h2 className="text-[#005eb8] font-bold text-sm md:text-[20px] mb-2.5 text-center">
               Evidências
             </h2>
-            <div className="w-full relative rounded-[18px] overflow-hidden border-2 border-[#3c7fbe] shadow-sm bg-slate-100 aspect-[16/10]">
+            <div className="w-full relative rounded-[18px] overflow-hidden border-1 border-[#3c7fbe] shadow-sm bg-slate-100 aspect-[16/10]">
               <Image
                 src={fotoExibida}
                 alt={`Evidências ${nome}`}
