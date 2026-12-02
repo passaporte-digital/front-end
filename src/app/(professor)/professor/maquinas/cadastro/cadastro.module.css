@@ -43,6 +43,9 @@
 .adicionar { display: flex; align-items: center; justify-content: center; width: clamp(21px, 3vh, 32px); height: clamp(21px, 3vh, 32px); border: 2px solid currentColor; border-radius: 50%; }
 .mais { font-size: clamp(20px, 2.8vh, 30px); line-height: 1; }
 .instrucao, .ajuda { margin: 0; font-size: clamp(13px, 2.1vh, 21px); }
+.upload .instrucao, .upload .ajuda { font-size: clamp(11px, 1.5vh, 15px); line-height: 1.25; }
+.upload [role="status"] { margin-top: 0; font-size: 11px; line-height: 1.2; }
+.upload:has([role="status"]) { gap: 3px; padding-block: 6px; }
 .selecionar { border: 0; padding: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
 .selecionar:hover { text-decoration: underline; }
 .selecionar:focus-visible { outline: 2px solid #005eb8; outline-offset: 3px; }
@@ -52,8 +55,13 @@
 .registrar > span { font-size: clamp(23px, 2.8vh, 30px); font-weight: 400; line-height: 1; }
 .registrar:hover { background: #004a91; }
 .registrar:disabled { cursor: not-allowed; opacity: .6; }
-.sucessoOverlay { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgb(0 0 0 / 58%); }
+.sucessoOverlay { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgb(0 0 0 / 58%); }
 .sucessoCard { display: flex; width: min(100%, 320px); flex-direction: column; align-items: center; border: 1px solid #005eb8; border-radius: 14px; background: #fff; padding: 18px 20px 16px; color: #111; text-align: center; box-shadow: 0 8px 28px #00000035; }
+.arquivoInvalidoCard { display: flex; width: min(100%, 290px); min-height: 260px; flex-direction: column; align-items: center; justify-content: center; border: 2px solid #005eb8; border-radius: 14px; background: #fff; padding: 18px 20px; color: #111; text-align: center; box-shadow: 0 8px 28px #00000035; }
+.iconeErroArquivo { display: flex; width: 62px; height: 62px; align-items: center; justify-content: center; margin-bottom: 16px; border-radius: 50%; background: #ffd2d2; color: #f02e35; }
+.iconeErroArquivo svg { width: 42px; height: 42px; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.arquivoInvalidoCard h2 { margin: 0 0 18px; font-size: 16px; font-weight: 700; line-height: 1.35; }
+.arquivoInvalidoCard p { margin: 0 0 26px; font-size: 13px; line-height: 1.5; }
 .iconeSucesso { display: flex; width: 54px; height: 54px; align-items: center; justify-content: center; margin-bottom: 10px; border-radius: 50%; background: #e5f3e9; color: #5a9568; }
 .iconeSucesso svg { width: 46px; height: 46px; stroke: currentColor; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
 .iconeSucesso circle { stroke: currentColor; }
