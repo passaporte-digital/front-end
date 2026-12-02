@@ -224,7 +224,7 @@ export default function DetalhesMaquinaPage({ id: idInformado }: { id?: string }
 
           {/* Lado Direito: Evidências (~42%) */}
           <div className="xl:col-span-5 flex flex-col items-center justify-start xl:pl-7 pt-5 xl:pt-0">
-            <h2 className="text-[#005eb8] font-bold text-sm md:text-[15px] mb-2.5 text-center">
+            <h2 className="text-[#005eb8] font-bold text-sm md:text-[20px] mb-2.5 text-center">
               Evidências
             </h2>
             <div className="w-full relative rounded-[18px] overflow-hidden border-1 border-[#3c7fbe] shadow-sm bg-slate-100 aspect-[16/10]">
