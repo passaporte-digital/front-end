@@ -45,9 +45,10 @@
 
 .user strong {
   font-size: clamp(15px, 1.5vw, 25px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
+  color: #000000;
 }
 
 .user small { color: #666; font-size: 15px; line-height: 1.3; }
