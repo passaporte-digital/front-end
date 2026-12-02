@@ -209,12 +209,7 @@
 }
 
 .fileList {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin: 2px 0;
-    padding: 0;
-    list-style: none;
+    display: none;
 }
 
 .fileList li {

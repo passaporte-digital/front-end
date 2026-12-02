@@ -183,6 +183,11 @@ export default function RegistrarSolicitacaoPage() {
             onChange={(event) => selecionarArquivos(event.target.files)}
           />
           {arquivos.length > 0 && (
+            <p className={styles.success}>
+              Evidência(s) anexada(s) com sucesso!
+            </p>
+          )}
+          {arquivos.length > 0 && (
             <ul className={styles.fileList}>
               {arquivos.map((arquivo, indice) => (
                 <li key={`${arquivo.name}-${indice}`}>
