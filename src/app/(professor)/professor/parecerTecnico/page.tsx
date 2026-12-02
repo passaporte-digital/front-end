@@ -378,7 +378,7 @@ export default function ParecerTecnicoPage() {
 
       const payload = {
         solicitacaoId: solicitacaoIdNumerico,
-        dataFim: isOperando ? new Date(Date.now() + 60000).toISOString() : null,
+        dataFim: isOperando ? new Date().toISOString() : null,
         nomeResponsavel:
           solicitacaoSelecionada.responsavel && solicitacaoSelecionada.responsavel !== "Não atribuído"
             ? solicitacaoSelecionada.responsavel
