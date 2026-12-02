@@ -28,6 +28,27 @@ function classeStatus(valor: string) {
   if (status.includes("ANALISE")) return styles.statusAnalise;
   return styles.statusPadrao;
 }
+function classeStatusMaquina(valor?: string | null) {
+  const status = (valor ?? "")
+    .toUpperCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replaceAll("_", " ")
+    .trim();
+
+  if (status.includes("MANUTEN")) return styles.statusMaquinaManutencao;
+
+  if (["OPERANDO", "OPERACIONAL", "ATIVA", "DISPONIVEL"].includes(status)) {
+    return styles.statusMaquinaOperacional;
+  }
+
+  if (["PARADA", "PARADO", "INDISPONIVEL", "INATIVA"].includes(status)) {
+    return styles.statusMaquinaParada;
+  }
+
+  return styles.statusMaquinaPadrao;
+}
+
 const dataHora = (valor?: string | null) => {
   if (!valor) return "";
   const data = new Date(valor);
@@ -98,7 +119,7 @@ export default function HistoricoMaquinaPage() {
         aria-hidden="true"
       />
       <div className={styles.codigoNome}><strong>{maquina.codigo}</strong><strong>{maquina.nome}</strong></div>
-      <span className={styles.statusMaquina}>{rotulo(maquina.status)}</span>
+      <span className={`${styles.statusMaquina} ${classeStatusMaquina(maquina.status)}`}>{rotulo(maquina.status)}</span>
     </section>}
 
     {maquina && <>
