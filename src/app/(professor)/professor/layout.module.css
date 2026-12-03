@@ -1,0 +1,122 @@
+.shell {
+  width: 100%;
+  height: 100dvh;
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #0860b8;
+}
+
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 16.4% minmax(0, 1fr);
+  gap: 2.3%;
+  padding: 15px 2.1% 0 2.3%;
+  box-sizing: border-box;
+}
+
+.main {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: clamp(18px, 25px, 26px);
+  padding: clamp(16px, 2vw, 30px) clamp(20px, 2.5vw, 40px) clamp(12px, 1.5vw, 24px);
+  scrollbar-width: thin;
+  scrollbar-color: #9fc2e4 transparent;
+  scrollbar-gutter: stable;
+  container-type: inline-size;
+}
+
+.main:has(:global(.dashboard)) {
+  overflow: hidden;
+}
+
+.main:has(:global(.parecer-tecnico-page)) {
+  overflow: hidden;
+  padding: 12px;
+}
+
+.main:has(:global(.maquinas-cadastro-page)) {
+  overflow: hidden;
+  padding: 3px 12px 12px;
+}
+
+.main:has(:global(.perfil-professor-page)) {
+  overflow: hidden;
+  border-radius: clamp(18px, 1.5vw, 25px);
+}
+
+.main :global([class*="cabecalho"]),
+.main :global([class*="faixa"]):not(:global(.maquinas-lista-page) *) {
+  box-sizing: border-box;
+  width: 100%;
+  height: 78px;
+  min-height: 78px;
+  max-height: 78px;
+  flex: 0 0 78px;
+}
+
+.main :global(.maquinas-lista-page) :global([class*="faixa"]) {
+  width: calc(100% - 26px);
+  height: clamp(70px, 5.2vw, 78px);
+  min-height: clamp(70px, 5.2vw, 78px);
+  max-height: clamp(70px, 5.2vw, 78px);
+  flex: 0 0 clamp(70px, 5.2vw, 78px);
+}
+
+@media (min-width: 761px) {
+  .main:has(:global(.maquinas-lista-page)) {
+    overflow: hidden;
+  }
+}
+
+/* A listagem de solicitações usa melhor o espaço interno do cartão. */
+.main:has(:global(.solicitacoes-page)) {
+  padding: 12px;
+  overflow: hidden;
+}
+
+@media (max-width: 760px) {
+  .shell {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+    gap: 18px;
+  }
+
+  .main {
+    min-height: 650px;
+    padding: 20px;
+    overflow: visible;
+  }
+
+  .main:has(:global(.dashboard)) {
+    overflow: visible;
+  }
+
+  .main:has(:global(.parecer-tecnico-page)) {
+    overflow: visible;
+    padding: 20px;
+  }
+
+  .main:has(:global(.maquinas-cadastro-page)) {
+    overflow: visible;
+    padding: 20px;
+  }
+
+  .main:has(:global(.perfil-professor-page)) {
+    overflow: visible;
+  }
+}

@@ -1,0 +1,814 @@
+.painel {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  gap: clamp(10px, 20px, 30px);
+  color: #111827;
+}
+
+.cabecalho {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: clamp(54px, 90px, 100px);
+  padding: 10px clamp(14px, 14px, 22px);
+  border: 1px solid #b6d0fa;
+  border-radius: 15px;
+  background: #c6dcff;
+  box-shadow: 0 5px 3px rgb(0 0 0 / 33%);
+  box-sizing: border-box;
+}
+
+.iconeCabecalho {
+  width: clamp(20px, 1.65vw, 25px);
+  height: clamp(20px, 1.65vw, 25px);
+  flex: 0 0 auto;
+  color: #07579d;
+}
+
+.cabecalho h1 {
+  margin: 0;
+  color: #111827;
+  font-size: clamp(15px, 27px, 30px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.cabecalho p {
+  margin: 4px 0 0;
+  color: #334155;
+  font-size: clamp(9px, 15px, 20px);
+  line-height: 1.3;
+}
+
+.filtros {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: minmax(150px, 1.25fr) minmax(115px, 0.9fr) minmax(115px, 0.9fr) minmax(175px, 1.25fr);
+  gap: clamp(7px, 0.8vw, 12px);
+  align-items: center;
+}
+
+.busca,
+.campoData,
+.campoTipo {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  height: clamp(35px, 4.2vh, 44px);
+  align-items: center;
+  border: 2px solid #a7a7a7;
+  border-radius: 8px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.busca {
+  gap: 7px;
+  padding: 0 10px;
+}
+
+.busca svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: #7b8794;
+  stroke-width: 1.8;
+}
+
+.busca input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: #202938;
+  background: transparent;
+  font: inherit;
+  font-size: clamp(10px, 15px, 20px);
+}
+
+.busca input::placeholder,
+.campoData span {
+  color: #858585;
+  font-weight: 600;
+}
+
+.campoData {
+  justify-content: space-between;
+  gap: 5px;
+  padding: 0 9px;
+  color: #858585;
+  font-size: clamp(9px, 15px, 20px);
+}
+
+.campoData span {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.campoData input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: #4b5563;
+  background: transparent;
+  font: inherit;
+  font-size: clamp(9px, 15px, 20px);
+}
+
+.campoTipo select {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 10px;
+  border: 0;
+  outline: 0;
+  border-radius: inherit;
+  color: #858585;
+  background: #fff;
+  font: inherit;
+  font-size: clamp(9px, 15px, 20px);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.busca:focus-within,
+.campoData:focus-within,
+.campoTipo:focus-within {
+  border-color: #075eb5;
+  box-shadow: 0 0 0 2px rgb(7 94 181 / 12%);
+}
+
+.somenteLeitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.tabelaArea {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #fff;
+}
+
+.rolagem {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-size: clamp(9px, 15px, 20px);
+  font-weight: 600;
+}
+
+.tabela thead {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+}
+
+.tabela th {
+  height: clamp(36px, 4.4vh, 47px);
+  padding: 7px 8px;
+  color: #00579f;
+  background: #e4edff;
+  font-size: clamp(10px, 20px, 20px);
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 0 4px 3px rgb(0 0 0 / 33%);
+}
+
+.tabela th:first-child {
+  border-top-left-radius: 13px;
+  border-bottom-left-radius: 13px;
+}
+
+.tabela th:last-child {
+  border-top-right-radius: 13px;
+  border-bottom-right-radius: 13px;
+}
+
+.tabela th:nth-child(1) { width: 22%; }
+.tabela th:nth-child(2) { width: 23%; }
+.tabela th:nth-child(3) { width: 17%; }
+.tabela th:nth-child(4) { width: 22%; }
+.tabela th:nth-child(5) { width: 16%; }
+
+.tabela td {
+  height: clamp(43px, 75px, 75px);
+  padding: 6px 10px;
+  border-bottom: 1px solid #8db9ed;
+  color: #111;
+  text-align: center;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.tabela tbody tr:last-child td {
+  border-bottom: 1px solid #8db9ed;
+}
+
+.descricao {
+  max-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status {
+  display: inline-flex;
+  max-width: 100%;
+  min-width: clamp(95px, 150px, 200px);
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 2px;
+  padding: 5px 10px;
+  border-radius: 17px;
+  color: #111;
+  font-size: clamp(9px, 13px, 20px);
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.statusAnalise { background: #f5df45; }
+.statusManutencao { background: #ff9e21; }
+.statusConcluido { background: #38bd35; }
+.statusCancelado { background: #ff6268; }
+.statusPadrao { background: #d8dee8; }
+
+.rodapeTabela {
+  display: flex;
+  flex: 0 0 auto;
+  min-height: 43px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 7px 0;
+  color: #777;
+  font-size: clamp(9px, 13px, 20px);
+}
+
+.paginacao {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.paginacao button {
+  display: grid;
+  width: clamp(24px, 35px, 50px);
+  height: clamp(24px, 35px, 50px);
+  place-items: center;
+  padding: 0;
+  border: 1px solid #b8b8b8;
+  border-radius: 7px;
+  color: #555;
+  background: #fff;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.paginacao button:hover:not(:disabled) {
+  border-color: #075eb5;
+  color: #075eb5;
+}
+
+.paginacao button[aria-current="page"] {
+  border-color: #9eb7d9;
+  color: #111;
+  background: #e5efff;
+}
+
+.paginacao button:disabled {
+  color: #aaa;
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.reticencias {
+  padding: 0 2px;
+  color: #777;
+}
+
+.vazio,
+.estadoCarregamento,
+.mensagemErro {
+  display: flex;
+  min-height: 180px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  color: #667085;
+  text-align: center;
+  font-size: 12px;
+}
+
+.vazio strong {
+  color: #344054;
+  font-size: 14px;
+}
+
+.mensagemErro {
+  flex: 1 1 auto;
+  color: #9b1c1c;
+}
+
+.mensagemErro button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  background: #075eb5;
+  cursor: pointer;
+}
+
+.spinner {
+  width: 25px;
+  height: 25px;
+  border: 3px solid #d8e6fa;
+  border-top-color: #075eb5;
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 980px) {
+  .filtros {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .busca,
+  .campoData,
+  .campoTipo {
+    height: 40px;
+  }
+}
+
+@media (max-width: 760px) {
+  .painel {
+    height: auto;
+    min-height: 600px;
+  }
+
+  .filtros {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tabelaArea {
+    overflow: visible;
+  }
+
+  .rolagem {
+    overflow: visible;
+  }
+
+  .tabela,
+  .tabela tbody,
+  .tabela tr,
+  .tabela td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .tabela thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .tabela tbody tr {
+    margin: 10px 0;
+    padding: 8px 12px;
+    border: 2px solid #d6e4f8;
+    border-radius: 10px;
+  }
+
+  .tabela td {
+    display: grid;
+    grid-template-columns: 115px minmax(0, 1fr);
+    gap: 8px;
+    height: auto;
+    min-height: 35px;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 2px solid #edf2f8;
+    text-align: left;
+  }
+
+  .tabela td::before {
+    content: attr(data-label);
+    color: #07579d;
+    font-weight: 700;
+  }
+
+  .descricao {
+    max-width: none;
+    white-space: normal;
+  }
+
+  .rodapeTabela {
+    flex-wrap: wrap;
+    padding-top: 12px;
+  }
+}
+
+/* O botão de status abre o detalhe somente quando clicado. */
+.status {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  transition: filter 120ms ease, transform 120ms ease, box-shadow 120ms ease;
+}
+
+.status:hover {
+  filter: brightness(0.97);
+  transform: translateY(-1px);
+}
+
+.status:focus-visible,
+.statusAberto {
+  outline: 2px solid #075eb5;
+  outline-offset: 2px;
+}
+
+.overlayCard {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow-y: auto;
+  background: rgb(12 27 46 / 62%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: aparecerFundo 160ms ease-out;
+  box-sizing: border-box;
+}
+
+.cardFlutuante {
+  position: relative;
+  width: min(900px, 100%);
+  height: min(400px, 100%);
+  padding: 18px 20px 20px;
+  overflow: auto;
+  border: 1px solid #d8e4f2;
+  border-radius: 14px;
+  color: #171717;
+  background: #fff;
+  box-shadow: 0 18px 55px rgb(0 0 0 / 30%);
+  box-sizing: border-box;
+  animation: aparecerCard 180ms ease-out;
+}
+
+.acoesCabecalhoCard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cardFlutuante .cardCabecalho {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 0 11px;
+  border-bottom: 1px solid #9fc5f3;
+}
+
+.tituloCard {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.iconeCard {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: #0063b7;
+}
+
+.iconeCard svg {
+  display: block;
+  width: 30px;
+  height: 40px;
+}
+
+.tituloCard h2 {
+  margin: 0;
+  overflow: hidden;
+  color: #0063b7;
+  font-size: 30px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badgeCard {
+  display: inline-flex;
+  flex: 0 0 auto;
+  min-width: 200px;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  color: #111;
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.badgeCard > span {
+  font-size: 25px;
+  line-height: 0.8;
+}
+
+.corpoCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(150px, 0.9fr);
+  gap: 13px;
+  padding-top: 9px;
+}
+
+.informacoesCard {
+  min-width: 0;
+}
+
+.metadadosCard {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 10px;
+  padding: 1px 5px 9px;
+  border-bottom: 1px solid #c5d9f1;
+}
+
+.metadado {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+}
+
+.metadado + .metadado {
+  padding-left: 10px;
+  border-left: 1px solid #b7d0ef;
+}
+
+.rotuloMeta {
+  color: #0063b7;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.metadado strong {
+  overflow: hidden;
+  color: #222;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.blocoTexto {
+  margin-top: 10px;
+}
+
+.blocoTexto h3,
+.evidencias h3 {
+  margin: 0 0 5px;
+  color: #0063b7;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.blocoTexto p {
+  margin: 0;
+  color: #000000;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-weight: 600;
+}
+
+.evidencias {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 27px 0 0 12px;
+  border-left: 1px solid #b7d0ef;
+}
+
+.evidencias h3 {
+  text-align: center;
+}
+
+.gradeEvidencias {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.linkEvidencia {
+  display: grid;
+  min-width: 0;
+  min-height: 170px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #91b5d9;
+  border-radius: 7px;
+  color: #075eb5;
+  background: #edf3fa;
+  text-decoration: none;
+  font-size: 10px;
+}
+
+.linkEvidencia img {
+  display: block;
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+}
+
+.arquivoEvidencia {
+  padding: 8px;
+  text-align: center;
+}
+.semEvidencias {
+  display: grid;
+  min-height: 170px;
+  place-items: center;
+  padding: 8px;
+  border: 1px dashed #b6cbe2;
+  border-radius: 7px;
+  color: #7b8794;
+  background: #f7faff;
+  font-size: 15px;
+  text-align: center;
+}
+
+.acoesSolicitacao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 17px;
+}
+
+.botaoCancelarSolicitacao {
+  display: inline-flex;
+  width: 200px;
+  min-height: 35px;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  border: 2px solid #e00000;
+  border-radius: 20px;
+  color: #111111;
+  background: #ffe4e4;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 140ms ease, transform 140ms ease, opacity 140ms ease;
+}
+
+.botaoCancelarSolicitacao:hover:not(:disabled) {
+  background: #ffd1d1;
+  transform: translateY(-1px);
+}
+
+.botaoCancelarSolicitacao:focus-visible {
+  outline: 2px solid #e00000;
+  outline-offset: 3px;
+}
+
+.botaoCancelarSolicitacao:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.erroCancelamento {
+  max-width: 100%;
+  margin: 0;
+  color: #b42318;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+@keyframes aparecerFundo {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes aparecerCard {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 760px) {
+  .overlayCard {
+    padding: 12px;
+  }
+
+  .cardFlutuante {
+    width: 100%;
+    max-height: calc(100vh - 24px);
+  }
+
+  .corpoCard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .evidencias {
+    padding: 10px 0 0;
+    border-top: 1px solid #b7d0ef;
+    border-left: 0;
+  }
+
+  .gradeEvidencias {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .cardFlutuante {
+    padding: 12px;
+  }
+
+  .cardFlutuante .cardCabecalho {
+    align-items: flex-start;
+  }
+
+  .tituloCard h2 {
+    font-size: 16px;
+  }
+
+  .badgeCard {
+    min-width: 100px;
+    font-size: 10px;
+  }
+
+  .metadadosCard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .metadado + .metadado {
+    padding: 0;
+    border: 0;
+  }
+}

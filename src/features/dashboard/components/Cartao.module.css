@@ -1,0 +1,89 @@
+.cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+  padding: 26px 36px 24px;
+  border: 1px solid #005eb8;
+  border-radius: 25px;
+  background: #fff;
+  box-shadow: 0 2px 3px rgba(16, 24, 40, 0.22);
+  box-sizing: border-box;
+  overflow: hidden;
+  animation: surgir 520ms cubic-bezier(0.22, 0.9, 0.3, 1) both;
+  animation-delay: var(--atraso, 0ms);
+}
+
+.titulo {
+  flex: 0 0 auto;
+  margin: 0;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: #111827;
+}
+
+.corpo {
+  display: flex;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.eixoY {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 22px;
+  width: 22px;
+  color: #333;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.eixoCampo {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.marcaY {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+}
+
+.grade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.linhaGrade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #eef1f5;
+}
+
+.linhaGradeBase {
+  background: #d6dde7;
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cartao {
+    animation: none;
+  }
+}

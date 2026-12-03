@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Máquina sem imagem cadastrada">
+  <rect width="800" height="500" fill="#eef2f7" />
+  <g fill="none" stroke="#9fb3c8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <!-- engrenagem -->
+    <circle cx="330" cy="250" r="62" />
+    <circle cx="330" cy="250" r="24" />
+    <path d="M330 158v-26M330 368v26M422 250h26M238 250h-26M395 185l18-18M265 315l-18 18M395 315l18 18M265 185l-18-18" />
+    <!-- corpo da máquina -->
+    <rect x="430" y="215" width="180" height="120" rx="12" />
+    <path d="M430 265h-24M610 265h24" />
+    <path d="M470 335v30M570 335v30" />
+    <circle cx="470" cy="250" r="8" />
+    <circle cx="505" cy="250" r="8" />
+  </g>
+  <text x="400" y="425" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#7d93a8">
+    Sem imagem cadastrada
+  </text>
+</svg>
