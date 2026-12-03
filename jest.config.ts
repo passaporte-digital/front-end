@@ -5,6 +5,14 @@ const createJestConfig = nextJest({ dir: "./" });
 const config: Config = {
   clearMocks: true,
   coverageProvider: "v8",
+  collectCoverageFrom: [
+    "src/**/*.{ts,tsx}",
+    "!src/**/*.d.ts",
+    "!src/**/*.types.ts",
+    "!src/**/index.ts",
+  ],
+  coverageDirectory: "<rootDir>/coverage",
+  coverageReporters: ["text-summary", "lcov", "html", "json-summary"],
   testEnvironment: "jsdom",
   setupFilesAfterEnv: ["<rootDir>/jest.setup.ts"],
   moduleNameMapper: { "^@/(.*)$": "<rootDir>/src/$1" },
@@ -14,3 +22,4 @@ const config: Config = {
 };
 
 export default createJestConfig(config);
+
