@@ -45,6 +45,7 @@
 
 /* Formulário */
 .form {
+    position: relative;
     min-height: 0;
     flex: 1;
     display: flex;
@@ -52,6 +53,14 @@
     gap: 0;
     padding-left: 20px;
     padding-right: 20px;
+}
+
+.form > .error,
+.form > .success {
+    position: absolute;
+    bottom: 0;
+    left: 20px;
+    max-width: calc(100% - 360px);
 }
 
 /* Campos em duas colunas */
