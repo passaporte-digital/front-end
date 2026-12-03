@@ -11,6 +11,16 @@ import styles from "./maquinas.module.css";
 
 const IMAGEM_FALLBACK = "/images/maquinas/sem-imagem.svg";
 
+function formatarDataHoraManutencao(valor?: string | null): string | null {
+  if (!valor) return null;
+  const data = new Date(valor);
+  if (Number.isNaN(data.getTime())) return null;
+  return new Intl.DateTimeFormat("pt-BR", {
+    dateStyle: "short",
+    timeStyle: "short",
+  }).format(data);
+}
+
 /** Carrega somente as máquinas cadastradas na API. */
 async function carregarMaquinas(): Promise<Maquina[]> {
   const maquinas = await maquinaService.listarMaquinas();
@@ -61,6 +71,7 @@ function CardMaquina({ maquina, aoAbrir }: { maquina: Maquina; aoAbrir: (id: num
 
   const status = obterStatus(maquina.status);
   const ultimaManutencao =
+    formatarDataHoraManutencao(maquina.ultimaManutencaoEm) ||
     maquina.ultimaManutencaoData ||
     maquina.ultimaManutencao ||
     "Sem registro";

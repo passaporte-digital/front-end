@@ -30,6 +30,18 @@ const CATEGORIAS_VALIDAS = new Set([
   "OUTROS",
 ]);
 
+function formatarDataHoraLocal(data: Date): string {
+  const doisDigitos = (valor: number) => String(valor).padStart(2, "0");
+  const ano = data.getFullYear();
+  const mes = doisDigitos(data.getMonth() + 1);
+  const dia = doisDigitos(data.getDate());
+  const hora = doisDigitos(data.getHours());
+  const minuto = doisDigitos(data.getMinutes());
+  const segundo = doisDigitos(data.getSeconds());
+
+  return `${ano}-${mes}-${dia}T${hora}:${minuto}:${segundo}`;
+}
+
 function normalizarCategoria(cat?: string): string {
   if (!cat) return "OUTROS";
   const maiusculo = cat.trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -378,7 +390,7 @@ export default function ParecerTecnicoPage() {
 
       const payload = {
         solicitacaoId: solicitacaoIdNumerico,
-        dataFim: isOperando ? new Date().toISOString() : null,
+        dataFim: isOperando ? formatarDataHoraLocal(new Date()) : null,
         nomeResponsavel:
           solicitacaoSelecionada.responsavel && solicitacaoSelecionada.responsavel !== "Não atribuído"
             ? solicitacaoSelecionada.responsavel
