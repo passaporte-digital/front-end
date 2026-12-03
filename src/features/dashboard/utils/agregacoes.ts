@@ -34,7 +34,7 @@ function normalizarStatusSolicitacao(status: string): StatusSolicitacao | string
 
   if (chave === "EM_ANALISE") return "EM_ANALISE";
   if (chave === "EM_MANUTENCAO") return "EM_MANUTENCAO";
-  if (chave === "CONCLUIDA") return "CONCLUIDO";
+  if (chave === "CONCLUIDA" || chave === "CONCLUIDO") return "CONCLUIDA";
   if (chave === "CANCELADA") return "CANCELADO";
   return chave;
 }
