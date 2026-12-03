@@ -3,7 +3,7 @@
 **Projeto:** Passaporte Digital das Máquinas  
 **Escopo:** testes unitários da interface do front-end Next.js  
 **Versão:** 1.0  
-**Status:** planejamento; a execução e as evidências serão registradas após a implementação da suíte automatizada.
+**Status:** suíte automatizada implementada; execução aprovada em 42 testes no ambiente local.
 
 ## 1. Objetivo
 
@@ -45,7 +45,7 @@ A autorização real, as regras de negócio no banco e a integração ponta a po
 | UI-015 | Formulário de cadastro de máquina | Selecionar imagem válida e depois arquivo inválido/maior que o limite. | Imagem válida é aceita; arquivo inválido é recusado com feedback e não é enviado. | Média |
 | UI-016 | `src/app/(professor)/professor/solicitacoes/page.tsx` | Simular lista carregada, erro HTTP e ação “Tentar novamente”. | Mostra dados; em erro, alerta e opção de nova tentativa; nova tentativa atualiza a tela. | Alta |
 | UI-017 | `src/app/(professor)/professor/parecerTecnico/page.tsx` | Preencher parecer com dados válidos e simular sucesso. | Requisição contém os campos esperados, inclusive data local de conclusão, e feedback de sucesso aparece. | Alta |
-| UI-018 | Formulário de parecer técnico | Enviar sem campos obrigatórios ou com data de conclusão futura. | Envio é bloqueado e a mensagem de validação é apresentada. | Alta |
+| UI-018 | Formulário de parecer técnico | Enviar sem os campos obrigatórios e simular uma resposta HTTP 400 de validação ao registrar. | O envio incompleto é bloqueado e a rejeição da API apresenta mensagem de validação compreensível. A data é gerada no momento do envio e coberta em UI-017. | Alta |
 | UI-019 | `src/features/dashboard/utils/agregacoes.ts` | Testar contagem por status, resumo de indicadores e distribuição por categoria/status de máquina com dados conhecidos, lista vazia e valores desconhecidos. | Totais e grupos correspondem aos dados; lista vazia e status desconhecido não causam exceção nem contagem incorreta. | Média |
 | UI-020 | `src/features/dashboard/utils/grafico.ts` | Testar eixo sem dados, valores zero, valores positivos e posição no limite do gráfico. | Marcas e posições são finitas, ordenadas e respeitam o intervalo esperado. | Média |
 | UI-021 | `src/features/api/mensagemErroHttp.ts` | Simular respostas 400, 401, 403, 404, 409, 413, 500 e corpo inválido/ausente. | Cada status gera mensagem compreensível; detalhe de validação é preservado quando disponível; falha 5xx não expõe stack trace. | Alta |
@@ -59,8 +59,8 @@ A autorização real, as regras de negócio no banco e a integração ponta a po
 
 ## 6. Registro da execução
 
-A execução deverá ser anexada a este plano ou registrada em relatório associado, preenchendo para cada ID: data, resultado (Aprovado/Reprovado/Bloqueado), evidência/log e observação do desvio. O status deste documento deve ser atualizado para **executado** somente após a suíte do tópico 4 estar disponível e os cenários correspondentes terem sido rodados.
+Execução local em 02/12/2026: `npm test -- --silent` — **Aprovado: 42 testes em 9 suítes; 0 falhas**. Os cenários usam respostas e dados fictícios, sem depender da API real nem do banco compartilhado. A matriz identifica a cobertura planejada; a implementação concentra os casos relacionados em suítes por fluxo.
 
-## 7. Estado atual observado
+## 7. Estado da suíte
 
-Na revisão do repositório, foi encontrado `tests/login.test.mjs`, com cenários de login executados por `node:test`. O `package.json` ainda não declara comando de testes nem dependências Jest/React Testing Library. Isso fica registrado como pré-requisito para a entrega da suíte automatizada; este plano não altera a configuração do projeto.
+A antiga suíte de login baseada em `node:test` foi substituída por testes Jest/React Testing Library. O repositório agora tem configuração Jest com ambiente `jsdom`, script `npm test` e testes de componentes, formulários, serviços isolados e funções utilitárias.
