@@ -274,7 +274,7 @@ npx next dev --webpack --port 3000
   `npm run test:watch`                Executa os testes em modo de
                                       observação.
 
-  `npm run test:coverage             Executa os testes e gera relatório
+  `npm run test:coverage`             Executa os testes e gera relatório
                                       de cobertura.
   -----------------------------------------------------------------------
 
