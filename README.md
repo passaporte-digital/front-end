@@ -2,186 +2,311 @@
 
 # PASSAPORTE DIGITAL — FRONT-END
 
-![Next.js](https://img.shields.io/badge/Next.js-16.4.2-000000?logo=nextdotjs&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-16.4.6-black?logo=next.js)
 ![React](https://img.shields.io/badge/React-19.3.0-61DAFB?logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.x-06B6D4?logo=tailwindcss&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-Em_desenvolvimento-orange)
 
-Aplicação de interface do **Passaporte Digital das Máquinas**, solução desenvolvida para apoiar a solicitação e o acompanhamento de manutenção de máquinas e equipamentos do Centro WEG/SENAI.
-
-Este repositório contém a aplicação web: páginas de acesso, geração de QR Code, áreas de aluno e professor, dashboards, componentes visuais e serviços responsáveis pela comunicação com a API.
+Aplicação web do **Passaporte Digital das Máquinas**, sistema de apoio à
+manutenção dos equipamentos do Centro WEG/SENAI. O front-end oferece
+interfaces distintas para alunos e professores e consome a API do
+back-end para consultar e registrar informações.
 
 ## Objetivo
 
-Oferecer uma interface única e organizada para que os usuários acessem as funcionalidades do Passaporte Digital de acordo com seu perfil. O front-end apresenta informações das máquinas, permite navegar pelas telas de gerenciamento e acompanha os dados disponibilizados pelo back-end.
+Centralizar, em uma interface web, as informações das máquinas e o fluxo
+de solicitações de manutenção. O aluno pode consultar equipamentos e
+acompanhar suas solicitações; o professor pode administrar máquinas,
+analisar solicitações e acompanhar atendimentos e indicadores.
 
-## Funcionalidades presentes no front-end
-
-- **Acesso e login:** formulário de autenticação e tratamento do token retornado pela API.
-- **QR Code:** geração de um QR Code que aponta para a página de login no mesmo domínio em que a aplicação está aberta, com opção de impressão.
-- **Área do aluno:** painel com indicadores, mapa de máquinas e seleção de equipamentos.
-- **Área do professor:** dashboard com indicadores e gráficos.
-- **Máquinas:** listagem, cadastro, consulta de detalhes e tela de histórico de equipamentos.
-- **Componentes reutilizáveis:** cabeçalho, rodapé, barras laterais, ícones SVG, cartões e componentes de gráficos.
-- **Serviços de integração:** módulos de autenticação, máquinas e solicitações para comunicação HTTP com o back-end.
-
-> Algumas telas e indicadores ainda utilizam dados demonstrativos ou dependem de endpoints do back-end. A presença de uma tela no front-end não significa, por si só, que o fluxo esteja integrado e concluído de ponta a ponta.
+O front-end não acessa o banco de dados diretamente. A comunicação com
+os dados persistidos é feita por meio da API REST do back-end.
 
 ## Perfis de usuário
 
-### Aluno
+### Aluno (`ALUNO`)
 
-A interface do aluno contém o painel principal, com indicadores e mapa para visualizar a situação dos equipamentos. O escopo do projeto também prevê registrar solicitações e acompanhar os próprios chamados, conforme os endpoints e as telas forem integrados.
+-   Visualiza a página principal com informações e situação das
+    máquinas.
+-   Consulta suas próprias solicitações.
+-   Registra solicitações de manutenção, selecionando máquina,
+    categoria/tipo, prioridade e descrição.
+-   Anexa evidências à solicitação, conforme os formatos aceitos pela
+    tela e pela API.
+-   Acompanha o andamento da solicitação.
+-   Pode cancelar uma solicitação enquanto as regras do back-end
+    permitirem (o cancelamento é validado pela API).
+-   Consulta e atualiza a área de perfil conforme os recursos
+    disponibilizados pela aplicação.
 
-### Professor/Coordenador
+### Professor (`PROFESSOR`)
 
-A interface do professor contém dashboard, listagem de máquinas, cadastro, consulta de detalhes e histórico. As permissões efetivas dependem da autenticação e das regras aplicadas pela API.
+-   Acessa o dashboard com indicadores e gráficos.
+-   Consulta e cadastra máquinas.
+-   Visualiza detalhes e histórico de equipamentos.
+-   Consulta solicitações, filtra e abre seus detalhes.
+-   Encaminha solicitações para atendimento, com prioridade/categoria e
+    responsável conforme o fluxo implementado.
+-   Registra e atualiza atendimentos e pareceres técnicos.
+-   Consulta e atualiza a área de perfil conforme os recursos
+    disponibilizados pela aplicação.
+
+> O cadastro público implementado pela API cria usuários com perfil
+> `ALUNO`. O provisionamento de contas `PROFESSOR` depende do processo
+> administrativo/banco de dados adotado pelo projeto.
+
+## Funcionalidades
+
+### Área pública
+
+-   Tela de login.
+-   Cadastro de aluno por meio do fluxo de autenticação da API.
+-   Página `/qr-code`, que gera um QR Code apontando para a página de
+    login no mesmo domínio em que a página está aberta.
+
+### Área do aluno
+
+-   Página principal e consulta de máquinas.
+-   Listagem das solicitações do aluno autenticado.
+-   Visualização de detalhes da solicitação e anexos.
+-   Registro de solicitação de manutenção.
+-   Cancelamento de solicitação, condicionado às regras do back-end.
+-   Página de perfil.
+
+### Área do professor
+
+-   Dashboard com indicadores de solicitações, atendimentos e máquinas.
+-   Listagem de máquinas.
+-   Cadastro de máquinas e envio de imagem.
+-   Detalhes de máquina.
+-   Histórico por equipamento, incluindo solicitações e atendimentos
+    relacionados.
+-   Listagem, filtros e detalhes de solicitações.
+-   Fluxo de parecer técnico/atendimento.
+-   Página de perfil.
 
 ## Rotas da aplicação
 
-As pastas entre parênteses, como `(public)`, `(aluno)` e `(professor)`, são grupos de rotas do App Router e não aparecem no endereço do navegador.
+As pastas entre parênteses são **Route Groups** do Next.js: organizam os
+arquivos, mas não aparecem no endereço da URL.
 
-| Rota | Finalidade |
-|---|---|
-| `/` | Redireciona/renderiza a tela de login. |
-| `/login` | Tela pública de autenticação. |
-| `/qr-code` | Gera e permite imprimir o QR Code de acesso ao login. |
-| `/aluno/principal` | Painel principal do aluno. |
-| `/professor` | Dashboard do professor. |
-| `/professor/maquinas` | Listagem de máquinas. |
-| `/professor/maquinas/cadastro` | Cadastro de máquina. |
-| `/professor/maquinas/historico` | Consulta de histórico de equipamentos. |
-| `/professor/maquinas/[id]` | Detalhes de uma máquina identificada pelo ID. |
+  ---------------------------------------------------------------------------------
+  URL                               Acesso/área             Finalidade
+  --------------------------------- ----------------------- -----------------------
+  `/`                               Pública                 Exibe a tela de login.
 
-As rotas de registro e consulta de solicitações do aluno fazem parte do escopo funcional, mas não aparecem como páginas implementadas no snapshot do front-end utilizado para este README.
+  `/login`                          Pública                 Tela de autenticação.
+
+  `/qr-code`                        Pública                 Gera QR Code para
+                                                            acesso à tela de login.
+
+  `/aluno/principal`                Aluno                   Página principal do
+                                                            aluno.
+
+  `/aluno/perfil`                   Aluno                   Perfil do aluno.
+
+  `/aluno/minhas-solicitacoes`      Aluno                   Lista e acompanha
+                                                            solicitações próprias.
+
+  `/aluno/registrar-solicitacao`    Aluno                   Formulário de abertura
+                                                            de solicitação.
+
+  `/professor`                      Professor               Dashboard do professor.
+
+  `/professor/perfil`               Professor               Perfil do professor.
+
+  `/professor/maquinas`             Professor               Lista de máquinas.
+
+  `/professor/maquinas/cadastro`    Professor               Cadastro de máquina.
+
+  `/professor/maquinas/historico`   Professor               Histórico de
+                                                            equipamento
+                                                            selecionado.
+
+  `/professor/maquinas/[id]`        Professor               Detalhes de uma máquina
+                                                            identificada pelo ID.
+
+  `/professor/solicitacoes`         Professor               Lista e filtra
+                                                            solicitações.
+
+  `/professor/solicitacoes/[id]`    Professor               Detalhes de uma
+                                                            solicitação pelo ID.
+
+  `/professor/parecerTecnico`       Professor               Fluxo de parecer
+                                                            técnico/atendimento.
+  ---------------------------------------------------------------------------------
+
+As rotas de interface não substituem a autorização do back-end. A API
+valida o token e o perfil permitido para cada operação.
 
 ## Tecnologias
 
-- **Next.js 16.4.2** — framework React e App Router.
-- **React 19.3.0** — biblioteca para construção da interface.
-- **TypeScript 5.x** — tipagem estática.
-- **Tailwind CSS 4.x** — estilos utilitários.
-- **CSS Modules** — estilos locais de componentes e páginas.
-- **qrcode.react 4.2.0** — geração do QR Code em SVG.
-- **ESLint 9** — análise estática e padronização do código.
-- **PostCSS + @tailwindcss/postcss** — processamento do Tailwind CSS 4.
-- **PostgreSQL (via back-end)** — banco relacional utilizado pelo sistema; o front-end acessa os dados exclusivamente pela API REST.
+-   **Next.js 16.4.6** --- framework React e roteamento pelo App Router.
+-   **React 19.3.0** --- construção da interface.
+-   **TypeScript 5** --- tipagem estática.
+-   **CSS Modules** --- estilos isolados por componente/página.
+-   **Tailwind CSS 4** e `@tailwindcss/postcss` --- estilos
+    utilitários/configuração CSS.
+-   **Lucide React** --- ícones.
+-   **qrcode.react** --- geração de QR Code.
+-   **Jest**, **Testing Library** e **jest-environment-jsdom** ---
+    infraestrutura de testes configurada no projeto.
+-   **ESLint 9** e `eslint-config-next` --- análise estática.
 
-## Estrutura do projeto
+## Estrutura de pastas
 
-```text
+``` text
 front-end/
 ├── public/
-│   └── images/                 # Logotipos, imagens, ícones e mapa
+│   └── images/                  # Logos, ícones e imagens utilizadas na interface
 ├── src/
-│   ├── app/                    # Rotas e layouts do App Router
-│   │   ├── (public)/           # Login e QR Code
-│   │   ├── (aluno)/            # Área do aluno
-│   │   └── (professor)/        # Área do professor
+│   ├── app/
+│   │   ├── (public)/             # Login e QR Code
+│   │   ├── (aluno)/aluno/        # Páginas do aluno
+│   │   ├── (professor)/professor/ # Páginas do professor
+│   │   ├── globals.css
+│   │   └── layout.tsx            # Layout raiz e fonte
 │   ├── components/
-│   │   ├── layout/             # Header, Footer, Sidebar e ícones
-│   │   └── ui/                 # Componentes de interface
+│   │   └── layout/               # Cabeçalhos, rodapé e ícones reutilizáveis
 │   └── features/
-│       ├── anexos/
-│       ├── auth/               # Login, hook, tipos e serviço de autenticação
-│       ├── dashboard/          # KPIs, gráficos, dados e utilitários
-│       ├── historico/
-│       ├── maquinas/           # Tipos, componentes e serviços de máquinas
-│       ├── parecer-tecnico/
-│       ├── perfil/
-│       └── solicitacoes/       # Tipos e serviço de solicitações
+│       ├── api/                  # Tratamento de respostas/erros HTTP
+│       ├── auth/                 # Login, sessão e tipos de autenticação
+│       ├── dashboard/            # KPIs, gráficos e agregações
+│       ├── maquinas/             # Serviços, tipos e componentes de máquinas
+│       └── solicitacoes/         # Serviços e tipos de solicitações
 ├── next.config.ts
 ├── package.json
-├── package-lock.json
-├── postcss.config.mjs
 └── tsconfig.json
 ```
 
-## Como executar
+## Comunicação com o back-end
 
-### Pré-requisitos
+O endereço base da API é configurado por `NEXT_PUBLIC_API_URL`. No
+`next.config.ts`, o Next.js cria um rewrite:
 
-- Node.js **20.9 ou superior**.
-- npm (instalado junto com o Node.js).
-- Back-end disponível quando for testar funcionalidades que consomem a API.
-
-Consulte os [requisitos oficiais do Next.js](https://nextjs.org/docs/app/getting-started/installation).
-
-### 1. Clone o repositório
-
-Use a URL do repositório disponibilizada pela organização:
-
-```bash
-git clone <URL_DO_REPOSITORIO_FRONT_END>
-cd front-end
+``` text
+/api/backend/:path*  →  ${NEXT_PUBLIC_API_URL}/:path*
 ```
 
-Se o Git criar uma pasta com outro nome, entre nela antes de continuar.
+Por padrão, o destino é `http://localhost:8080`. Assim, a interface pode
+chamar a API pelo caminho relativo `/api/backend`, e o Next.js encaminha
+a requisição ao Spring Boot.
 
-### 2. Instale as dependências
+Crie `.env.local` na raiz do front-end se precisar apontar para outro
+endereço:
 
-```bash
-npm install
-```
-
-### 3. Configure a URL do back-end
-
-Crie um arquivo `.env.local` na raiz do front-end:
-
-```env
+``` env
 NEXT_PUBLIC_API_URL=http://localhost:8080
 ```
 
-O valor padrão configurado em `next.config.ts` também é `http://localhost:8080`. Altere-o quando a API estiver hospedada em outro endereço. Evite colocar `/` no final da URL.
+Não coloque senhas, tokens privados ou credenciais de banco em variáveis
+`NEXT_PUBLIC_*`: valores com esse prefixo podem ser disponibilizados ao
+navegador.
 
-Não inclua senhas, tokens ou credenciais nesse arquivo e não o envie ao Git. O `.env.local` deve permanecer local.
+## Pré-requisitos
 
-### 4. Inicie o ambiente de desenvolvimento
+-   Node.js compatível com a versão do Next.js utilizada.
+-   npm.
+-   Back-end em execução e banco de dados configurado para utilizar
+    funcionalidades que dependem da API.
+-   Git (opcional, para clonar o repositório).
 
-```bash
+## Como executar em desenvolvimento
+
+1.  Clone/abra o repositório do front-end.
+2.  Entre na pasta que contém `package.json`.
+3.  Instale as dependências.
+4.  Configure `.env.local` se a API não estiver em
+    `http://localhost:8080`.
+5.  Inicie o servidor de desenvolvimento.
+
+``` bash
+npm install
 npm run dev
 ```
 
-Abra [http://localhost:3000](http://localhost:3000) no navegador.
+Acesse:
+
+``` text
+http://localhost:3000
+```
+
+O terminal deve indicar a URL local e a mensagem `Ready`. Mantenha o
+terminal aberto enquanto desenvolve.
+
+### Windows PowerShell
+
+Os comandos acima também funcionam no PowerShell. Para interromper o
+servidor, pressione `Ctrl + C`.
+
+Se precisar limpar o cache local do Next.js, pare o servidor e execute:
+
+``` powershell
+Remove-Item -Recurse -Force .next -ErrorAction SilentlyContinue
+npm run dev
+```
+
+Para testar o servidor de desenvolvimento com Webpack, em vez do bundler
+padrão:
+
+``` powershell
+npx next dev --webpack --port 3000
+```
 
 ## Scripts disponíveis
 
-| Comando | Descrição |
-|---|---|
-| `npm run dev` | Inicia o servidor de desenvolvimento com Next.js. |
-| `npm run build` | Gera a versão de produção. |
-| `npm run start` | Inicia a aplicação já compilada. |
-| `npm run lint` | Executa o ESLint. |
+  -----------------------------------------------------------------------
+  Comando                             Descrição
+  ----------------------------------- -----------------------------------
+  `npm run dev`                       Inicia o servidor de
+                                      desenvolvimento.
 
-Para validar uma versão de produção localmente:
+  `npm run build`                     Gera a versão de produção.
 
-```bash
+  `npm start`                         Inicia a aplicação já compilada
+                                      para produção.
+
+  `npm run lint`                      Executa o ESLint.
+
+  `npm test`                          Executa os testes Jest
+                                      configurados.
+
+  `npm run test:watch`                Executa os testes em modo de
+                                      observação.
+
+  `npm run test:coverage             Executa os testes e gera relatório
+                                      de cobertura.
+  -----------------------------------------------------------------------
+
+Para executar uma versão de produção local:
+
+``` bash
 npm run build
-npm run start
+npm start
 ```
 
 ## Integração com o back-end
 
-O front-end utiliza `NEXT_PUBLIC_API_URL` como endereço-base da API. O `next.config.ts` também configura um proxy para encaminhar chamadas de `/api/backend/:path*` ao back-end, ajudando a manter chamadas protegidas no mesmo domínio do front-end. O banco utilizado pelo sistema é PostgreSQL, mas a conexão com ele é responsabilidade exclusiva do back-end; o navegador não deve receber credenciais nem acessar o banco diretamente.
+Para que login, máquinas, solicitações, anexos, atendimentos e dashboard
+funcionem com dados reais, o back-end deve estar disponível e
+configurado. Consulte o README do repositório `back-end` para preparar
+PostgreSQL, variáveis de ambiente e serviços externos.
 
-Entre os caminhos consultados pelos serviços do front-end estão:
+O front-end usa o token de autenticação nas chamadas protegidas. Em caso
+de `401`, verifique a sessão/login; em caso de `403`, verifique se o
+usuário possui o perfil exigido pela operação.
 
-- `POST /auth/login` — autenticação;
-- `GET /users/me` — consulta do usuário autenticado;
-- `GET /maquinas` — listagem de máquinas;
-- `GET /solicitacoes` — listagem de solicitações.
+## Observações
 
-Esses caminhos representam o contrato esperado pelo front-end. Eles precisam corresponder aos endpoints efetivamente disponibilizados pela versão do back-end em execução. Consulte o README do repositório `back-end` e a documentação OpenAPI para conferir a implementação atual.
+-   O conteúdo apresentado depende dos dados retornados pela API. Uma
+    tela carregar não significa que todos os serviços do back-end
+    estejam disponíveis.
+-   Não edite arquivos gerados em `.next/`; essa pasta é cache/build
+    local e deve permanecer ignorada pelo Git.
+-   Não versione `.env.local`, tokens ou credenciais.
+-   Os nomes e estados exibidos na interface podem ser rótulos amigáveis
+    para enums enviados pela API.
 
-## Dados demonstrativos
-
-Algumas partes do front-end possuem dados locais de demonstração, especialmente para permitir a visualização de telas enquanto a integração com a API está em andamento. Antes de utilizar a aplicação em um ambiente real, confirme quais serviços estão conectados ao back-end e substitua os dados demonstrativos quando necessário.
-
-## Repositório relacionado
-
-O back-end da solução está no repositório separado **back-end** da organização `passaporte-digital`. Os dois projetos devem utilizar a mesma definição de rotas, formatos JSON e regras de autenticação.
-
----
+------------------------------------------------------------------------
 
 **Passaporte Digital das Máquinas** — *Do problema identificado à manutenção resolvida, tudo em um só lugar.*
