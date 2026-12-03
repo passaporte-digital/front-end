@@ -134,6 +134,7 @@ arquivos, mas não aparecem no endereço da URL.
 
   `/professor/parecerTecnico`       Professor               Fluxo de parecer
                                                             técnico/atendimento.
+                                                            
   ---------------------------------------------------------------------------------
 
 As rotas de interface não substituem a autorização do back-end. A API
@@ -276,6 +277,7 @@ npx next dev --webpack --port 3000
 
   `npm run test:coverage`             Executa os testes e gera relatório
                                       de cobertura.
+                                      
   -----------------------------------------------------------------------
 
 Para executar uma versão de produção local:
