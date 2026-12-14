@@ -24,8 +24,10 @@
 }
 
 .iconeCabecalho {
+  width: clamp(20px, 1.65vw, 25px);
+  height: clamp(20px, 1.65vw, 25px);
   flex: 0 0 auto;
-  padding-top: 8px;
+  color: #07579d;
 }
 
 .cabecalho h1 {
@@ -227,15 +229,15 @@
   overflow-wrap: anywhere;
 }
 
+.tabela tbody tr:last-child td {
+  border-bottom: 1px solid #8db9ed;
+}
+
 .descricao {
   max-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.iconeMetadado {
-  display: none;
 }
 
 .status {
@@ -319,6 +321,7 @@
 }
 
 .vazio,
+.estadoCarregamento,
 .mensagemErro {
   display: flex;
   min-height: 180px;
@@ -351,53 +354,17 @@
   cursor: pointer;
 }
 
-.esqueleto {
-  display: block;
-  border-radius: 6px;
-  background: #dde7f5;
-  animation: pulsarEsqueleto 1.4s ease-in-out infinite alternate;
+.spinner {
+  width: 25px;
+  height: 25px;
+  border: 3px solid #d8e6fa;
+  border-top-color: #075eb5;
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
 }
 
-.tituloEsqueleto {
-  width: min(240px, 75%);
-  height: 22px;
-  align-self: center;
-  background: #a6c4ec;
-}
-
-.campoEsqueleto {
-  min-height: 44px;
-  border-color: #d6e2f2;
-  background: #e9eff8;
-}
-
-.barraEsqueleto {
-  width: 74%;
-  height: 12px;
-  margin-inline: auto;
-}
-
-.statusEsqueleto {
-  width: min(135px, 100%);
-  height: 40px;
-  margin-inline: auto;
-  border-radius: 22px;
-}
-
-.linkEvidencia.esqueleto {
-  border-color: transparent;
-  background: #dde7f5;
-}
-
-@keyframes pulsarEsqueleto {
-  from { opacity: 0.6; }
-  to { opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .esqueleto {
-    animation: none;
-  }
+@keyframes girar {
+  to { transform: rotate(360deg); }
 }
 
 @media (max-width: 980px) {
@@ -415,76 +382,11 @@
 @media (max-width: 760px) {
   .painel {
     height: auto;
-    gap: 14px;
-  }
-
-  /* Zeramos a margem fixa do bloco de ajuda do rodapé nesta rota. */
-  div:has(> div > main > .painel) > footer > span:last-child {
-    margin-left: 0;
-  }
-
-  .cabecalho {
-    min-height: 54px;
-    align-items: center;
-    gap: 9px;
-    padding: 10px;
-    box-shadow: none;
-  }
-
-  .iconeCabecalho {
-    padding: 0;
-  }
-
-  .cabecalho h1 {
-    font-size: clamp(17px, 5vw, 23px);
-  }
-
-  .cabecalho p {
-    display: none;
+    min-height: 600px;
   }
 
   .filtros {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
-  }
-
-  .busca,
-  .campoTipo {
-    grid-column: 1 / -1;
-  }
-
-  .busca,
-  .campoData,
-  .campoTipo {
-    height: auto;
-    min-height: 44px;
-    border: 1px solid #94a3b8;
-  }
-
-  .busca input,
-  .campoTipo select {
-    min-height: 44px;
-    color: #334155;
-    font-size: 16px;
-  }
-
-  .busca input::placeholder,
-  .campoData span {
-    color: #475569;
-    font-weight: 500;
-  }
-
-  .campoData {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 1px;
-    padding: 5px 8px;
-    font-size: 12px;
-  }
-
-  .campoData input {
-    min-height: 26px;
-    font-size: 14px;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .tabelaArea {
@@ -495,8 +397,13 @@
     overflow: visible;
   }
 
-  .tabela {
+  .tabela,
+  .tabela tbody,
+  .tabela tr,
+  .tabela td {
     display: block;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .tabela thead {
@@ -507,133 +414,39 @@
     clip: rect(0, 0, 0, 0);
   }
 
-  .tabela tbody {
-    display: grid;
-    gap: 10px;
-  }
-
   .tabela tbody tr {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(96px, 46%);
-    grid-template-areas:
-      "tipo tipo"
-      "descricao status"
-      "data responsavel";
-    align-items: center;
-    gap: 4px 8px;
-    padding: 10px;
-    border: 1px solid #9fc5f3;
-    border-radius: 12px;
+    margin: 10px 0;
+    padding: 8px 12px;
+    border: 2px solid #d6e4f8;
+    border-radius: 10px;
   }
 
-  .tabela tbody tr td {
-    min-width: 0;
+  .tabela td {
+    display: grid;
+    grid-template-columns: 115px minmax(0, 1fr);
+    gap: 8px;
     height: auto;
-    padding: 0;
-    border: 0;
+    min-height: 35px;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 2px solid #edf2f8;
     text-align: left;
   }
 
-  .tabela .tipo {
-    grid-area: tipo;
-    color: #475569;
-    font-size: 13px;
-    font-weight: 500;
+  .tabela td::before {
+    content: attr(data-label);
+    color: #07579d;
+    font-weight: 700;
   }
 
   .descricao {
-    grid-area: descricao;
     max-width: none;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.3;
     white-space: normal;
-  }
-
-  .textoDescricao {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-  }
-
-  .data { grid-area: data; }
-  .responsavel { grid-area: responsavel; }
-  .celulaStatus { grid-area: status; justify-self: end; }
-
-  .tabela .data,
-  .tabela .responsavel {
-    display: flex;
-    align-self: start;
-    align-items: flex-start;
-    gap: 5px;
-    color: #334155;
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 1.35;
-  }
-
-  .iconeMetadado {
-    display: block;
-    flex: 0 0 auto;
-    color: #475569;
-  }
-
-  .status {
-    min-width: 0;
-    min-height: 44px;
-    gap: 4px;
-    padding: 5px 8px;
-    border-radius: 22px;
-    font-size: 12px;
-    white-space: normal;
-  }
-
-  .setaStatus {
-    display: flex;
-    flex: 0 0 auto;
   }
 
   .rodapeTabela {
-    flex-direction: column;
-    padding-top: 12px;
-    text-align: center;
-  }
-
-  .paginacao {
     flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .paginacao button {
-    width: 44px;
-    height: 44px;
-  }
-
-  .campoEsqueleto.campoData {
-    min-height: 54px;
-  }
-
-  .tabelaEsqueleto .barraEsqueleto {
-    margin-inline: 0;
-  }
-
-  .tabelaEsqueleto .tipo .barraEsqueleto {
-    width: 46%;
-  }
-
-  .tabelaEsqueleto .celulaStatus {
-    width: 100%;
-  }
-
-  .statusEsqueleto {
-    height: 44px;
-  }
-}
-
-@media (max-width: 360px) {
-  .filtros {
-    grid-template-columns: minmax(0, 1fr);
+    padding-top: 12px;
   }
 }
 
@@ -686,27 +499,10 @@
   animation: aparecerCard 180ms ease-out;
 }
 
-.fecharCard {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  flex: 0 0 auto;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  border-radius: 9px;
-  color: #07579d;
-  background: #edf4ff;
-  cursor: pointer;
-}
-
-.fecharCard:hover {
-  background: #dceaff;
-}
-
-.fecharCard:focus-visible {
-  outline: 2px solid #075eb5;
-  outline-offset: 2px;
+.acoesCabecalhoCard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .cardFlutuante .cardCabecalho {
@@ -721,7 +517,6 @@
 
 .tituloCard {
   display: flex;
-  flex: 1 1 auto;
   min-width: 0;
   align-items: center;
   gap: 8px;
@@ -803,13 +598,6 @@
   border-left: 1px solid #b7d0ef;
 }
 
-.metadado.responsavelCard {
-  grid-column: 1 / -1;
-  padding: 8px 0 0;
-  border-top: 1px solid #c5d9f1;
-  border-left: 0;
-}
-
 .rotuloMeta {
   color: #0063b7;
   font-size: 20px;
@@ -818,7 +606,6 @@
 }
 
 .metadado strong {
-  max-width: 100%;
   overflow: hidden;
   color: #222;
   font-size: 15px;
@@ -980,84 +767,11 @@
 
   .cardFlutuante {
     width: 100%;
-    height: auto;
     max-height: calc(100vh - 24px);
-    max-height: calc(100dvh - 24px);
-    padding: 12px;
-    overscroll-behavior: contain;
-  }
-
-  .cardFlutuante .cardCabecalho {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 44px;
-    gap: 8px 4px;
-    padding: 0;
-    border: 0;
-  }
-
-  .tituloCard {
-    grid-area: 1 / 1;
-    min-height: 44px;
-    padding: 6px 8px;
-    border-radius: 9px;
-    background: #c6dcff;
-  }
-
-  .tituloCard h2 {
-    color: #111827;
-    font-size: clamp(15px, 4.6vw, 21px);
-    overflow-wrap: anywhere;
-    white-space: normal;
-  }
-
-  .iconeCard svg {
-    width: 21px;
-    height: 27px;
-  }
-
-  .fecharCard {
-    grid-area: 1 / 2;
-  }
-
-  .badgeCard {
-    grid-column: 1 / -1;
-    justify-self: start;
-    min-width: 0;
-    min-height: 34px;
-    font-size: 14px;
   }
 
   .corpoCard {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .metadadosCard {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-    padding: 0 0 9px;
-  }
-
-  .metadado {
-    align-items: flex-start;
-  }
-
-  .metadado + .metadado {
-    padding: 8px 0 0;
-    border-top: 1px solid #c5d9f1;
-    border-left: 0;
-  }
-
-  .metadado strong {
-    overflow-wrap: anywhere;
-    text-align: left;
-    white-space: normal;
-  }
-
-  .rotuloMeta,
-  .blocoTexto h3,
-  .evidencias h3 {
-    color: #334155;
-    font-size: 14px;
   }
 
   .evidencias {
@@ -1066,20 +780,35 @@
     border-left: 0;
   }
 
-  .evidencias h3 {
-    text-align: left;
+  .gradeEvidencias {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .cardFlutuante {
+    padding: 12px;
   }
 
-  .semEvidencias,
-  .linkEvidencia {
-    min-height: 52px;
+  .cardFlutuante .cardCabecalho {
+    align-items: flex-start;
   }
 
-  .botaoCancelarSolicitacao {
-    width: 100%;
-    min-height: 44px;
-    border-width: 1px;
-    border-radius: 9px;
-    font-size: 15px;
+  .tituloCard h2 {
+    font-size: 16px;
+  }
+
+  .badgeCard {
+    min-width: 100px;
+    font-size: 10px;
+  }
+
+  .metadadosCard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .metadado + .metadado {
+    padding: 0;
+    border: 0;
   }
 }
