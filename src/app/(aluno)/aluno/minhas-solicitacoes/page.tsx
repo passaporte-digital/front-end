@@ -8,7 +8,10 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
+import { CalendarDays, UserRound, X } from "lucide-react";
+import Image from "next/image";
 import styles from "./page.module.css";
+import EsqueletoSolicitacoes from "./EsqueletoSolicitacoes";
 import {
   cancelarSolicitacao as cancelarSolicitacaoApi,
   listarAnexosSolicitacao,
@@ -174,31 +177,30 @@ export default function MinhasSolicitacoesPage() {
   const [erroAnexos, setErroAnexos] = useState<string | null>(null);
   const [cancelandoSolicitacao, setCancelandoSolicitacao] = useState(false);
   const [erroCancelamento, setErroCancelamento] = useState<string | null>(null);
-  const [montado, setMontado] = useState(false);
 
   const cardRef = useRef<HTMLElement | null>(null);
+  const botaoFecharRef = useRef<HTMLButtonElement>(null);
+  const botaoStatusRef = useRef<HTMLButtonElement | null>(null);
 
-  const carregarSolicitacoes = useCallback(async (signal?: AbortSignal) => {
-    setCarregando(true);
-    setErro(null);
-
-    try {
-      const dados = await listarMinhasSolicitacoes(signal);
-      const ordenadas = [...dados].sort(
-        (a, b) => new Date(b.criadoEm).getTime() - new Date(a.criadoEm).getTime()
-      );
-      if (!signal?.aborted) setSolicitacoes(ordenadas);
-    } catch (erroBusca) {
-      if (erroBusca instanceof Error && erroBusca.name === "AbortError") return;
-      setErro(mensagemErro(erroBusca));
-      setSolicitacoes([]);
-    } finally {
-      if (!signal?.aborted) setCarregando(false);
-    }
+  const carregarSolicitacoes = useCallback((signal?: AbortSignal) => {
+    return listarMinhasSolicitacoes(signal)
+      .then((dados) => {
+        const ordenadas = [...dados].sort(
+          (a, b) => new Date(b.criadoEm).getTime() - new Date(a.criadoEm).getTime()
+        );
+        if (!signal?.aborted) setSolicitacoes(ordenadas);
+      })
+      .catch((erroBusca: unknown) => {
+        if (signal?.aborted || (erroBusca instanceof Error && erroBusca.name === "AbortError")) return;
+        setErro(mensagemErro(erroBusca));
+        setSolicitacoes([]);
+      })
+      .finally(() => {
+        if (!signal?.aborted) setCarregando(false);
+      });
   }, []);
 
   useEffect(() => {
-    setMontado(true);
     const controller = new AbortController();
     void carregarSolicitacoes(controller.signal);
     return () => controller.abort();
@@ -240,18 +242,9 @@ export default function MinhasSolicitacoesPage() {
   const idSolicitacaoAberta = solicitacaoAberta?.id ?? null;
 
   useEffect(() => {
-    if (idSolicitacaoAberta === null) {
-      setAnexosCard([]);
-      setErroAnexos(null);
-      setCarregandoAnexos(false);
-      return;
-    }
+    if (idSolicitacaoAberta === null) return;
 
     const controller = new AbortController();
-    setAnexosCard([]);
-    setErroAnexos(null);
-    setCarregandoAnexos(true);
-
     listarAnexosSolicitacao(idSolicitacaoAberta, controller.signal)
       .then((dados) => {
         if (!controller.signal.aborted) setAnexosCard(dados);
@@ -272,17 +265,35 @@ export default function MinhasSolicitacoesPage() {
   useEffect(() => {
     if (idSolicitacaoAberta === null) return;
 
-    function fecharComEsc(evento: KeyboardEvent) {
-      if (evento.key === "Escape") setSolicitacaoAberta(null);
+    const botaoStatus = botaoStatusRef.current;
+    botaoFecharRef.current?.focus();
+
+    function navegarNoCard(evento: KeyboardEvent) {
+      if (evento.key === "Escape") {
+        setSolicitacaoAberta(null);
+        return;
+      }
+      if (evento.key !== "Tab") return;
+
+      const controles = cardRef.current?.querySelectorAll<HTMLElement>("button:not(:disabled), a[href]");
+      if (!controles?.length) return;
+      const primeiro = controles[0];
+      const ultimo = controles[controles.length - 1];
+      const foco = document.activeElement;
+      if (!cardRef.current?.contains(foco) || foco === (evento.shiftKey ? primeiro : ultimo)) {
+        evento.preventDefault();
+        (evento.shiftKey ? ultimo : primeiro).focus();
+      }
     }
 
     const overflowAnterior = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    document.addEventListener("keydown", fecharComEsc);
+    document.addEventListener("keydown", navegarNoCard);
 
     return () => {
       document.body.style.overflow = overflowAnterior;
-      document.removeEventListener("keydown", fecharComEsc);
+      document.removeEventListener("keydown", navegarNoCard);
+      botaoStatus?.focus({ preventScroll: true });
     };
   }, [idSolicitacaoAberta]);
 
@@ -290,12 +301,16 @@ export default function MinhasSolicitacoesPage() {
     setSolicitacaoAberta(null);
   }
 
-  function abrirCard(item: Solicitacao) {
+  function abrirCard(item: Solicitacao, botao: HTMLButtonElement) {
     if (String(solicitacaoAberta?.id ?? "") === String(item.id)) {
       fecharCard();
       return;
     }
 
+    botaoStatusRef.current = botao;
+    setAnexosCard([]);
+    setErroAnexos(null);
+    setCarregandoAnexos(true);
     setErroCancelamento(null);
     setSolicitacaoAberta(item);
   }
@@ -360,6 +375,7 @@ export default function MinhasSolicitacoesPage() {
     const numero = solicitacaoAberta.numero?.trim() || String(solicitacaoAberta.id);
     const nomeMaquina = solicitacaoAberta.nomeMaquina?.trim()
       || `Máquina #${solicitacaoAberta.maquinaId}`;
+    const responsavel = solicitacaoAberta.nomeResponsavel?.trim() || "Aguardando definição";
     const detalheCancelamento = solicitacaoAberta.motivoCancelamento?.trim();
     const solucao = (
       solicitacaoAberta.solucaoAplicada || solicitacaoAberta.parecerTecnico || ""
@@ -395,12 +411,19 @@ export default function MinhasSolicitacoesPage() {
               </span>
               <h2 id="titulo-card-solicitacao">Solicitação #{numero}</h2>
             </div>
-            <div className={styles.acoesCabecalhoCard}>
-              <span className={`${styles.badgeCard} ${status.classe}`}>
-                <IconeStatus status={solicitacaoAberta.status} />
-                {status.rotulo}
-              </span>
-            </div>
+            <span className={`${styles.badgeCard} ${status.classe}`}>
+              <IconeStatus status={solicitacaoAberta.status} />
+              {status.rotulo}
+            </span>
+            <button
+              ref={botaoFecharRef}
+              type="button"
+              className={styles.fecharCard}
+              onClick={fecharCard}
+              aria-label="Fechar detalhes"
+            >
+              <X size={22} aria-hidden="true" />
+            </button>
           </header>
 
           <div className={styles.corpoCard}>
@@ -419,6 +442,10 @@ export default function MinhasSolicitacoesPage() {
                     <span className={styles.rotuloMeta}>Data da solicitação</span>
                   </div>
                   <strong>{formatarData(solicitacaoAberta.criadoEm, true)}</strong>
+                </div>
+                <div className={`${styles.metadado} ${styles.responsavelCard}`}>
+                  <span className={styles.rotuloMeta}>Responsável</span>
+                  <strong>{responsavel}</strong>
                 </div>
               </div>
 
@@ -445,7 +472,11 @@ export default function MinhasSolicitacoesPage() {
             <aside className={styles.evidencias} aria-label={`Evidências da solicitação ${numero}`}>
               <h3>Evidências</h3>
               {carregandoAnexos ? (
-                <div className={styles.semEvidencias}>Carregando evidências...</div>
+                <div className={styles.gradeEvidencias} role="status">
+                  <span className={styles.somenteLeitor}>Carregando evidências...</span>
+                  <span className={`${styles.linkEvidencia} ${styles.esqueleto}`} aria-hidden="true" />
+                  <span className={`${styles.linkEvidencia} ${styles.esqueleto}`} aria-hidden="true" />
+                </div>
               ) : erroAnexos ? (
                 <div className={styles.semEvidencias}>{erroAnexos}</div>
               ) : anexosCard.length > 0 ? (
@@ -460,7 +491,13 @@ export default function MinhasSolicitacoesPage() {
                       title="Abrir evidência em uma nova aba"
                     >
                       {eImagem(anexo.url) ? (
-                        <img src={anexo.url} alt={`Evidência da solicitação ${numero}`} />
+                        <Image
+                          src={anexo.url}
+                          alt={`Evidência da solicitação ${numero}`}
+                          width={256}
+                          height={144}
+                          unoptimized
+                        />
                       ) : (
                         <span className={styles.arquivoEvidencia}>Abrir arquivo</span>
                       )}
@@ -500,7 +537,7 @@ export default function MinhasSolicitacoesPage() {
   return (
     <section className={styles.painel} aria-labelledby="titulo-minhas-solicitacoes">
       <header className={styles.cabecalho}>
-        <div className="pt-2">
+        <div className={styles.iconeCabecalho} aria-hidden="true">
           <IconeSolicitacoes 
             color="#000000"
             width={25}
@@ -529,7 +566,7 @@ export default function MinhasSolicitacoesPage() {
         </label>
 
         <label className={styles.campoData}>
-          <span>Data Início:</span>
+          <span>Data inicial</span>
           <input
             aria-label="Data inicial"
             type="date"
@@ -540,7 +577,7 @@ export default function MinhasSolicitacoesPage() {
         </label>
 
         <label className={styles.campoData}>
-          <span>Data Final:</span>
+          <span>Data final</span>
           <input
             aria-label="Data final"
             type="date"
@@ -567,27 +604,28 @@ export default function MinhasSolicitacoesPage() {
       {erro ? (
         <div className={styles.mensagemErro} role="alert">
           <p>{erro}</p>
-          <button type="button" onClick={() => void carregarSolicitacoes()}>Tentar novamente</button>
+          <button type="button" onClick={() => {
+            setErro(null);
+            setCarregando(true);
+            void carregarSolicitacoes();
+          }}>Tentar novamente</button>
         </div>
       ) : carregando ? (
-        <div className={styles.estadoCarregamento} role="status">
-          <span className={styles.spinner} aria-hidden="true" />
-          <span>Carregando suas solicitações...</span>
-        </div>
+        <EsqueletoSolicitacoes />
       ) : (
         <div className={styles.tabelaArea}>
           <div className={styles.rolagem}>
-            <table className={styles.tabela}>
-              <thead>
-                <tr>
-                  <th scope="col">Tipo</th>
-                  <th scope="col">Descrição</th>
-                  <th scope="col">Data</th>
-                  <th scope="col">Responsável</th>
-                  <th scope="col">Status</th>
+            <table className={styles.tabela} role="table" aria-label="Solicitações">
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">Tipo</th>
+                  <th scope="col" role="columnheader">Descrição</th>
+                  <th scope="col" role="columnheader">Data</th>
+                  <th scope="col" role="columnheader">Responsável</th>
+                  <th scope="col" role="columnheader">Status</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody role="rowgroup">
                 {exibidas.map((item) => {
                   const status = obterStatus(item.status);
                   const responsavel = item.nomeResponsavel?.trim() || "Aguardando definição";
@@ -595,18 +633,24 @@ export default function MinhasSolicitacoesPage() {
                   const aberto = String(solicitacaoAberta?.id ?? "") === id;
 
                   return (
-                    <tr key={id}>
-                      <td data-label="Tipo">{formatarTipo(item.tipo)}</td>
-                      <td className={styles.descricao} data-label="Descrição" title={item.descricao}>
-                        {item.descricao || "Sem descrição"}
+                    <tr key={id} role="row">
+                      <td className={styles.tipo} role="cell">{formatarTipo(item.tipo)}</td>
+                      <td className={styles.descricao} role="cell" title={item.descricao}>
+                        <span className={styles.textoDescricao}>{item.descricao || "Sem descrição"}</span>
                       </td>
-                      <td data-label="Data">{formatarData(item.criadoEm)}</td>
-                      <td data-label="Responsável">{responsavel}</td>
-                      <td data-label="Status">
+                      <td className={styles.data} role="cell">
+                        <CalendarDays className={styles.iconeMetadado} size={16} aria-hidden="true" />
+                        <span>{formatarData(item.criadoEm)}</span>
+                      </td>
+                      <td className={styles.responsavel} role="cell">
+                        <UserRound className={styles.iconeMetadado} size={16} aria-hidden="true" />
+                        <span>{responsavel}</span>
+                      </td>
+                      <td className={styles.celulaStatus} role="cell">
                         <button
                           className={`${styles.status} ${status.classe} ${aberto ? styles.statusAberto : ""}`}
                           type="button"
-                          onClick={() => abrirCard(item)}
+                          onClick={(evento) => abrirCard(item, evento.currentTarget)}
                           aria-expanded={aberto}
                           aria-haspopup="dialog"
                           aria-controls={aberto ? "card-solicitacao-flutuante" : undefined}
@@ -667,7 +711,7 @@ export default function MinhasSolicitacoesPage() {
         </div>
       )}
 
-      {montado && solicitacaoAberta && renderizarCardFlutuante()}
+      {solicitacaoAberta && renderizarCardFlutuante()}
     </section>
   );
 }
