@@ -11,7 +11,7 @@ import IconeSolicitacoes from "./IconeMinhasSolicitacoes";
 import IconeOlaAluno from "./IconeOlaAluno";
 import IconeSair from "./IconeSair";
 
-export default function SidebarConteudo({ onNavegar }: { onNavegar?: () => void }) {
+export default function SidebarConteudo() {
   const pathname = usePathname();
   const [nomeAluno, setNomeAluno] = useState("");
 
@@ -64,7 +64,6 @@ export default function SidebarConteudo({ onNavegar }: { onNavegar?: () => void 
       <nav className={styles.sidebarLinks} aria-label="Menu do aluno">
         <Link
           href="/aluno/principal"
-          onNavigate={onNavegar}
           className={`${styles.navLink} ${principalAtivo ? styles.active : ""}`}
           aria-current={principalAtivo ? "page" : undefined}
         >
@@ -77,7 +76,6 @@ export default function SidebarConteudo({ onNavegar }: { onNavegar?: () => void 
 
         <Link
           href="/aluno/registrar-solicitacao"
-          onNavigate={onNavegar}
           className={`${styles.navLink} ${registrarAtivo ? styles.active : ""}`}
           aria-current={registrarAtivo ? "page" : undefined}
         >
@@ -90,7 +88,6 @@ export default function SidebarConteudo({ onNavegar }: { onNavegar?: () => void 
 
         <Link
           href="/aluno/minhas-solicitacoes"
-          onNavigate={onNavegar}
           className={`${styles.navLink} ${solicitacoesAtivo ? styles.active : ""}`}
           aria-current={solicitacoesAtivo ? "page" : undefined}
         >
@@ -101,7 +98,6 @@ export default function SidebarConteudo({ onNavegar }: { onNavegar?: () => void 
         <Link
           href="/login"
           onClick={() => authService.logout()}
-          onNavigate={onNavegar}
           className={styles.logout}
         >
           <IconeSair size={24}/>

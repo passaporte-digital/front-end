@@ -1,6 +1,12 @@
 import type { ReactNode } from "react";
+import { Suspense } from "react";
+
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import Sidebar from "@/components/layout/Sidebar";
 import { Poppins } from "next/font/google";
-import EstruturaAluno from "./EstruturaAluno";
+
+import styles from "./layout.module.css";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -16,8 +22,20 @@ export default function AlunoLayout({
   children,
 }: AlunoLayoutProps) {
   return (
-    <EstruturaAluno className={`${poppins.variable} ${poppins.className}`}>
-      {children}
-    </EstruturaAluno>
+    <div className={`${poppins.variable} ${poppins.className} ${styles.shell}`}>
+      <Suspense fallback={<div className="h-16" />}>
+        <Header />
+      </Suspense>
+
+      <div className={styles.body}>
+        <Sidebar />
+
+        <main className={styles.main}>
+          {children}
+        </main>
+      </div>
+
+      <Footer />
+    </div>
   );
 }
