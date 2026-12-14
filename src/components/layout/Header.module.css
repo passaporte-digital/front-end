@@ -16,6 +16,16 @@
   gap: clamp(14px, 1.5vw, 24px);
 }
 
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.menuButton {
+  display: none;
+}
+
 .logo {
   display: block;
   flex-shrink: 0;
@@ -39,5 +49,36 @@
   background-position: center;
   background-size: contain;
   cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: var(--altura-cabecalho-aluno, 64px);
+    flex-basis: var(--altura-cabecalho-aluno, 64px);
+    padding-inline: 12px;
+  }
+
+  .logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .menuButton {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 10px;
+    background: transparent;
+    color: #063f72;
+    cursor: pointer;
+  }
+
+  .menuButton:hover { background: #e3efff; }
+  .menuButton:focus-visible { outline: 2px solid #0870c9; outline-offset: 2px; }
 }
 
