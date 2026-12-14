@@ -4,11 +4,19 @@
 import Link from "next/link";
 import Image from "next/image";
 
-import { Suspense } from "react";
+import { Suspense, type Ref } from "react";
+import { Menu } from "lucide-react";
 import styles from "./Header.module.css";
 import { usePathname } from "next/navigation";
 
-function HeaderConteudo({ professor }: { professor: boolean }) {
+type HeaderProps = {
+  idMenu: string;
+  menuAberto: boolean;
+  botaoMenuRef: Ref<HTMLButtonElement>;
+  onAbrirMenu: () => void;
+};
+
+function HeaderConteudo({ idMenu, menuAberto, botaoMenuRef, onAbrirMenu }: HeaderProps) {
   const pathname = usePathname();
 
   const perfilSelecionado =
@@ -16,8 +24,22 @@ function HeaderConteudo({ professor }: { professor: boolean }) {
     pathname.startsWith("/aluno/perfil/");
 
   return (
-    <header className={styles.header}>
-      <div className={styles.logo}></div>
+    <header className={styles.header} inert={menuAberto}>
+      <div className={styles.brand}>
+        <button
+          type="button"
+          ref={botaoMenuRef}
+          className={styles.menuButton}
+          aria-label="Abrir menu do aluno"
+          aria-controls={idMenu}
+          aria-expanded={menuAberto}
+          aria-haspopup="dialog"
+          onClick={onAbrirMenu}
+        >
+          <Menu size={25} aria-hidden="true" />
+        </button>
+        <div className={styles.logo} />
+      </div>
 
       <div className={styles.headerActions}>
         <Link
@@ -42,14 +64,10 @@ function HeaderConteudo({ professor }: { professor: boolean }) {
   );
 }
 
-export default function Header({
-  professor = false,
-}: {
-  professor?: boolean;
-}) {
+export default function Header(props: HeaderProps) {
   return (
     <Suspense fallback={<header className={styles.header} />}>
-      <HeaderConteudo professor={professor} />
+      <HeaderConteudo {...props} />
     </Suspense>
   );
 }

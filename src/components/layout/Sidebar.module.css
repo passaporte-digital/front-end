@@ -150,12 +150,51 @@
 
 @media (max-width: 760px) {
   .sidebar {
+    flex: 1 0 auto;
+    height: auto;
     min-height: 230px;
+    gap: 16px;
   }
 
+  .sidebarAluno {
+    border-radius: 12px;
+    background: #e2edff;
+  }
+
+  .user {
+    min-height: 76px;
+    border-radius: inherit;
+    background: transparent;
+  }
+
+  .userIcon { background: transparent; }
+
+  .userInfo strong,
+  .userInfo small {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .sidebarLinks {
+    gap: 8px;
+    padding: 0;
+  }
 
   .navLink {
-    font-size: 14px;
-    min-height: 40px;
+    min-height: 48px;
+    border-radius: 10px;
+    color: #26384d;
+    font-size: 16px;
   }
+
+  .active { color: #063f72; }
+
+  .logout {
+    min-height: 48px;
+    border-top: 1px solid #cbdcf1;
+    font-size: 16px;
+  }
+
+  .navLink:focus-visible,
+  .logout:focus-visible { outline: 2px solid #0870c9; outline-offset: 2px; }
 }
